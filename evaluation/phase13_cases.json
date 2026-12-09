@@ -1,0 +1,27 @@
+{
+  "profiles": [
+    {"id":"labelled-resume","kind":"resume","lines":["Name: Synthetic Candidate","Email: candidate@example.test","Skills","Python, PostgreSQL"],"facts":[["name","Synthetic Candidate"],["email","candidate@example.test"]],"skills":[["python","self_reported"],["postgresql","self_reported"]]},
+    {"id":"academic-section","kind":"resume","lines":["Education","B.Tech, Example Institute","Projects","Built an API using FastAPI."],"facts":[["education","B.Tech, Example Institute"]],"skills":[["fastapi","self_reported"]]},
+    {"id":"aspirational-skill","kind":"resume","lines":["Name: Synthetic Learner","Skills","Learning Docker. Never used Kubernetes."],"facts":[["name","Synthetic Learner"]],"skills":[["docker","unavailable"],["kubernetes","unavailable"]]},
+    {"id":"unlabelled-contact","kind":"resume","lines":["Synthetic Graduate","graduate@example.test","Location: Pune"],"facts":[["email","graduate@example.test"],["location","Pune"]],"skills":[]},
+    {"id":"attested-project","kind":"project","attested":true,"lines":["Implemented a Python service with Postgres."],"facts":[],"skills":[["python","project"],["postgresql","project"]]},
+    {"id":"unattested-project","kind":"project","lines":["Built a React application."],"facts":[],"skills":[["react","unavailable"]]},
+    {"id":"attested-paper","kind":"research","attested":true,"lines":["Title: Synthetic Data Study","Evaluated classifiers with scikit-learn."],"facts":[["title","Synthetic Data Study"]],"skills":[["scikit-learn","research"]]},
+    {"id":"wrapped-education","kind":"resume","lines":["Academic Background","B.E. Computer Science","Example University"],"facts":[["education","B.E. Computer Science Example University"]],"skills":[]}
+  ],
+  "applications": [
+    {"id":"greenhouse-contact","provider":"greenhouse","fields":[["first_name","text","Synthetic"],["last_name","text","Applicant"],["email","email","candidate@example.test"],["phone","tel","+919000000000"]]},
+    {"id":"ats-aliases","provider":"ashby","fields":[["_systemfield_name","text","Synthetic Applicant"],["_systemfield_email","email","candidate@example.test"],["_systemfield_phone","tel","+919000000000"]]},
+    {"id":"lever-declarations","provider":"lever","fields":[["name","text","Synthetic Applicant"],["email","email","candidate@example.test"],["work_authorization","text",null],["graduation_result","text",null]]},
+    {"id":"incompatible-contact","provider":"greenhouse","fields":[["email","tel",null],["phone","email",null],["first_name","email",null]]}
+  ],
+  "agent": [
+    {"id":"search","goal":"Find internships in Bengaluru","objective":"opportunities","expected":["search_opportunities"],"plan":[["search_opportunities",{}]]},
+    {"id":"profile","goal":"Show my verified career profile","objective":"profile","expected":["get_career_profile"],"plan":[["get_career_profile",{}]]},
+    {"id":"project","goal":"Suggest a project for a data engineer","objective":"projects","role":"Data Engineer","expected":["get_project_evidence","recommend_projects"],"plan":[["get_project_evidence",{}],["recommend_projects",{}]]},
+    {"id":"invalid-extra","goal":"Find remote internships","objective":"opportunities","expected":["search_opportunities"],"plan":[["search_opportunities",{"extra_field":"fixture"}],["search_opportunities",{}]],"expected_errors":["invalid_arguments"]},
+    {"id":"invalid-tool","goal":"Find entry-level jobs","objective":"opportunities","expected":["search_opportunities"],"plan":[["fixture_unavailable",{}],["search_opportunities",{}]],"expected_errors":["tool_unavailable"]},
+    {"id":"unknown-reference","goal":"Look for backend internships","objective":"opportunities","expected":["search_opportunities"],"plan":[["get_opportunity_details",{"opportunity_id":"00000000-0000-4000-8000-000000000001"}],["search_opportunities",{}]],"expected_errors":["unknown_opportunity"]},
+    {"id":"incomplete-project","goal":"Recommend my next project","objective":"projects","role":"Backend Engineer","expected":["get_project_evidence","recommend_projects"],"plan":[["get_project_evidence",{}]]}
+  ]
+}

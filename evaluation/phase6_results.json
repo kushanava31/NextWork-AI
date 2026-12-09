@@ -1,0 +1,333 @@
+{
+  "queries": 6,
+  "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:224x4-v1",
+  "methods": {
+    "keyword": {
+      "hit_at_5": 0.8333333333333334,
+      "recall_known_at_5": 0.75,
+      "reciprocal_rank_at_5": 0.8333333333333334,
+      "facts": 16,
+      "literal_supported_facts": 16,
+      "answers_citing_known_target": 4,
+      "abstained": 0,
+      "per_query": [
+        {
+          "query": "kubernetes-infrastructure",
+          "hit_at_5": 0,
+          "recall_known_at_5": 0.0,
+          "reciprocal_rank_at_5": 0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 0,
+          "abstained": 0,
+          "top_opportunities": [
+            "ea796ba6-a26d-5455-afca-8d38384c2a43",
+            "b8420469-2300-5d56-aea9-674d55244831",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca",
+            "2b64c846-c427-5f9b-9e8d-e3590e1c0c80",
+            "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960"
+          ]
+        },
+        {
+          "query": "inference-performance",
+          "hit_at_5": 1,
+          "recall_known_at_5": 0.5,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 0,
+          "abstained": 0,
+          "top_opportunities": [
+            "310456a3-808d-5776-902d-d9d1a60167e1",
+            "ea796ba6-a26d-5455-afca-8d38384c2a43",
+            "9bfe8ff1-8953-57d3-95f0-65d4ff649c91",
+            "a68cfe2c-a239-5745-8b72-e9c533c78615",
+            "b8420469-2300-5d56-aea9-674d55244831"
+          ]
+        },
+        {
+          "query": "mumbai-apprenticeship",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 1,
+          "literal_supported_facts": 1,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "5eb3e141-4cc6-5bac-be82-925fb0880606"
+          ]
+        },
+        {
+          "query": "frontend-ui",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "37dd4b93-df95-563d-b9f5-51d1741dc575",
+            "2ae1429c-f261-5249-b94f-4ac309543857",
+            "310456a3-808d-5776-902d-d9d1a60167e1",
+            "f8517e15-0096-5e1d-bc51-cb3454691e71",
+            "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960"
+          ]
+        },
+        {
+          "query": "database-administration",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5",
+            "79285530-e356-5aed-b610-c19a9e57bb17",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca",
+            "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+            "2b64c846-c427-5f9b-9e8d-e3590e1c0c80"
+          ]
+        },
+        {
+          "query": "multimodal-ontology",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "74ead857-a963-5c71-8cfe-934de67f19f3",
+            "a83040a2-b5a6-5338-a54b-670f4635f43f",
+            "c88cadc3-70ed-525a-8f30-22c3aecce111",
+            "2ae1429c-f261-5249-b94f-4ac309543857",
+            "310456a3-808d-5776-902d-d9d1a60167e1"
+          ]
+        }
+      ]
+    },
+    "semantic": {
+      "hit_at_5": 1,
+      "recall_known_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "facts": 16,
+      "literal_supported_facts": 16,
+      "answers_citing_known_target": 6,
+      "abstained": 0,
+      "per_query": [
+        {
+          "query": "kubernetes-infrastructure",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "6eeb08a7-3455-5b46-872c-b85895097721",
+            "15e8d506-9223-5567-86cf-ae1c0f12c685",
+            "9bfe8ff1-8953-57d3-95f0-65d4ff649c91",
+            "c88cadc3-70ed-525a-8f30-22c3aecce111",
+            "627e2cd8-d731-5067-9e3a-297eb943d825"
+          ]
+        },
+        {
+          "query": "inference-performance",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "310456a3-808d-5776-902d-d9d1a60167e1",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca",
+            "237b6c19-0559-598b-a39b-8ded0752ecc7",
+            "2ae1429c-f261-5249-b94f-4ac309543857",
+            "bac0dd18-1292-5744-9d8f-3d6e771808c5"
+          ]
+        },
+        {
+          "query": "mumbai-apprenticeship",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 1,
+          "literal_supported_facts": 1,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "5eb3e141-4cc6-5bac-be82-925fb0880606"
+          ]
+        },
+        {
+          "query": "frontend-ui",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "37dd4b93-df95-563d-b9f5-51d1741dc575",
+            "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960",
+            "2ae1429c-f261-5249-b94f-4ac309543857",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca",
+            "c0f07257-c944-5c59-ac62-9de07d83a054"
+          ]
+        },
+        {
+          "query": "database-administration",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5",
+            "c0f07257-c944-5c59-ac62-9de07d83a054",
+            "f08f2ded-48f5-5c35-8320-c7c1b0d8a316",
+            "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+            "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960"
+          ]
+        },
+        {
+          "query": "multimodal-ontology",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "74ead857-a963-5c71-8cfe-934de67f19f3",
+            "060d57c2-2094-517c-b385-8bad129616fc",
+            "237b6c19-0559-598b-a39b-8ded0752ecc7",
+            "c88cadc3-70ed-525a-8f30-22c3aecce111",
+            "fbe3aaf8-eceb-5b77-8092-d5d46f35f754"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "hit_at_5": 1,
+      "recall_known_at_5": 0.9166666666666666,
+      "reciprocal_rank_at_5": 1.0,
+      "facts": 16,
+      "literal_supported_facts": 16,
+      "answers_citing_known_target": 6,
+      "abstained": 0,
+      "per_query": [
+        {
+          "query": "kubernetes-infrastructure",
+          "hit_at_5": 1,
+          "recall_known_at_5": 0.5,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "6eeb08a7-3455-5b46-872c-b85895097721",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca",
+            "c88cadc3-70ed-525a-8f30-22c3aecce111",
+            "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960",
+            "2b64c846-c427-5f9b-9e8d-e3590e1c0c80"
+          ]
+        },
+        {
+          "query": "inference-performance",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "310456a3-808d-5776-902d-d9d1a60167e1",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca",
+            "2ae1429c-f261-5249-b94f-4ac309543857",
+            "237b6c19-0559-598b-a39b-8ded0752ecc7",
+            "2b64c846-c427-5f9b-9e8d-e3590e1c0c80"
+          ]
+        },
+        {
+          "query": "mumbai-apprenticeship",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 1,
+          "literal_supported_facts": 1,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "5eb3e141-4cc6-5bac-be82-925fb0880606"
+          ]
+        },
+        {
+          "query": "frontend-ui",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "37dd4b93-df95-563d-b9f5-51d1741dc575",
+            "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960",
+            "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+            "2ae1429c-f261-5249-b94f-4ac309543857",
+            "c0f07257-c944-5c59-ac62-9de07d83a054"
+          ]
+        },
+        {
+          "query": "database-administration",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5",
+            "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+            "79285530-e356-5aed-b610-c19a9e57bb17",
+            "c0f07257-c944-5c59-ac62-9de07d83a054",
+            "06e116bf-7fe4-5395-95d7-84111484f7ca"
+          ]
+        },
+        {
+          "query": "multimodal-ontology",
+          "hit_at_5": 1,
+          "recall_known_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "facts": 3,
+          "literal_supported_facts": 3,
+          "answers_citing_known_target": 1,
+          "abstained": 0,
+          "top_opportunities": [
+            "74ead857-a963-5c71-8cfe-934de67f19f3",
+            "c88cadc3-70ed-525a-8f30-22c3aecce111",
+            "a83040a2-b5a6-5338-a54b-670f4635f43f",
+            "310456a3-808d-5776-902d-d9d1a60167e1",
+            "2ae1429c-f261-5249-b94f-4ac309543857"
+          ]
+        }
+      ]
+    }
+  }
+}

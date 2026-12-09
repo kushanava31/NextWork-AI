@@ -1,0 +1,105 @@
+name: Verify NextWork
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867
+        with:
+          version: "0.13.13"
+      - name: Set up test services and Python
+        run: |
+          docker compose up -d --wait postgres redis
+          uv python install 3.12
+          uv sync --locked --extra api --extra applications
+          uv run --locked --extra applications playwright install --with-deps chromium
+      - name: Lint and test
+        env:
+          NEXTMOVE_TEST_DATABASE_URL: postgresql+psycopg://nextmove:nextmove_local@127.0.0.1:5432/nextmove
+          NEXTMOVE_TEST_REDIS_URL: redis://127.0.0.1:6379/15
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked --extra api --extra applications pytest -q
+      - name: Scan Python dependencies
+        run: |
+          uv export --locked --all-extras --no-dev --no-hashes --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/runtime.txt"
+          uvx pip-audit==2.10.1 --no-deps --disable-pip --strict -r "$RUNNER_TEMP/runtime.txt"
+  web-and-containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXTMOVE_DEPLOY_PROJECT: nextmove-ci
+      NEXTMOVE_COMPOSE_OVERRIDE: deploy/compose.clearance.yaml
+      NEXTMOVE_TEST_WEB_URL: http://127.0.0.1:3100
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24.22.3"
+      - name: Verify JavaScript and scan dependencies
+        working-directory: apps/web
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm audit --audit-level high
+          pnpm exec playwright install --with-deps chromium
+      - name: Boot production images and verify readiness
+        run: |
+          deploy/init-secrets.sh "$RUNNER_TEMP/nextmove-secrets"
+          printf 'NEXTMOVE_SECRETS_DIR=%s\n' "$RUNNER_TEMP/nextmove-secrets" >> "$GITHUB_ENV"
+          export NEXTMOVE_SECRETS_DIR="$RUNNER_TEMP/nextmove-secrets"
+          docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE" up --build --wait --wait-timeout 120
+          deploy/ops.sh status
+          deploy/ops.sh backup | deploy/ops.sh restore-drill nextmove_restore_ci
+          docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE" run --build --rm browser
+      - name: Verify production browser flows
+        run: |
+          stack=(docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE")
+          "${stack[@]}" exec -T api python -c 'import json; from nextmove_ai.api.app import app; print(json.dumps(app.openapi()))' > "$RUNNER_TEMP/openapi.json"
+          account=$("${stack[@]}" exec -T api python /app/boot.py python -c 'from nextmove_ai.profile.service import create_user; from nextmove_ai.storage.database import open_database; print(create_user(open_database()))')
+          NEXTMOVE_TEST_BETA_TOKEN=$("${stack[@]}" exec -T api python /app/boot.py python -m nextmove_ai.api.tokens "$account" --hours 1)
+          printf '::add-mask::%s\n' "$NEXTMOVE_TEST_BETA_TOKEN"
+          export NEXTMOVE_TEST_BETA_TOKEN
+          cd apps/web
+          pnpm exec openapi-typescript "$RUNNER_TEMP/openapi.json" -o "$RUNNER_TEMP/api.generated.ts"
+          cmp lib/api.generated.ts "$RUNNER_TEMP/api.generated.ts"
+          pnpm exec playwright test site.spec.ts beta.spec.ts
+      - name: Scan rebuilt runtime images
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+          scan_status=0
+          for image in nextmove-backend:beta nextmove-web:clearance nextmove-browser:clearance nextmove-postgres:clearance nextmove-redis:beta; do
+            echo "Scanning $image"
+            docker save -o "$RUNNER_TEMP/nextmove-image.tar" "$image"
+            if ! docker run --rm -v "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" \
+              -v "$RUNNER_TEMP/nextmove-image.tar:/scan/image.tar:ro" \
+              aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c image \
+              --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1; then
+              scan_status=1
+            fi
+          done
+          exit "$scan_status"
+      - name: Tear down temporary services
+        if: always()
+        run: |
+          if [ -n "${NEXTMOVE_SECRETS_DIR:-}" ]; then
+            docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE" down -v
+          fi

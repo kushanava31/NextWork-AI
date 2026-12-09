@@ -1,0 +1,22 @@
+# Public employer references inspected on 2026-12-08.
+[[employers]]
+board_url = "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
+employer_names = ["Razorpay", "Razorpay Software Private Limited", "Razorpay Software Limited"]
+website = "https://razorpay.com/"
+careers_url = "https://razorpay.com/careers/"
+recorded_career_link = true
+
+[[employers]]
+board_url = "https://jobs.lever.co/dnb"
+employer_names = ["Dun & Bradstreet", "Dun and Bradstreet"]
+website = "https://www.dnb.com/"
+careers_url = "https://www.dnb.com/en-us/about/careers.html"
+recorded_career_link = true
+
+[[employers]]
+board_url = "https://jobs.ashbyhq.com/sarvam"
+employer_names = ["Sarvam", "Sarvam AI"]
+website = "https://www.sarvam.ai/"
+careers_url = "https://www.sarvam.ai/careers"
+link_evidence_url = "https://www.sarvam.ai/careers/jobs/de6cc1ef-2adb-4629-b100-1a78cdf4e6ea"
+recorded_career_link = true

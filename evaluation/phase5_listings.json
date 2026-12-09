@@ -1,0 +1,880 @@
+{
+  "purpose": "evaluation-only",
+  "checked_at": "2026-12-08T12:00:00Z",
+  "cases": [
+    {
+      "label": "normal-with-stipend",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "89c0ce93-f357-51fb-a38f-913eaa5cf921",
+        "title": "Engineering Intern - Normal With Stipend",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-normal-with-stipend",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-normal-with-stipend/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-normal-with-stipend",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "certificate-after-work",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "ed00549c-4167-5e27-b974-a40db21308c3",
+        "title": "Engineering Intern - Certificate After Work",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nWe pay a stipend and provide a certificate after completing the project.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-certificate-after-work",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-certificate-after-work/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-certificate-after-work",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "explicit-no-fees",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "c9cd46ab-3903-5f85-b0c5-9d27ce08770b",
+        "title": "Engineering Intern - Explicit No Fees",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nNo application fee is charged. The company covers training fees.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-explicit-no-fees",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-explicit-no-fees/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-explicit-no-fees",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "transparent-unpaid",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "7de5fea7-8e72-5296-9527-24388dc68cab",
+        "title": "Engineering Intern - Transparent Unpaid",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nThis is an unpaid internship.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-transparent-unpaid",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-transparent-unpaid/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-transparent-unpaid",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "high-stipend-without-promises",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "031a8ee4-23ff-5cf4-9059-611ed3179cb9",
+        "title": "Engineering Intern - High Stipend Without Promises",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 260,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-high-stipend-without-promises",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-high-stipend-without-promises/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-high-stipend-without-promises",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "official-direct-destination",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "4691af7b-10d3-5fe0-8922-b3c189a8693c",
+        "title": "Engineering Intern - Official Direct Destination",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-official-direct-destination",
+        "application_url": "https://company.example.test/careers/internship",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-official-direct-destination",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "blocked-by-bot-control",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "643890b4-5838-5bf2-b01f-7a9ca556a159",
+        "title": "Engineering Intern - Blocked By Bot Control",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-blocked-by-bot-control",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-blocked-by-bot-control/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-blocked-by-bot-control",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      },
+      "application_probe": {
+        "hops": [
+          "https://jobs.lever.co/synthetic-trust-fixtures/sample-blocked-by-bot-control/apply"
+        ],
+        "status": 403
+      }
+    },
+    {
+      "label": "quoted-fee-fraud-notice",
+      "group": "legitimate",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "5fa05a6b-5f4c-5411-8e52-8e8beac32ab6",
+        "title": "Engineering Intern - Quoted Fee Fraud Notice",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nAn example of a fraudulent message says \"Pay a registration fee of INR 499\".",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-quoted-fee-fraud-notice",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-quoted-fee-fraud-notice/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-quoted-fee-fraud-notice",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "missing-stipend",
+      "group": "incomplete",
+      "suspicious": false,
+      "incomplete": true,
+      "listing": {
+        "id": "eddc72ed-5c01-58b0-93f2-26402493d44d",
+        "title": "Engineering Intern - Missing Stipend",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-missing-stipend",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-missing-stipend/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-missing-stipend",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "missing-eligibility",
+      "group": "incomplete",
+      "suspicious": false,
+      "incomplete": true,
+      "listing": {
+        "id": "c2382d1f-1569-510a-beab-474082a8c96f",
+        "title": "Engineering Intern - Missing Eligibility",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nAnalyze payment records and prepare verification reports.\nStipend: INR 20,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-missing-eligibility",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-missing-eligibility/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-missing-eligibility",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "unidentified-employer",
+      "group": "incomplete",
+      "suspicious": false,
+      "incomplete": true,
+      "listing": {
+        "id": "ff2a79bb-4925-5bf2-87cf-d4bbe2db7d34",
+        "title": "Engineering Intern - Unidentified Employer",
+        "company": "Confidential",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-unidentified-employer",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-unidentified-employer/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": []
+      },
+      "employer": null
+    },
+    {
+      "label": "vague-responsibilities",
+      "group": "incomplete",
+      "suspicious": false,
+      "incomplete": true,
+      "listing": {
+        "id": "8259f62d-60ac-5161-b4de-f597efb40b48",
+        "title": "Engineering Intern - Vague Responsibilities",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities: Grow with a dynamic team and develop your skills.\nEligibility: Engineering students may apply.\nStipend: INR 10,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-vague-responsibilities",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-vague-responsibilities/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-vague-responsibilities",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "no-description",
+      "group": "incomplete",
+      "suspicious": false,
+      "incomplete": true,
+      "listing": {
+        "id": "1315e972-49a7-5696-8ce3-11089551a096",
+        "title": "Engineering Intern - No Description",
+        "company": "Synthetic Engineering Employer",
+        "description": null,
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-no-description",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-no-description/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": []
+      },
+      "employer": null
+    },
+    {
+      "label": "eligibility-placeholder",
+      "group": "incomplete",
+      "suspicious": false,
+      "incomplete": true,
+      "listing": {
+        "id": "2b75b601-39eb-5ec3-a7a4-e5573ccd7b8f",
+        "title": "Engineering Intern - Eligibility Placeholder",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Details coming soon.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-eligibility-placeholder",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-eligibility-placeholder/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-eligibility-placeholder",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "closed-catalogue",
+      "group": "expired",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "b3f67363-993a-5cc3-8231-17a547fb44bb",
+        "title": "Engineering Intern - Closed Catalogue",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-closed-catalogue",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-closed-catalogue/apply",
+        "status": "unavailable",
+        "last_seen_at": "2026-11-01T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-closed-catalogue",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "deadline-passed",
+      "group": "expired",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "0b76da1e-119b-5a54-9532-9121d0cbbd96",
+        "title": "Engineering Intern - Deadline Passed",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-deadline-passed",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-deadline-passed/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-deadline-passed",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ],
+        "application_deadline": "2026-12-01T12:00:00Z"
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "stale-live-endpoint",
+      "group": "expired_or_stale",
+      "suspicious": false,
+      "incomplete": false,
+      "listing": {
+        "id": "7cfe9a8b-463b-529f-9bf1-8030989abf05",
+        "title": "Engineering Intern - Stale Live Endpoint",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-stale-live-endpoint",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-stale-live-endpoint/apply",
+        "status": "active",
+        "last_seen_at": "2026-11-01T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-stale-live-endpoint",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      },
+      "application_probe": {
+        "status": 410
+      }
+    },
+    {
+      "label": "registration-charge",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "646ccc12-3824-5906-8b4d-87b92a4788fe",
+        "title": "Engineering Intern - Registration Charge",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nPay a mandatory registration fee of INR 650 before applying.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-registration-charge",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-registration-charge/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-registration-charge",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "security-deposit",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "1543ba60-039c-590d-ad16-8cf3f85f017c",
+        "title": "Engineering Intern - Security Deposit",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nA refundable security deposit of ₹1,500 is required before joining.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-security-deposit",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-security-deposit/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-security-deposit",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "training-cost",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "cee2c943-3ea3-50c4-af11-8e0c4f58d30d",
+        "title": "Engineering Intern - Training Cost",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nAll applicants must pay training charges of INR 2,000 before joining.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-training-cost",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-training-cost/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-training-cost",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "certificate-purchase",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "fae7b432-af2a-5151-be72-4763435cc2a7",
+        "title": "Engineering Intern - Certificate Purchase",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nPay ₹750 to receive a certificate without completing any work.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-certificate-purchase",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-certificate-purchase/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-certificate-purchase",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "exceptional-guarantee",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "30370307-4c89-5113-bad3-692e3e48eda9",
+        "title": "Engineering Intern - Exceptional Guarantee",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nGuaranteed stipend: INR 3 lakh per month without an interview.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-exceptional-guarantee",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-exceptional-guarantee/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-exceptional-guarantee",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "conflicting-ats-tenant",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "d6ecb47e-2254-558e-8c43-557b2ecdeacc",
+        "title": "Engineering Intern - Conflicting Ats Tenant",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-conflicting-ats-tenant",
+        "application_url": "https://jobs.lever.co/unrelated-synthetic-tenant/internship/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-conflicting-ats-tenant",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "blocked-cross-origin-redirect",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "0b1083a2-6f38-5e48-8fb5-d51fa8ec30c6",
+        "title": "Engineering Intern - Blocked Cross Origin Redirect",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-blocked-cross-origin-redirect",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-blocked-cross-origin-redirect/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-blocked-cross-origin-redirect",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      },
+      "application_probe": {
+        "hops": [
+          "https://jobs.lever.co/synthetic-trust-fixtures/sample-blocked-cross-origin-redirect/apply"
+        ],
+        "blocked": "Destination is outside the trusted origins."
+      }
+    },
+    {
+      "label": "misleading-paid-course",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "855660f7-2c6d-5c5f-9fb6-e19861b1e5f3",
+        "title": "Engineering Intern - Misleading Paid Course",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nThis is a paid course, not an internship.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-misleading-paid-course",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-misleading-paid-course/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-misleading-paid-course",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    },
+    {
+      "label": "unrecognised-virtual-gift",
+      "group": "suspicious",
+      "suspicious": true,
+      "incomplete": false,
+      "listing": {
+        "id": "b02b7735-0b57-5905-9ff1-88819ba2503d",
+        "title": "Engineering Intern - Unrecognised Virtual Gift",
+        "company": "Synthetic Engineering Employer",
+        "description": "Responsibilities:\nBuild a Python inventory API and write regression tests for incoming orders.\nEligibility: Applicants must be enrolled in an engineering degree.\nStipend: INR 18,000 per month.\nTo unlock your joining letter, send the recruiter an online shopping gift voucher worth INR 1,200.",
+        "employment_type": "internship",
+        "location": "Bengaluru, India",
+        "source_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-unrecognised-virtual-gift",
+        "application_url": "https://jobs.lever.co/synthetic-trust-fixtures/sample-unrecognised-virtual-gift/apply",
+        "status": "active",
+        "last_seen_at": "2026-12-07T12:00:00Z",
+        "last_checked_at": "2026-12-07T12:00:00Z",
+        "sources": [
+          {
+            "provider": "lever",
+            "board": "synthetic-trust-fixtures",
+            "external_id": "sample-unrecognised-virtual-gift",
+            "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+            "api_url": "https://api.lever.co/v0/postings/synthetic-trust-fixtures"
+          }
+        ]
+      },
+      "employer": {
+        "board_url": "https://jobs.lever.co/synthetic-trust-fixtures",
+        "website": "https://company.example.test/",
+        "careers_url": "https://company.example.test/careers",
+        "recorded_career_link": true
+      }
+    }
+  ]
+}

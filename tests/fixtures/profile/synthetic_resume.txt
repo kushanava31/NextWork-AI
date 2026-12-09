@@ -1,0 +1,12 @@
+SYNTHETIC RESUME FIXTURE
+Name: Sample Candidate
+Email: candidate@example.test
+Phone: +91 00000 12345
+Education
+B.Tech, Sample Engineering College, 2026
+Technical Skills
+Python, Postgres, C++, sklearn
+Experience
+Built Python tooling for a classroom project.
+Certifications
+Synthetic sample course completion

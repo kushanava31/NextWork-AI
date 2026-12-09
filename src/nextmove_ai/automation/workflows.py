@@ -1,0 +1,170 @@
+"""Career-specific jobs shared by the scheduler and worker."""
+
+import asyncio
+from datetime import UTC, datetime, timedelta
+from uuid import UUID
+
+import httpx
+from sqlalchemy import Engine, exists, select
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import Session
+
+from nextmove_ai.applications.schema import ApplicationRow
+from nextmove_ai.discovery.directory import load_directory
+from nextmove_ai.discovery.sources.base import JsonHttpClient
+from nextmove_ai.recommendations.service import recommend
+from nextmove_ai.storage.ingestion import ingest
+from nextmove_ai.storage.queries import revalidation_boards
+
+from .calendar import publish_reminders
+from .google import Google, OAuthClient, ProviderError
+from .mail import notify, poll_gmail
+from .schedule import GLOBAL
+from .schema import MailSignal, Notification, RecommendationSnapshot
+
+TERMINATING_SIGNALS = ("rejection", "offer", "interview")
+
+
+def _catalogue(engine: Engine, workflow: str) -> dict:
+    mode = "import" if workflow == "discover" else "revalidate"
+    boards = (
+        load_directory().boards if mode == "import" else revalidation_boards(engine)
+    )
+    if not boards:
+        return {"boards": 0}
+
+    async def collect():
+        async with httpx.AsyncClient(timeout=12, follow_redirects=False) as client:
+            return await ingest(engine, boards, JsonHttpClient(client), mode)
+
+    result = asyncio.run(collect())
+    failed = sum(item.status == "failed" for item in result)
+    partial = sum(item.status == "partial" for item in result)
+    if failed == len(result):
+        raise ProviderError("all_boards_failed", retryable=True)
+    return {
+        "boards": len(result),
+        "failed": failed,
+        "partial": partial,
+        "boards_needing_review": [item.board for item in result if item.status != "ok"],
+    }
+
+
+def _recommendations(engine: Engine, user_id: UUID, now: datetime) -> dict:
+    result = recommend(engine, user_id, india_only=True, limit=8)
+    entries = [
+        {
+            "opportunity_id": str(item.opportunity_id),
+            "company": item.company,
+            "title": item.title,
+            "source_url": str(item.source_url) if item.source_url else None,
+            "eligibility": item.eligibility.value,
+            "relevance_score": item.relevance_score,
+        }
+        for item in result.results
+    ]
+    with Session(engine) as session, session.begin():
+        session.execute(
+            insert(RecommendationSnapshot)
+            .values(
+                user_id=user_id,
+                updated_at=now,
+                entries=entries,
+            )
+            .on_conflict_do_update(
+                index_elements=["user_id"],
+                set_={"updated_at": now, "entries": entries},
+                where=RecommendationSnapshot.updated_at < now,
+            )
+        )
+    return {"count": len(entries)}
+
+
+def _reminders(engine: Engine, user_id: UUID, now: datetime) -> dict:
+    with Session(engine) as session, session.begin():
+        due = session.scalars(
+            select(ApplicationRow)
+            .where(
+                ApplicationRow.user_id == user_id,
+                ApplicationRow.mode == "manual",
+                ApplicationRow.state == "reported",
+                ApplicationRow.updated_at <= now - timedelta(days=7),
+                ~exists().where(
+                    MailSignal.user_id == user_id,
+                    MailSignal.application_id == ApplicationRow.id,
+                    MailSignal.kind.in_(TERMINATING_SIGNALS),
+                ),
+            )
+            .order_by(ApplicationRow.id)
+        )
+        count = 0
+        for row in due:
+            target = row.preview["target"]
+            count += notify(
+                session,
+                user_id,
+                f"follow_up:{row.id}",
+                "follow_up",
+                {
+                    "application_id": str(row.id),
+                    "company": target["employer"],
+                    "title": target["job_title"],
+                    "suggestion": "Review the application status and decide whether to follow up.",
+                },
+                now,
+            )
+    return {"created": count}
+
+
+def _briefing(engine: Engine, user_id: UUID, slot: str, now: datetime) -> dict:
+    with Session(engine) as session, session.begin():
+        snapshot = session.get(RecommendationSnapshot, user_id)
+        recent = list(
+            session.scalars(
+                select(Notification)
+                .where(
+                    Notification.user_id == user_id,
+                    Notification.kind != "briefing",
+                    Notification.created_at >= now - timedelta(days=1),
+                )
+                .order_by(Notification.created_at.desc(), Notification.key)
+                .limit(12)
+            )
+        )
+        created = notify(
+            session,
+            user_id,
+            f"briefing:{slot}",
+            "briefing",
+            {
+                "date": slot,
+                "recommendations": snapshot.entries[:5] if snapshot else [],
+                "recommendations_as_of": snapshot.updated_at.isoformat()
+                if snapshot
+                else None,
+                "recent_notification_kinds": [item.kind for item in recent],
+            },
+            now,
+        )
+    return {"created": created}
+
+
+def execute(engine: Engine, workflow: str, scope: str, slot: str) -> dict:
+    if workflow in GLOBAL:
+        return _catalogue(engine, workflow)
+    now = datetime.now(UTC)
+    user_id = UUID(scope)
+    if workflow in {"gmail", "calendar"}:
+        config = OAuthClient.from_environment(workflow)
+        with httpx.Client(timeout=httpx.Timeout(6, connect=3), trust_env=False) as http:
+            google = Google(http, config)
+            return (
+                poll_gmail(engine, user_id, google, now)
+                if workflow == "gmail"
+                else publish_reminders(engine, user_id, google)
+            )
+    if workflow == "recommendations":
+        return _recommendations(engine, user_id, now)
+    if workflow == "reminders":
+        return _reminders(engine, user_id, now)
+    return _briefing(engine, user_id, slot, now)

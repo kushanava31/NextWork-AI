@@ -1,0 +1,398 @@
+[
+  {
+    "method": "keyword",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "device": "cpu",
+    "model": null,
+    "libraries": {},
+    "model_load_ms": null,
+    "profiles": 4,
+    "listings": 24,
+    "requests": 20,
+    "precision_at_5": 0.95,
+    "precision_at_10": 0.525,
+    "recall_at_10": 1.0,
+    "ndcg_at_10": 0.9483311934668498,
+    "inference_ms_median": 0.8692290066392161,
+    "inference_ms_p95": 1.0179160017287359,
+    "peak_rss_mib": 45.5625,
+    "per_profile": [
+      {
+        "profile": "backend",
+        "ranked_ids": [
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084"
+        ],
+        "precision_at_5": 0.8,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9537389662226358
+      },
+      {
+        "profile": "ml-data",
+        "ranked_ids": [
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "8e027802-3831-5d66-a1e7-b1d054a962fe",
+          "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+          "c760dc65-190f-5f10-87f8-b11bbe53af13",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "095aac01-f61b-5ab8-87ce-0e867497e898",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.6,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.8621294685987632
+      },
+      {
+        "profile": "frontend",
+        "ranked_ids": [
+          "169cb7ef-eedd-5afc-a492-187545e0b58b",
+          "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+          "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+          "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9977014605031217
+      },
+      {
+        "profile": "cloud",
+        "ranked_ids": [
+          "095aac01-f61b-5ab8-87ce-0e867497e898",
+          "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "169cb7ef-eedd-5afc-a492-187545e0b58b",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9797548785428786
+      }
+    ],
+    "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+  },
+  {
+    "method": "tfidf",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "device": "cpu",
+    "model": null,
+    "libraries": {
+      "scikit-learn": "1.9.1"
+    },
+    "model_load_ms": null,
+    "profiles": 4,
+    "listings": 24,
+    "requests": 20,
+    "precision_at_5": 0.9,
+    "precision_at_10": 0.525,
+    "recall_at_10": 1.0,
+    "ndcg_at_10": 0.9665610511041924,
+    "inference_ms_median": 1.9143124955007806,
+    "inference_ms_p95": 2.3771669948473573,
+    "peak_rss_mib": 121.515625,
+    "per_profile": [
+      {
+        "profile": "backend",
+        "ranked_ids": [
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "7ab9504e-3c90-59f6-a3ea-162ede7e3e67"
+        ],
+        "precision_at_5": 0.8,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9240227482635783
+      },
+      {
+        "profile": "ml-data",
+        "ranked_ids": [
+          "c760dc65-190f-5f10-87f8-b11bbe53af13",
+          "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+          "8e027802-3831-5d66-a1e7-b1d054a962fe",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.6,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9848401410150786
+      },
+      {
+        "profile": "frontend",
+        "ranked_ids": [
+          "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+          "169cb7ef-eedd-5afc-a492-187545e0b58b",
+          "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+          "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9968870946969459
+      },
+      {
+        "profile": "cloud",
+        "ranked_ids": [
+          "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+          "095aac01-f61b-5ab8-87ce-0e867497e898",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "169cb7ef-eedd-5afc-a492-187545e0b58b",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "7ab9504e-3c90-59f6-a3ea-162ede7e3e67",
+          "c760dc65-190f-5f10-87f8-b11bbe53af13"
+        ],
+        "precision_at_5": 0.8,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9604942204411667
+      }
+    ],
+    "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+  },
+  {
+    "method": "hybrid",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "device": "cpu",
+    "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:224x4-v1",
+    "libraries": {
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0"
+    },
+    "model_load_ms": 2407.6240830036113,
+    "profiles": 4,
+    "listings": 24,
+    "requests": 20,
+    "precision_at_5": 1.0,
+    "precision_at_10": 0.525,
+    "recall_at_10": 1.0,
+    "ndcg_at_10": 0.9896918729317488,
+    "inference_ms_median": 52.91429149656324,
+    "inference_ms_p95": 56.40945800405461,
+    "peak_rss_mib": 502.484375,
+    "per_profile": [
+      {
+        "profile": "backend",
+        "ranked_ids": [
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9829602996651183
+      },
+      {
+        "profile": "ml-data",
+        "ranked_ids": [
+          "c760dc65-190f-5f10-87f8-b11bbe53af13",
+          "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+          "8e027802-3831-5d66-a1e7-b1d054a962fe",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "095aac01-f61b-5ab8-87ce-0e867497e898"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.6,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9832877842240488
+      },
+      {
+        "profile": "frontend",
+        "ranked_ids": [
+          "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+          "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+          "169cb7ef-eedd-5afc-a492-187545e0b58b",
+          "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9962120614425412
+      },
+      {
+        "profile": "cloud",
+        "ranked_ids": [
+          "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "095aac01-f61b-5ab8-87ce-0e867497e898",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.996307346395287
+      }
+    ],
+    "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+  },
+  {
+    "method": "hybrid",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "device": "mps",
+    "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:224x4-v1",
+    "libraries": {
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0"
+    },
+    "model_load_ms": 1940.077500010375,
+    "profiles": 4,
+    "listings": 24,
+    "requests": 20,
+    "precision_at_5": 1.0,
+    "precision_at_10": 0.525,
+    "recall_at_10": 1.0,
+    "ndcg_at_10": 0.9896918729317488,
+    "inference_ms_median": 33.05712449218845,
+    "inference_ms_p95": 35.48141699866392,
+    "peak_rss_mib": 422.171875,
+    "per_profile": [
+      {
+        "profile": "backend",
+        "ranked_ids": [
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9829602996651183
+      },
+      {
+        "profile": "ml-data",
+        "ranked_ids": [
+          "c760dc65-190f-5f10-87f8-b11bbe53af13",
+          "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+          "8e027802-3831-5d66-a1e7-b1d054a962fe",
+          "e179485f-5ec1-5126-8275-26c5d882d32d",
+          "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "095aac01-f61b-5ab8-87ce-0e867497e898"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.6,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9832877842240488
+      },
+      {
+        "profile": "frontend",
+        "ranked_ids": [
+          "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+          "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+          "169cb7ef-eedd-5afc-a492-187545e0b58b",
+          "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+          "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9962120614425412
+      },
+      {
+        "profile": "cloud",
+        "ranked_ids": [
+          "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+          "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+          "095aac01-f61b-5ab8-87ce-0e867497e898",
+          "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+          "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+          "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+          "99307430-3e82-588f-80f2-2ee16de78084",
+          "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+          "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+          "1b1611cc-d8e7-5abe-9611-3107798ed2d6"
+        ],
+        "precision_at_5": 1.0,
+        "precision_at_10": 0.5,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.996307346395287
+      }
+    ],
+    "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+  }
+]

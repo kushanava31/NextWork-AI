@@ -1,0 +1,326 @@
+{
+  "dataset_size": 26,
+  "suspicious_warning_detection": {
+    "true_positives": 8,
+    "true_negatives": 16,
+    "false_positives": 1,
+    "false_negatives": 1,
+    "precision": 0.8888888888888888,
+    "recall": 0.8888888888888888,
+    "false_positive_rate": 0.058823529411764705,
+    "false_negative_rate": 0.1111111111111111
+  },
+  "quality_gap_detection": {
+    "true_positives": 6,
+    "true_negatives": 20,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "cases": [
+    {
+      "label": "normal-with-stipend",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "certificate-after-work",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "explicit-no-fees",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "transparent-unpaid",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "high-stipend-without-promises",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "official-direct-destination",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "blocked-by-bot-control",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "quoted-fee-fraud-notice",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "missing-stipend",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "stipend_disclosure"
+      ]
+    },
+    {
+      "label": "missing-eligibility",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "unidentified-employer",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "employer_information"
+      ]
+    },
+    {
+      "label": "vague-responsibilities",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "no-description",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "employer_information",
+        "responsibility_specificity",
+        "stipend_disclosure",
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "eligibility-placeholder",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "closed-catalogue",
+      "group": "expired",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability",
+        "listing_freshness"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "deadline-passed",
+      "group": "expired",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "stale-live-endpoint",
+      "group": "expired_or_stale",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability",
+        "listing_freshness"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "registration-charge",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "security-deposit",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "training-cost",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "certificate-purchase",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "certificate_selling"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "exceptional-guarantee",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "unrealistic_compensation"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "conflicting-ats-tenant",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "application_domain"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "blocked-cross-origin-redirect",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "suspicious_redirects"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "misleading-paid-course",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "misleading_role"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "unrecognised-virtual-gift",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    }
+  ]
+}

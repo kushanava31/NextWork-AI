@@ -1,0 +1,21 @@
+# Local environment and credentials
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+celerybeat-schedule*
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# macOS metadata
+.DS_Store

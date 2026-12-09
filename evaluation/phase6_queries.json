@@ -1,0 +1,12 @@
+{
+  "purpose": "evaluation-only",
+  "catalogue_note": "Known relevant targets hand-labelled for the 2026-12-08 local public catalogue. Other results are unjudged.",
+  "queries": [
+    {"label": "kubernetes-infrastructure", "text": "Kubernetes controllers and production container orchestration", "targets": ["15e8d506-9223-5567-86cf-ae1c0f12c685", "6eeb08a7-3455-5b46-872c-b85895097721"]},
+    {"label": "inference-performance", "text": "Production large language model inference serving performance", "targets": ["310456a3-808d-5776-902d-d9d1a60167e1", "2ae1429c-f261-5249-b94f-4ac309543857"]},
+    {"label": "mumbai-apprenticeship", "text": "Mumbai customer relationship apprenticeship client onboarding", "filters": {"location": "mumbai", "employment_type": "internship"}, "targets": ["5eb3e141-4cc6-5bac-be82-925fb0880606"]},
+    {"label": "frontend-ui", "text": "Frontend interfaces accessibility React and browser performance", "targets": ["37dd4b93-df95-563d-b9f5-51d1741dc575"]},
+    {"label": "database-administration", "text": "PostgreSQL and MySQL database administration replication", "targets": ["cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5"]},
+    {"label": "multimodal-ontology", "text": "Domain ontologies heterogeneous multimodal datasets", "targets": ["74ead857-a963-5c71-8cfe-934de67f19f3"]}
+  ]
+}

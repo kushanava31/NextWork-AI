@@ -1,0 +1,3 @@
+Built a FastAPI service for a synthetic lab inventory project.
+Used PostgreSQL for inventory records.
+Planned to use Docker in a future release.

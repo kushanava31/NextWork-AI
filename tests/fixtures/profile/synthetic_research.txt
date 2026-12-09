@@ -1,0 +1,4 @@
+SYNTHETIC RESEARCH FIXTURE
+Title: A simulated benchmark of text classifiers
+We evaluated the simulated classifiers using scikit-learn.
+Prior work mentions PyTorch.

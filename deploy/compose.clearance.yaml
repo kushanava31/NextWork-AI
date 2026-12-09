@@ -1,0 +1,16 @@
+# Use a new Compose project with this override. Restore a logical dump into
+# the new database as described in the release-clearance runbook.
+services:
+  web:
+    image: nextmove-web:clearance
+  browser:
+    image: nextmove-browser:clearance
+  postgres:
+    image: nextmove-postgres:clearance
+    build:
+      target: postgres-clearance
+    volumes:
+      - postgres_alpine:/var/lib/postgresql/data
+
+volumes:
+  postgres_alpine:

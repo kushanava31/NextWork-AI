@@ -1,0 +1,1333 @@
+{
+  "evaluation_date": "2026-12-09 Asia/Kolkata",
+  "test_runs": {
+    "python": {
+      "tests": "211",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "31.783"
+    },
+    "frontend_unit_passed": 4,
+    "playwright_passed": 5
+  },
+  "ranking": [
+    {
+      "method": "keyword",
+      "platform": "macOS-26.6-arm64-arm-64bit",
+      "device": "cpu",
+      "model": null,
+      "libraries": {},
+      "model_load_ms": null,
+      "profiles": 4,
+      "listings": 24,
+      "requests": 20,
+      "precision_at_5": 0.95,
+      "precision_at_10": 0.525,
+      "recall_at_10": 1.0,
+      "ndcg_at_10": 0.9483311934668498,
+      "inference_ms_median": 1.6500624988111667,
+      "inference_ms_p95": 1.9037500023841858,
+      "peak_rss_mib": 47.0,
+      "per_profile": [
+        {
+          "profile": "backend",
+          "ranked_ids": [
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+            "e179485f-5ec1-5126-8275-26c5d882d32d",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+            "99307430-3e82-588f-80f2-2ee16de78084"
+          ],
+          "precision_at_5": 0.8,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9537389662226358
+        },
+        {
+          "profile": "ml-data",
+          "ranked_ids": [
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "8e027802-3831-5d66-a1e7-b1d054a962fe",
+            "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+            "c760dc65-190f-5f10-87f8-b11bbe53af13",
+            "e179485f-5ec1-5126-8275-26c5d882d32d",
+            "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+            "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+            "095aac01-f61b-5ab8-87ce-0e867497e898",
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.6,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.8621294685987632
+        },
+        {
+          "profile": "frontend",
+          "ranked_ids": [
+            "169cb7ef-eedd-5afc-a492-187545e0b58b",
+            "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+            "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+            "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+            "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+            "99307430-3e82-588f-80f2-2ee16de78084",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9977014605031217
+        },
+        {
+          "profile": "cloud",
+          "ranked_ids": [
+            "095aac01-f61b-5ab8-87ce-0e867497e898",
+            "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+            "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+            "99307430-3e82-588f-80f2-2ee16de78084",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "169cb7ef-eedd-5afc-a492-187545e0b58b",
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9797548785428786
+        }
+      ],
+      "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+    },
+    {
+      "method": "tfidf",
+      "platform": "macOS-26.6-arm64-arm-64bit",
+      "device": "cpu",
+      "model": null,
+      "libraries": {
+        "scikit-learn": "1.9.1"
+      },
+      "model_load_ms": null,
+      "profiles": 4,
+      "listings": 24,
+      "requests": 20,
+      "precision_at_5": 0.9,
+      "precision_at_10": 0.525,
+      "recall_at_10": 1.0,
+      "ndcg_at_10": 0.9665610511041924,
+      "inference_ms_median": 2.6611664943629876,
+      "inference_ms_p95": 3.463625005679205,
+      "peak_rss_mib": 122.984375,
+      "per_profile": [
+        {
+          "profile": "backend",
+          "ranked_ids": [
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+            "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "7ab9504e-3c90-59f6-a3ea-162ede7e3e67"
+          ],
+          "precision_at_5": 0.8,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9240227482635783
+        },
+        {
+          "profile": "ml-data",
+          "ranked_ids": [
+            "c760dc65-190f-5f10-87f8-b11bbe53af13",
+            "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+            "8e027802-3831-5d66-a1e7-b1d054a962fe",
+            "e179485f-5ec1-5126-8275-26c5d882d32d",
+            "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.6,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9848401410150786
+        },
+        {
+          "profile": "frontend",
+          "ranked_ids": [
+            "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+            "169cb7ef-eedd-5afc-a492-187545e0b58b",
+            "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+            "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+            "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+            "99307430-3e82-588f-80f2-2ee16de78084",
+            "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9968870946969459
+        },
+        {
+          "profile": "cloud",
+          "ranked_ids": [
+            "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+            "095aac01-f61b-5ab8-87ce-0e867497e898",
+            "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "169cb7ef-eedd-5afc-a492-187545e0b58b",
+            "99307430-3e82-588f-80f2-2ee16de78084",
+            "7ab9504e-3c90-59f6-a3ea-162ede7e3e67",
+            "c760dc65-190f-5f10-87f8-b11bbe53af13"
+          ],
+          "precision_at_5": 0.8,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9604942204411667
+        }
+      ],
+      "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+    },
+    {
+      "method": "hybrid",
+      "platform": "macOS-26.6-arm64-arm-64bit",
+      "device": "mps",
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:224x4-v1",
+      "libraries": {
+        "sentence-transformers": "6.3.0",
+        "torch": "2.15.0"
+      },
+      "model_load_ms": 3069.975249993149,
+      "profiles": 4,
+      "listings": 24,
+      "requests": 20,
+      "precision_at_5": 1.0,
+      "precision_at_10": 0.525,
+      "recall_at_10": 1.0,
+      "ndcg_at_10": 0.9858874043248631,
+      "inference_ms_median": 38.296707993140444,
+      "inference_ms_p95": 49.492582998936996,
+      "peak_rss_mib": 465.265625,
+      "per_profile": [
+        {
+          "profile": "backend",
+          "ranked_ids": [
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+            "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+            "e179485f-5ec1-5126-8275-26c5d882d32d",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9829602996651183
+        },
+        {
+          "profile": "ml-data",
+          "ranked_ids": [
+            "c760dc65-190f-5f10-87f8-b11bbe53af13",
+            "8e027802-3831-5d66-a1e7-b1d054a962fe",
+            "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+            "e179485f-5ec1-5126-8275-26c5d882d32d",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+            "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+            "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "095aac01-f61b-5ab8-87ce-0e867497e898"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.6,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9832877842240488
+        },
+        {
+          "profile": "frontend",
+          "ranked_ids": [
+            "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+            "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+            "169cb7ef-eedd-5afc-a492-187545e0b58b",
+            "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+            "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+            "99307430-3e82-588f-80f2-2ee16de78084",
+            "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9962120614425412
+        },
+        {
+          "profile": "cloud",
+          "ranked_ids": [
+            "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+            "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+            "095aac01-f61b-5ab8-87ce-0e867497e898",
+            "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+            "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+            "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+            "99307430-3e82-588f-80f2-2ee16de78084",
+            "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+            "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+            "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e"
+          ],
+          "precision_at_5": 1.0,
+          "precision_at_10": 0.5,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.981089471967744
+        }
+      ],
+      "dataset_sha256": "ea43aa2bcb526629326c4b56706bd32b77e4ce81ef009705b978ffa783eef923"
+    }
+  ],
+  "retrieval": {
+    "queries": 6,
+    "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:224x4-v1",
+    "methods": {
+      "keyword": {
+        "median_retrieval_ms": 17.348124507407192,
+        "hit_at_5": 0.8333333333333334,
+        "recall_known_at_5": 0.75,
+        "reciprocal_rank_at_5": 0.8333333333333334,
+        "facts": 16,
+        "literal_supported_facts": 16,
+        "answers_citing_known_target": 4,
+        "abstained": 0,
+        "per_query": [
+          {
+            "query": "kubernetes-infrastructure",
+            "retrieval_ms": 31.384625006467104,
+            "hit_at_5": 0,
+            "recall_known_at_5": 0.0,
+            "reciprocal_rank_at_5": 0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 0,
+            "abstained": 0,
+            "top_opportunities": [
+              "ea796ba6-a26d-5455-afca-8d38384c2a43",
+              "b8420469-2300-5d56-aea9-674d55244831",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca",
+              "2b64c846-c427-5f9b-9e8d-e3590e1c0c80",
+              "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960"
+            ]
+          },
+          {
+            "query": "inference-performance",
+            "retrieval_ms": 18.812209003954194,
+            "hit_at_5": 1,
+            "recall_known_at_5": 0.5,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 0,
+            "abstained": 0,
+            "top_opportunities": [
+              "310456a3-808d-5776-902d-d9d1a60167e1",
+              "ea796ba6-a26d-5455-afca-8d38384c2a43",
+              "9bfe8ff1-8953-57d3-95f0-65d4ff649c91",
+              "a68cfe2c-a239-5745-8b72-e9c533c78615",
+              "b8420469-2300-5d56-aea9-674d55244831"
+            ]
+          },
+          {
+            "query": "mumbai-apprenticeship",
+            "retrieval_ms": 5.377458001021296,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 1,
+            "literal_supported_facts": 1,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "5eb3e141-4cc6-5bac-be82-925fb0880606"
+            ]
+          },
+          {
+            "query": "frontend-ui",
+            "retrieval_ms": 17.423208002583124,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "37dd4b93-df95-563d-b9f5-51d1741dc575",
+              "2ae1429c-f261-5249-b94f-4ac309543857",
+              "310456a3-808d-5776-902d-d9d1a60167e1",
+              "f8517e15-0096-5e1d-bc51-cb3454691e71",
+              "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960"
+            ]
+          },
+          {
+            "query": "database-administration",
+            "retrieval_ms": 17.27304101223126,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5",
+              "79285530-e356-5aed-b610-c19a9e57bb17",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca",
+              "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+              "2b64c846-c427-5f9b-9e8d-e3590e1c0c80"
+            ]
+          },
+          {
+            "query": "multimodal-ontology",
+            "retrieval_ms": 13.177792003261857,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "74ead857-a963-5c71-8cfe-934de67f19f3",
+              "a83040a2-b5a6-5338-a54b-670f4635f43f",
+              "c88cadc3-70ed-525a-8f30-22c3aecce111",
+              "2ae1429c-f261-5249-b94f-4ac309543857",
+              "310456a3-808d-5776-902d-d9d1a60167e1"
+            ]
+          }
+        ]
+      },
+      "semantic": {
+        "median_retrieval_ms": 21.01760399818886,
+        "hit_at_5": 1,
+        "recall_known_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "facts": 16,
+        "literal_supported_facts": 16,
+        "answers_citing_known_target": 6,
+        "abstained": 0,
+        "per_query": [
+          {
+            "query": "kubernetes-infrastructure",
+            "retrieval_ms": 133.82287499553058,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "6eeb08a7-3455-5b46-872c-b85895097721",
+              "15e8d506-9223-5567-86cf-ae1c0f12c685",
+              "9bfe8ff1-8953-57d3-95f0-65d4ff649c91",
+              "c88cadc3-70ed-525a-8f30-22c3aecce111",
+              "627e2cd8-d731-5067-9e3a-297eb943d825"
+            ]
+          },
+          {
+            "query": "inference-performance",
+            "retrieval_ms": 21.199750000960194,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "310456a3-808d-5776-902d-d9d1a60167e1",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca",
+              "237b6c19-0559-598b-a39b-8ded0752ecc7",
+              "2ae1429c-f261-5249-b94f-4ac309543857",
+              "bac0dd18-1292-5744-9d8f-3d6e771808c5"
+            ]
+          },
+          {
+            "query": "mumbai-apprenticeship",
+            "retrieval_ms": 9.896500007016584,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 1,
+            "literal_supported_facts": 1,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "5eb3e141-4cc6-5bac-be82-925fb0880606"
+            ]
+          },
+          {
+            "query": "frontend-ui",
+            "retrieval_ms": 20.703707996290177,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "37dd4b93-df95-563d-b9f5-51d1741dc575",
+              "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960",
+              "2ae1429c-f261-5249-b94f-4ac309543857",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca",
+              "c0f07257-c944-5c59-ac62-9de07d83a054"
+            ]
+          },
+          {
+            "query": "database-administration",
+            "retrieval_ms": 20.845457998802885,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5",
+              "c0f07257-c944-5c59-ac62-9de07d83a054",
+              "f08f2ded-48f5-5c35-8320-c7c1b0d8a316",
+              "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+              "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960"
+            ]
+          },
+          {
+            "query": "multimodal-ontology",
+            "retrieval_ms": 21.189749997574836,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "74ead857-a963-5c71-8cfe-934de67f19f3",
+              "060d57c2-2094-517c-b385-8bad129616fc",
+              "237b6c19-0559-598b-a39b-8ded0752ecc7",
+              "c88cadc3-70ed-525a-8f30-22c3aecce111",
+              "fbe3aaf8-eceb-5b77-8092-d5d46f35f754"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "median_retrieval_ms": 24.68122899881564,
+        "hit_at_5": 1,
+        "recall_known_at_5": 0.9166666666666666,
+        "reciprocal_rank_at_5": 1.0,
+        "facts": 16,
+        "literal_supported_facts": 16,
+        "answers_citing_known_target": 6,
+        "abstained": 0,
+        "per_query": [
+          {
+            "query": "kubernetes-infrastructure",
+            "retrieval_ms": 24.289791996125132,
+            "hit_at_5": 1,
+            "recall_known_at_5": 0.5,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "6eeb08a7-3455-5b46-872c-b85895097721",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca",
+              "c88cadc3-70ed-525a-8f30-22c3aecce111",
+              "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960",
+              "2b64c846-c427-5f9b-9e8d-e3590e1c0c80"
+            ]
+          },
+          {
+            "query": "inference-performance",
+            "retrieval_ms": 25.07266600150615,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "310456a3-808d-5776-902d-d9d1a60167e1",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca",
+              "2ae1429c-f261-5249-b94f-4ac309543857",
+              "237b6c19-0559-598b-a39b-8ded0752ecc7",
+              "2b64c846-c427-5f9b-9e8d-e3590e1c0c80"
+            ]
+          },
+          {
+            "query": "mumbai-apprenticeship",
+            "retrieval_ms": 9.973375010304153,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 1,
+            "literal_supported_facts": 1,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "5eb3e141-4cc6-5bac-be82-925fb0880606"
+            ]
+          },
+          {
+            "query": "frontend-ui",
+            "retrieval_ms": 25.313083999208175,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "37dd4b93-df95-563d-b9f5-51d1741dc575",
+              "2d19947d-8d8f-55ad-a61b-7ee5fcfaf960",
+              "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+              "2ae1429c-f261-5249-b94f-4ac309543857",
+              "c0f07257-c944-5c59-ac62-9de07d83a054"
+            ]
+          },
+          {
+            "query": "database-administration",
+            "retrieval_ms": 28.331124995020218,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "cc03dc66-dd7f-5448-8c8c-1f1d7b2e9ef5",
+              "12f24f9b-194d-57f4-93b3-d92f8b5063e1",
+              "79285530-e356-5aed-b610-c19a9e57bb17",
+              "c0f07257-c944-5c59-ac62-9de07d83a054",
+              "06e116bf-7fe4-5395-95d7-84111484f7ca"
+            ]
+          },
+          {
+            "query": "multimodal-ontology",
+            "retrieval_ms": 23.074791999533772,
+            "hit_at_5": 1,
+            "recall_known_at_5": 1.0,
+            "reciprocal_rank_at_5": 1.0,
+            "facts": 3,
+            "literal_supported_facts": 3,
+            "answers_citing_known_target": 1,
+            "abstained": 0,
+            "top_opportunities": [
+              "74ead857-a963-5c71-8cfe-934de67f19f3",
+              "c88cadc3-70ed-525a-8f30-22c3aecce111",
+              "a83040a2-b5a6-5338-a54b-670f4635f43f",
+              "310456a3-808d-5776-902d-d9d1a60167e1",
+              "2ae1429c-f261-5249-b94f-4ac309543857"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "labelled_fixtures": {
+    "profile": {
+      "documents": 8,
+      "median_ms": 0.6948744994588196,
+      "methods": {
+        "extractor": {
+          "facts": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.75
+          },
+          "skills": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "literal": {
+          "facts": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.625
+          },
+          "skills": {
+            "tp": 3,
+            "fp": 5,
+            "fn": 6,
+            "precision": 0.375,
+            "recall": 0.3333333333333333
+          }
+        }
+      },
+      "disagreements": [
+        {
+          "id": "unlabelled-contact",
+          "category": "facts",
+          "missed": [
+            [
+              "email",
+              "graduate@example.test"
+            ]
+          ],
+          "extra": []
+        },
+        {
+          "id": "wrapped-education",
+          "category": "facts",
+          "missed": [
+            [
+              "education",
+              "B.E. Computer Science Example University"
+            ]
+          ],
+          "extra": [
+            [
+              "education",
+              "B.E. Computer Science"
+            ],
+            [
+              "education",
+              "Example University"
+            ]
+          ]
+        }
+      ]
+    },
+    "applications": {
+      "forms": 4,
+      "fields": 14,
+      "correct": 14,
+      "literal_correct": 8,
+      "withheld": 5,
+      "median_ms": 0.013374999980442226
+    },
+    "agent": {
+      "single_tool_baseline": {
+        "tasks": 7,
+        "exact_tool_sequences": 5,
+        "completed": 5,
+        "median_ms": 18.983125002705492,
+        "invalid_calls_blocked": 0,
+        "hosted_cost_per_completed_task_usd": null,
+        "cases": [
+          {
+            "id": "search",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 22.60312500584405,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "profile",
+            "status": "completed",
+            "calls": [
+              "get_career_profile"
+            ],
+            "expected": [
+              "get_career_profile"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 19.6430420037359,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "project",
+            "status": "partial",
+            "calls": [
+              "recommend_projects"
+            ],
+            "expected": [
+              "get_project_evidence",
+              "recommend_projects"
+            ],
+            "errors": [],
+            "exact": false,
+            "completed": false,
+            "latency_ms": 18.983125002705492,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "invalid-extra",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 19.138791001751088,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "invalid-tool",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 18.569124993518926,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "unknown-reference",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 17.92304200353101,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "incomplete-project",
+            "status": "partial",
+            "calls": [
+              "recommend_projects"
+            ],
+            "expected": [
+              "get_project_evidence",
+              "recommend_projects"
+            ],
+            "errors": [],
+            "exact": false,
+            "completed": false,
+            "latency_ms": 18.224792002001777,
+            "simulated_tokens": 360
+          }
+        ]
+      },
+      "scripted_multi_step": {
+        "tasks": 7,
+        "exact_tool_sequences": 6,
+        "completed": 6,
+        "median_ms": 22.52129200496711,
+        "invalid_calls_blocked": 3,
+        "hosted_cost_per_completed_task_usd": null,
+        "cases": [
+          {
+            "id": "search",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 16.932084006839432,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "profile",
+            "status": "completed",
+            "calls": [
+              "get_career_profile"
+            ],
+            "expected": [
+              "get_career_profile"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 16.9732920039678,
+            "simulated_tokens": 360
+          },
+          {
+            "id": "project",
+            "status": "completed",
+            "calls": [
+              "get_project_evidence",
+              "recommend_projects"
+            ],
+            "expected": [
+              "get_project_evidence",
+              "recommend_projects"
+            ],
+            "errors": [],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 22.52129200496711,
+            "simulated_tokens": 480
+          },
+          {
+            "id": "invalid-extra",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [
+              "invalid_arguments"
+            ],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 25.93020800850354,
+            "simulated_tokens": 480
+          },
+          {
+            "id": "invalid-tool",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [
+              "tool_unavailable"
+            ],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 25.66975000081584,
+            "simulated_tokens": 480
+          },
+          {
+            "id": "unknown-reference",
+            "status": "completed",
+            "calls": [
+              "search_opportunities"
+            ],
+            "expected": [
+              "search_opportunities"
+            ],
+            "errors": [
+              "unknown_opportunity"
+            ],
+            "exact": true,
+            "completed": true,
+            "latency_ms": 24.29883299919311,
+            "simulated_tokens": 480
+          },
+          {
+            "id": "incomplete-project",
+            "status": "partial",
+            "calls": [
+              "get_project_evidence"
+            ],
+            "expected": [
+              "get_project_evidence",
+              "recommend_projects"
+            ],
+            "errors": [],
+            "exact": false,
+            "completed": false,
+            "latency_ms": 16.028124999138527,
+            "simulated_tokens": 360
+          }
+        ]
+      }
+    }
+  },
+  "warning_classification": {
+    "dataset_size": 26,
+    "suspicious_warning_detection": {
+      "true_positives": 8,
+      "true_negatives": 16,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "precision": 0.8888888888888888,
+      "recall": 0.8888888888888888,
+      "false_positive_rate": 0.058823529411764705,
+      "false_negative_rate": 0.1111111111111111
+    },
+    "quality_gap_detection": {
+      "true_positives": 6,
+      "true_negatives": 20,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "cases": [
+      {
+        "label": "normal-with-stipend",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "certificate-after-work",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "explicit-no-fees",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "transparent-unpaid",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "high-stipend-without-promises",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "official-direct-destination",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "blocked-by-bot-control",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "quoted-fee-fraud-notice",
+        "group": "legitimate",
+        "expected_suspicious": false,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "missing-stipend",
+        "group": "incomplete",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "stipend_disclosure"
+        ]
+      },
+      {
+        "label": "missing-eligibility",
+        "group": "incomplete",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "eligibility_disclosure"
+        ]
+      },
+      {
+        "label": "unidentified-employer",
+        "group": "incomplete",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "employer_information"
+        ]
+      },
+      {
+        "label": "vague-responsibilities",
+        "group": "incomplete",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "no-description",
+        "group": "incomplete",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "employer_information",
+          "responsibility_specificity",
+          "stipend_disclosure",
+          "eligibility_disclosure"
+        ]
+      },
+      {
+        "label": "eligibility-placeholder",
+        "group": "incomplete",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "eligibility_disclosure"
+        ]
+      },
+      {
+        "label": "closed-catalogue",
+        "group": "expired",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "listing_availability",
+          "listing_freshness"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "deadline-passed",
+        "group": "expired",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "listing_availability"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "stale-live-endpoint",
+        "group": "expired_or_stale",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "listing_availability",
+          "listing_freshness"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "registration-charge",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "security-deposit",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "training-cost",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "certificate-purchase",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "certificate_selling"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "exceptional-guarantee",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "unrealistic_compensation"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "conflicting-ats-tenant",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "application_domain"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "blocked-cross-origin-redirect",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "suspicious_redirects"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "misleading-paid-course",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "misleading_role"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "unrecognised-virtual-gift",
+        "group": "suspicious",
+        "expected_suspicious": true,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      }
+    ]
+  },
+  "dependency_audit": {
+    "python_runtime_distributions": 92,
+    "python_advisories": 0,
+    "frontend": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "dependencies": 164,
+      "devDependencies": 220,
+      "optionalDependencies": 89,
+      "totalDependencies": 432
+    }
+  }
+}

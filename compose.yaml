@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16-trixie
+    environment:
+      POSTGRES_DB: nextmove
+      POSTGRES_USER: nextmove
+      POSTGRES_PASSWORD: ${NEXTMOVE_POSTGRES_PASSWORD:-nextmove_local}
+    ports:
+      - "127.0.0.1:${NEXTMOVE_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - nextmove_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextmove -d nextmove"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:${NEXTMOVE_REDIS_PORT:-6379}:6379"
+    volumes:
+      - nextmove_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  nextmove_postgres:
+  nextmove_redis:

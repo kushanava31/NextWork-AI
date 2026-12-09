@@ -1,0 +1,1013 @@
+{
+  "version": 1,
+  "purpose": "evaluation-only",
+  "provenance": "Synthetic English-language Indian technology internship descriptions and simulated candidate profiles with manually authored pair grades. The two explicit ineligibility fixtures are a US-only role and a 2028 cohort.",
+  "listings": [
+    {
+      "label": "api",
+      "listing": {
+        "id": "1762e7a3-70bf-56f8-be2c-6a36ef52bdbf",
+        "title": "Backend API Intern",
+        "company": "Synthetic Indian internship fixture 01",
+        "description": "Build REST endpoints, relational migrations, and typed validation for an order service. Write integration tests around HTTP and SQL queries.\n\nRequired skills: Python, FastAPI, PostgreSQL.\nEligibility: No prior experience required.",
+        "location": "Bengaluru",
+        "locations": [
+          {
+            "name": "Bengaluru",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "bengaluru"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/api",
+        "source_url": "https://example.test/listings/api",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "django",
+      "listing": {
+        "id": "40ca2a90-848a-5e2f-9753-ef60ef8f969b",
+        "title": "Backend Platform Intern",
+        "company": "Synthetic Indian internship fixture 02",
+        "description": "Extend backend workflows and improve data integrity. Maintain database models and write tests for APIs and background processing.\n\nRequired skills: Python, Django, SQL.\nEligibility: No prior experience required.",
+        "location": "Pune",
+        "locations": [
+          {
+            "name": "Pune",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "pune"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/django",
+        "source_url": "https://example.test/listings/django",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "python-tools",
+      "listing": {
+        "id": "45d2b9e3-ed2c-5ef0-a682-2a1cc289fcef",
+        "title": "Software Tooling Intern",
+        "company": "Synthetic Indian internship fixture 03",
+        "description": "Build testing utilities and automate developer workflows. Document scripts and investigate failing test suites.\n\nRequired skills: Python, pytest, Git.\nEligibility: No prior experience required.",
+        "location": "Remote - India",
+        "locations": [
+          {
+            "name": "Remote - India",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "remote-india"
+        ],
+        "employment_type": "internship",
+        "work_mode": "remote",
+        "application_url": "https://example.test/apply/python-tools",
+        "source_url": "https://example.test/listings/python-tools",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "payments",
+      "listing": {
+        "id": "1b1611cc-d8e7-5abe-9611-3107798ed2d6",
+        "title": "Payments API Intern",
+        "company": "Synthetic Indian internship fixture 04",
+        "description": "Develop reliable payment service endpoints with transaction boundaries, SQL queries and structured validation. Investigate integration failures.\n\nRequired skills: Python, SQLAlchemy, PostgreSQL.\nEligibility: No prior experience required.",
+        "location": "Mumbai",
+        "locations": [
+          {
+            "name": "Mumbai",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "mumbai"
+        ],
+        "employment_type": "internship",
+        "work_mode": "on-site",
+        "application_url": "https://example.test/apply/payments",
+        "source_url": "https://example.test/listings/payments",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "java",
+      "listing": {
+        "id": "7ab9504e-3c90-59f6-a3ea-162ede7e3e67",
+        "title": "Java Microservices Intern",
+        "company": "Synthetic Indian internship fixture 05",
+        "description": "Implement transactional Java services for business integrations and publish service documentation.\n\nRequired skills: Java, Spring Boot, PostgreSQL.\nEligibility: No prior experience required.",
+        "location": "Hyderabad",
+        "locations": [
+          {
+            "name": "Hyderabad",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "hyderabad"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/java",
+        "source_url": "https://example.test/listings/java",
+        "stale": true,
+        "compensation": []
+      }
+    },
+    {
+      "label": "analytics",
+      "listing": {
+        "id": "e179485f-5ec1-5126-8275-26c5d882d32d",
+        "title": "Product Analytics Intern",
+        "company": "Synthetic Indian internship fixture 06",
+        "description": "Clean event-level data, write analytical queries and explain retention trends. Ship reproducible tables and product metrics.\n\nRequired skills: Python, pandas, SQL.\nEligibility: No prior experience required.",
+        "location": "Delhi NCR",
+        "locations": [
+          {
+            "name": "Delhi NCR",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "delhi-ncr"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/analytics",
+        "source_url": "https://example.test/listings/analytics",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "ml",
+      "listing": {
+        "id": "c760dc65-190f-5f10-87f8-b11bbe53af13",
+        "title": "Applied Machine Learning Intern",
+        "company": "Synthetic Indian internship fixture 07",
+        "description": "Train tabular models for churn risk, compare baselines, and summarize validation metrics using reproducible experiments.\n\nRequired skills: Python, scikit-learn, pandas.\nEligibility: No prior experience required.",
+        "location": "Bengaluru",
+        "locations": [
+          {
+            "name": "Bengaluru",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "bengaluru"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/ml",
+        "source_url": "https://example.test/listings/ml",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "vision",
+      "listing": {
+        "id": "8e027802-3831-5d66-a1e7-b1d054a962fe",
+        "title": "Computer Vision Intern",
+        "company": "Synthetic Indian internship fixture 08",
+        "description": "Build and evaluate visual classification prototypes. Compare learned representations across a noisy dataset and track training experiments.\n\nRequired skills: Python, PyTorch, NumPy.\nEligibility: No prior experience required.",
+        "location": "Chennai",
+        "locations": [
+          {
+            "name": "Chennai",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "chennai"
+        ],
+        "employment_type": "internship",
+        "work_mode": "on-site",
+        "application_url": "https://example.test/apply/vision",
+        "source_url": "https://example.test/listings/vision",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "research",
+      "listing": {
+        "id": "8f775053-a94b-5bf7-b11e-8ad2ce6845fd",
+        "title": "Data Science Research Intern",
+        "company": "Synthetic Indian internship fixture 09",
+        "description": "Study dataset drift, run classifier experiments and reproduce metrics from research papers. Write analysis notebooks.\n\nRequired skills: Python, NumPy, scikit-learn.\nEligibility: No prior experience required.",
+        "location": "Remote - India",
+        "locations": [
+          {
+            "name": "Remote - India",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "remote-india"
+        ],
+        "employment_type": "internship",
+        "work_mode": "remote",
+        "application_url": "https://example.test/apply/research",
+        "source_url": "https://example.test/listings/research",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "etl",
+      "listing": {
+        "id": "dcc8ab6c-7831-51a5-b708-509b802f01e5",
+        "title": "Data Pipeline Intern",
+        "company": "Synthetic Indian internship fixture 10",
+        "description": "Ingest files and build reliable transformations for product telemetry. Validate tabular data and reconcile database records.\n\nRequired skills: Python, PostgreSQL, pandas.\nEligibility: No prior experience required.",
+        "location": "Hyderabad",
+        "locations": [
+          {
+            "name": "Hyderabad",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "hyderabad"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/etl",
+        "source_url": "https://example.test/listings/etl",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "reports",
+      "listing": {
+        "id": "0a5b6ef2-7b81-53ab-8f23-e2b0ce929d2e",
+        "title": "Reporting Automation Intern",
+        "company": "Synthetic Indian internship fixture 11",
+        "description": "Automate recurring reporting and metric checks for operations. Produce documented data transformations and aggregate tables.\n\nRequired skills: SQL, Python, pandas.\nEligibility: No prior experience required.",
+        "location": "Ahmedabad",
+        "locations": [
+          {
+            "name": "Ahmedabad",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "other-india"
+        ],
+        "employment_type": "internship",
+        "work_mode": "on-site",
+        "application_url": "https://example.test/apply/reports",
+        "source_url": "https://example.test/listings/reports",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "react",
+      "listing": {
+        "id": "7ba76d70-2aba-5790-93a1-6eeb0aaa1a31",
+        "title": "Frontend React Intern",
+        "company": "Synthetic Indian internship fixture 12",
+        "description": "Build reusable UI components, handle API states, and implement accessible browser interactions for a product dashboard.\n\nRequired skills: React, TypeScript, JavaScript.\nEligibility: No prior experience required.",
+        "location": "Bengaluru",
+        "locations": [
+          {
+            "name": "Bengaluru",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "bengaluru"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/react",
+        "source_url": "https://example.test/listings/react",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "web",
+      "listing": {
+        "id": "1b9875bb-8ef1-5378-b2bd-c35bfb10b3d5",
+        "title": "Web Application Intern",
+        "company": "Synthetic Indian internship fixture 13",
+        "description": "Create responsive client interfaces and connect them to existing APIs. Improve user-facing loading and error states.\n\nRequired skills: React, TypeScript.\nEligibility: No prior experience required.",
+        "location": "Remote - India",
+        "locations": [
+          {
+            "name": "Remote - India",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "remote-india"
+        ],
+        "employment_type": "internship",
+        "work_mode": "remote",
+        "application_url": "https://example.test/apply/web",
+        "source_url": "https://example.test/listings/web",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "designsys",
+      "listing": {
+        "id": "169cb7ef-eedd-5afc-a492-187545e0b58b",
+        "title": "Design System Engineering Intern",
+        "company": "Synthetic Indian internship fixture 14",
+        "description": "Build a component library that supports keyboard navigation, consistent layouts, and reusable application forms.\n\nRequired skills: React, JavaScript, Git.\nEligibility: No prior experience required.",
+        "location": "Pune",
+        "locations": [
+          {
+            "name": "Pune",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "pune"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/designsys",
+        "source_url": "https://example.test/listings/designsys",
+        "stale": true,
+        "compensation": []
+      }
+    },
+    {
+      "label": "fullstack",
+      "listing": {
+        "id": "290af3c9-74ea-5a1d-b267-fc0b85acdea0",
+        "title": "Full Stack Product Intern",
+        "company": "Synthetic Indian internship fixture 15",
+        "description": "Connect product interfaces to service endpoints. Build views backed by data and maintain tests across the client and server.\n\nRequired skills: React, JavaScript, Node.js, PostgreSQL.\nEligibility: No prior experience required.",
+        "location": "Mumbai",
+        "locations": [
+          {
+            "name": "Mumbai",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "mumbai"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/fullstack",
+        "source_url": "https://example.test/listings/fullstack",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "node",
+      "listing": {
+        "id": "5ba6ada5-1008-5825-8ad6-28a48382e08b",
+        "title": "Node.js Backend Intern",
+        "company": "Synthetic Indian internship fixture 16",
+        "description": "Implement server-side endpoints and schema changes for web integrations. Document API contracts and test data access paths.\n\nRequired skills: Node.js, JavaScript, PostgreSQL.\nEligibility: No prior experience required.",
+        "location": "Delhi NCR",
+        "locations": [
+          {
+            "name": "Delhi NCR",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "delhi-ncr"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/node",
+        "source_url": "https://example.test/listings/node",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "cloud",
+      "listing": {
+        "id": "6325c3f2-1414-5bcf-a472-902ac756d2d3",
+        "title": "Cloud Infrastructure Intern",
+        "company": "Synthetic Indian internship fixture 17",
+        "description": "Operate containerized workloads, improve deployment pipelines, and investigate cloud reliability issues.\n\nRequired skills: AWS, Docker, Kubernetes.\nEligibility: No prior experience required.",
+        "location": "Hyderabad",
+        "locations": [
+          {
+            "name": "Hyderabad",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "hyderabad"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/cloud",
+        "source_url": "https://example.test/listings/cloud",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "sre",
+      "listing": {
+        "id": "095aac01-f61b-5ab8-87ce-0e867497e898",
+        "title": "Reliability Engineering Intern",
+        "company": "Synthetic Indian internship fixture 18",
+        "description": "Automate service health checks, help deploy workloads, and explain operational incident trends. Improve alerting.\n\nRequired skills: Python, Docker, Kubernetes.\nEligibility: No prior experience required.",
+        "location": "Remote - India",
+        "locations": [
+          {
+            "name": "Remote - India",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "remote-india"
+        ],
+        "employment_type": "internship",
+        "work_mode": "remote",
+        "application_url": "https://example.test/apply/sre",
+        "source_url": "https://example.test/listings/sre",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "devops",
+      "listing": {
+        "id": "649b3780-8c0a-567a-ab5b-943c9f3548d7",
+        "title": "DevOps Automation Intern",
+        "company": "Synthetic Indian internship fixture 19",
+        "description": "Build CI workflows and deploy container images to test environments. Investigate build reliability and environment configuration.\n\nRequired skills: Docker, Git, AWS.\nEligibility: No prior experience required.",
+        "location": "Pune",
+        "locations": [
+          {
+            "name": "Pune",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "pune"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/devops",
+        "source_url": "https://example.test/listings/devops",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "ops",
+      "listing": {
+        "id": "b55d0743-e21b-50ee-b11f-a8c11c0192be",
+        "title": "Internal Platform Intern",
+        "company": "Synthetic Indian internship fixture 20",
+        "description": "Write deployment tooling and smoke tests for an internal container platform. Improve operational documentation and automate routine checks.\n\nRequired skills: Python, Docker, Git.\nEligibility: No prior experience required.",
+        "location": "Bengaluru",
+        "locations": [
+          {
+            "name": "Bengaluru",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "bengaluru"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/ops",
+        "source_url": "https://example.test/listings/ops",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "mobile",
+      "listing": {
+        "id": "99307430-3e82-588f-80f2-2ee16de78084",
+        "title": "Android Engineering Intern",
+        "company": "Synthetic Indian internship fixture 21",
+        "description": "Develop native mobile interactions and write tests around application state. Improve basic diagnostics and release scripts.\n\nRequired skills: Java, Git.\nEligibility: No prior experience required.",
+        "location": "Chennai",
+        "locations": [
+          {
+            "name": "Chennai",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "chennai"
+        ],
+        "employment_type": "internship",
+        "work_mode": "on-site",
+        "application_url": "https://example.test/apply/mobile",
+        "source_url": "https://example.test/listings/mobile",
+        "stale": true,
+        "compensation": []
+      }
+    },
+    {
+      "label": "embedded",
+      "listing": {
+        "id": "5da655df-0bf1-5efc-97dd-38ec02d7385f",
+        "title": "Embedded Software Intern",
+        "company": "Synthetic Indian internship fixture 22",
+        "description": "Implement firmware drivers for sensors. Test hardware integration and write documentation for timing and device behavior.\n\nRequired skills: C++, Git.\nEligibility: No prior experience required.",
+        "location": "Chennai",
+        "locations": [
+          {
+            "name": "Chennai",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "chennai"
+        ],
+        "employment_type": "internship",
+        "work_mode": "on-site",
+        "application_url": "https://example.test/apply/embedded",
+        "source_url": "https://example.test/listings/embedded",
+        "stale": false,
+        "compensation": [
+          {
+            "minimum": 12000,
+            "maximum": 20000,
+            "currency": "INR",
+            "interval": "monthly"
+          }
+        ]
+      }
+    },
+    {
+      "label": "cohort",
+      "listing": {
+        "id": "7a1d7f28-c3eb-5b53-8f9b-973803f245d4",
+        "title": "Graduate Cohort Backend Intern",
+        "company": "Synthetic Indian internship fixture 23",
+        "description": "Implement backend REST endpoints for a logistics service. Write database migrations and automate tests.\n\nRequired skills: Python, FastAPI, PostgreSQL.\nEligibility: No prior experience required.\nGraduation year: 2028 only.",
+        "location": "Pune",
+        "locations": [
+          {
+            "name": "Pune",
+            "country": "IN"
+          }
+        ],
+        "country": "IN",
+        "india_locations": [
+          "pune"
+        ],
+        "employment_type": "internship",
+        "work_mode": "hybrid",
+        "application_url": "https://example.test/apply/cohort",
+        "source_url": "https://example.test/listings/cohort",
+        "stale": false,
+        "compensation": []
+      }
+    },
+    {
+      "label": "us",
+      "listing": {
+        "id": "75e5f0c6-e750-5f44-bac3-0f6fae8acd7f",
+        "title": "US Remote Platform Software Intern",
+        "company": "Synthetic Indian internship fixture 24",
+        "description": "Automate deployment of data services and troubleshoot cloud infrastructure. Applicants must be authorized to work in the United States.\n\nRequired skills: Python, Docker, AWS.\nEligibility: No prior experience required.",
+        "location": "Remote - United States",
+        "locations": [
+          {
+            "name": "Remote - United States",
+            "country": "US"
+          }
+        ],
+        "country": "US",
+        "india_locations": [],
+        "employment_type": "internship",
+        "work_mode": "remote",
+        "application_url": "https://example.test/apply/us",
+        "source_url": "https://example.test/listings/us",
+        "stale": false,
+        "compensation": []
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "label": "backend",
+      "candidate": {
+        "verified_skills": [
+          "Python",
+          "FastAPI",
+          "SQLAlchemy",
+          "Postgres",
+          "SQL",
+          "pytest",
+          "Git"
+        ],
+        "projects": [
+          {
+            "skill": "fastapi",
+            "project": "Synthetic labelled project",
+            "excerpt": "Built a REST inventory service with typed Python endpoints."
+          },
+          {
+            "skill": "postgresql",
+            "project": "Synthetic labelled project",
+            "excerpt": "Implemented transactional schema migrations for order records."
+          },
+          {
+            "skill": "pytest",
+            "project": "Synthetic labelled project",
+            "excerpt": "Wrote regression and integration tests for API workflows."
+          }
+        ],
+        "education": [
+          {
+            "institution": "Synthetic Engineering Institute",
+            "degree": "B.Tech",
+            "discipline": "Computer Science",
+            "graduation_year": 2026,
+            "completed": true
+          }
+        ],
+        "work_authorized_countries": [
+          "IN"
+        ],
+        "professional_experience_years": 0,
+        "preferences": {
+          "countries": [
+            "IN"
+          ],
+          "employment_types": [
+            "internship"
+          ],
+          "target_roles": [
+            "Backend API",
+            "Software Backend Platform"
+          ]
+        }
+      },
+      "grades": {
+        "api": 3,
+        "django": 2,
+        "python-tools": 2,
+        "payments": 3,
+        "java": 0,
+        "analytics": 1,
+        "ml": 0,
+        "vision": 0,
+        "research": 0,
+        "etl": 2,
+        "reports": 1,
+        "react": 0,
+        "web": 0,
+        "designsys": 0,
+        "fullstack": 1,
+        "node": 1,
+        "cloud": 0,
+        "sre": 0,
+        "devops": 0,
+        "ops": 1,
+        "mobile": 0,
+        "embedded": 0,
+        "cohort": 0,
+        "us": 0
+      }
+    },
+    {
+      "label": "ml-data",
+      "candidate": {
+        "verified_skills": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "sklearn",
+          "PyTorch",
+          "SQL"
+        ],
+        "projects": [
+          {
+            "skill": "scikit-learn",
+            "project": "Synthetic labelled project",
+            "excerpt": "Trained baseline classifiers for tabular churn and measured validation performance."
+          },
+          {
+            "skill": "pandas",
+            "project": "Synthetic labelled project",
+            "excerpt": "Cleaned event metrics and checked for incomplete records."
+          },
+          {
+            "skill": "pytorch",
+            "project": "Synthetic labelled project",
+            "excerpt": "Compared neural image classifiers using independent validation splits."
+          }
+        ],
+        "education": [
+          {
+            "institution": "Synthetic Engineering Institute",
+            "degree": "B.Tech",
+            "discipline": "Computer Science",
+            "graduation_year": 2026,
+            "completed": true
+          }
+        ],
+        "work_authorized_countries": [
+          "IN"
+        ],
+        "professional_experience_years": 0,
+        "preferences": {
+          "countries": [
+            "IN"
+          ],
+          "employment_types": [
+            "internship"
+          ],
+          "target_roles": [
+            "Machine Learning",
+            "Data Science",
+            "Analytics"
+          ]
+        }
+      },
+      "grades": {
+        "api": 1,
+        "django": 0,
+        "python-tools": 1,
+        "payments": 0,
+        "java": 0,
+        "analytics": 3,
+        "ml": 3,
+        "vision": 3,
+        "research": 3,
+        "etl": 2,
+        "reports": 2,
+        "react": 0,
+        "web": 0,
+        "designsys": 0,
+        "fullstack": 0,
+        "node": 0,
+        "cloud": 0,
+        "sre": 0,
+        "devops": 0,
+        "ops": 0,
+        "mobile": 0,
+        "embedded": 0,
+        "cohort": 0,
+        "us": 0
+      }
+    },
+    {
+      "label": "frontend",
+      "candidate": {
+        "verified_skills": [
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "Git",
+          "Node.js"
+        ],
+        "projects": [
+          {
+            "skill": "react",
+            "project": "Synthetic labelled project",
+            "excerpt": "Built accessible forms and reusable UI components with keyboard navigation."
+          },
+          {
+            "skill": "typescript",
+            "project": "Synthetic labelled project",
+            "excerpt": "Implemented responsive views and robust client-side API states."
+          },
+          {
+            "skill": "javascript",
+            "project": "Synthetic labelled project",
+            "excerpt": "Added browser interactions to a component library."
+          }
+        ],
+        "education": [
+          {
+            "institution": "Synthetic Engineering Institute",
+            "degree": "B.Tech",
+            "discipline": "Computer Science",
+            "graduation_year": 2026,
+            "completed": true
+          }
+        ],
+        "work_authorized_countries": [
+          "IN"
+        ],
+        "professional_experience_years": 0,
+        "preferences": {
+          "countries": [
+            "IN"
+          ],
+          "employment_types": [
+            "internship"
+          ],
+          "target_roles": [
+            "Frontend React",
+            "Web Application",
+            "Design System"
+          ]
+        }
+      },
+      "grades": {
+        "api": 0,
+        "django": 0,
+        "python-tools": 1,
+        "payments": 0,
+        "java": 0,
+        "analytics": 0,
+        "ml": 0,
+        "vision": 0,
+        "research": 0,
+        "etl": 0,
+        "reports": 0,
+        "react": 3,
+        "web": 3,
+        "designsys": 3,
+        "fullstack": 2,
+        "node": 2,
+        "cloud": 0,
+        "sre": 0,
+        "devops": 0,
+        "ops": 0,
+        "mobile": 0,
+        "embedded": 0,
+        "cohort": 0,
+        "us": 0
+      }
+    },
+    {
+      "label": "cloud",
+      "candidate": {
+        "verified_skills": [
+          "AWS",
+          "Docker",
+          "K8s",
+          "Python",
+          "Git"
+        ],
+        "projects": [
+          {
+            "skill": "docker",
+            "project": "Synthetic labelled project",
+            "excerpt": "Automated image builds and smoke checks for containerized services."
+          },
+          {
+            "skill": "kubernetes",
+            "project": "Synthetic labelled project",
+            "excerpt": "Debugged orchestration health checks and improved operational tooling."
+          },
+          {
+            "skill": "aws",
+            "project": "Synthetic labelled project",
+            "excerpt": "Deployed a sandbox service using cloud infrastructure and CI."
+          }
+        ],
+        "education": [
+          {
+            "institution": "Synthetic Engineering Institute",
+            "degree": "B.Tech",
+            "discipline": "Computer Science",
+            "graduation_year": 2026,
+            "completed": true
+          }
+        ],
+        "work_authorized_countries": [
+          "IN"
+        ],
+        "professional_experience_years": 0,
+        "preferences": {
+          "countries": [
+            "IN"
+          ],
+          "employment_types": [
+            "internship"
+          ],
+          "target_roles": [
+            "Cloud Infrastructure",
+            "DevOps Automation",
+            "Reliability Engineering"
+          ]
+        }
+      },
+      "grades": {
+        "api": 1,
+        "django": 0,
+        "python-tools": 2,
+        "payments": 0,
+        "java": 0,
+        "analytics": 0,
+        "ml": 0,
+        "vision": 0,
+        "research": 0,
+        "etl": 1,
+        "reports": 0,
+        "react": 0,
+        "web": 0,
+        "designsys": 0,
+        "fullstack": 0,
+        "node": 0,
+        "cloud": 3,
+        "sre": 3,
+        "devops": 3,
+        "ops": 3,
+        "mobile": 0,
+        "embedded": 0,
+        "cohort": 0,
+        "us": 0
+      }
+    }
+  ]
+}

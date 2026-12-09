@@ -1,0 +1,12 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!src/**
+!deploy/
+!deploy/boot.py
+!deploy/browser_smoke.py
+!deploy/backend.Dockerfile
+**/__pycache__/
+**/*.pyc

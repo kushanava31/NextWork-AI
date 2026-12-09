@@ -1,0 +1,69 @@
+[project]
+name = "nextwork-ai"
+version = "0.1.0"
+description = "Personal career intelligence for students and early-career professionals in India."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.14,<2",
+    "httpx>=0.28,<1",
+    "pgvector>=0.3,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.10,<3",
+    "pypdf>=7,<8",
+    "scikit-learn>=1.6,<2",
+    "sqlalchemy>=2.0.22,<3",
+]
+
+[project.scripts]
+nextwork = "nextmove_ai.cli:main"
+nextwork-mcp = "nextmove_ai.mcp_server.server:main"
+nextmove = "nextmove_ai.cli:main"
+nextmove-mcp = "nextmove_ai.mcp_server.server:main"
+
+[project.optional-dependencies]
+semantic = [
+    "sentence-transformers>=5,<7",
+]
+mcp = [
+    "mcp==1.30.0",
+]
+applications = [
+    "playwright==1.65.3",
+]
+automation = [
+    "celery[redis]==5.7.0",
+    "cryptography==51.0.1",
+]
+api = [
+    "celery[redis]==5.7.0",
+    "cryptography==51.0.1",
+    "fastapi>=0.135,<1",
+    "mcp==1.30.0",
+    "python-multipart>=0.0.22,<1",
+    "uvicorn>=0.34,<1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "nextmove_ai"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.ruff]
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-config", "--strict-markers"]

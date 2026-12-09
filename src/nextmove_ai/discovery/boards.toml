@@ -1,0 +1,21 @@
+# Public ATS board identifiers. Verify ownership and a working API response before adding boards.
+[[boards]]
+key = "razorpay"
+company = "Razorpay"
+provider = "greenhouse"
+slug = "razorpaysoftwareprivatelimited"
+board_url = "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
+
+[[boards]]
+key = "dnb"
+company = "Dun & Bradstreet"
+provider = "lever"
+slug = "dnb"
+board_url = "https://jobs.lever.co/dnb"
+
+[[boards]]
+key = "sarvam"
+company = "Sarvam"
+provider = "ashby"
+slug = "sarvam"
+board_url = "https://jobs.ashbyhq.com/sarvam"

@@ -1,0 +1,168 @@
+x-application: &application
+  image: nextmove-backend:beta
+  build:
+    context: ..
+    dockerfile: deploy/backend.Dockerfile
+    target: runtime
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  restart: unless-stopped
+  logging:
+    driver: local
+
+x-runtime-env: &runtime-env
+  NEXTMOVE_DATABASE_HOST: postgres
+  NEXTMOVE_DATABASE_NAME: nextmove
+  NEXTMOVE_DATABASE_USER: nextmove
+  NEXTMOVE_POSTGRES_PASSWORD_FILE: /run/secrets/app_db_password
+
+services:
+  postgres:
+    image: nextmove-postgres:beta
+    build:
+      context: .
+      dockerfile: infrastructure.Dockerfile
+      target: postgres
+    environment:
+      POSTGRES_DB: nextmove
+      POSTGRES_USER: nextmove_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin
+    secrets: [postgres_admin, app_db_password]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/10-app.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "nextmove_admin", "-d", "nextmove"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    logging: {driver: local}
+  redis:
+    image: nextmove-redis:beta
+    build:
+      context: .
+      dockerfile: infrastructure.Dockerfile
+      target: redis
+    command: [redis-server, /run/secrets/redis_config]
+    secrets: [redis_config]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$(awk '/^requirepass / {print $$2}' /run/secrets/redis_config) redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+    logging: {driver: local}
+  migrate:
+    <<: *application
+    environment: *runtime-env
+    secrets: [app_db_password]
+    command: [nextmove, db, migrate]
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *application
+    environment:
+      <<: *runtime-env
+      NEXTMOVE_API_USER_LIMIT: ${NEXTMOVE_API_USER_LIMIT:-60}
+      NEXTMOVE_API_PEER_LIMIT: ${NEXTMOVE_API_PEER_LIMIT:-1200}
+      NEXTMOVE_BETA_DAILY_AGENT: ${NEXTMOVE_BETA_DAILY_AGENT:-5}
+      NEXTMOVE_BETA_DAILY_UPLOADS: ${NEXTMOVE_BETA_DAILY_UPLOADS:-5}
+      NEXTMOVE_BETA_DAILY_EXPORTS: ${NEXTMOVE_BETA_DAILY_EXPORTS:-2}
+      NEXTMOVE_BETA_DAILY_FEEDBACK: ${NEXTMOVE_BETA_DAILY_FEEDBACK:-5}
+    secrets: [app_db_password]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+  worker:
+    <<: *application
+    environment:
+      <<: *runtime-env
+      NEXTMOVE_REDIS_URL_FILE: /run/secrets/redis_url
+      NEXTMOVE_AUTOMATION_CATALOG_ENABLED: "false"
+    secrets: [app_db_password, redis_url]
+    command: [celery, -A, nextmove_ai.automation.celery_app, worker, --concurrency=1, --loglevel=INFO]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "python /app/boot.py celery -A nextmove_ai.automation.celery_app inspect ping -d celery@$$HOSTNAME -t 3"]
+      interval: 30s
+      timeout: 7s
+      retries: 4
+  beat:
+    <<: *application
+    environment:
+      <<: *runtime-env
+      NEXTMOVE_REDIS_URL_FILE: /run/secrets/redis_url
+      NEXTMOVE_AUTOMATION_CATALOG_ENABLED: "false"
+    secrets: [app_db_password, redis_url]
+    command: [celery, -A, nextmove_ai.automation.celery_app, beat, --schedule=/tmp/celerybeat-schedule, --loglevel=INFO]
+    depends_on:
+      worker: {condition: service_healthy}
+  web:
+    image: nextmove-web:beta
+    build:
+      context: ../apps/web
+      args:
+        NEXTMOVE_SITE_URL: ${NEXTMOVE_SITE_URL:-http://127.0.0.1:3100}
+    environment:
+      NEXTMOVE_SITE_URL: ${NEXTMOVE_SITE_URL:-http://127.0.0.1:3100}
+      NEXTMOVE_API_URL: http://api:8000
+      NEXTMOVE_WEB_ENFORCE_SECURE: ${NEXTMOVE_WEB_ENFORCE_SECURE:-false}
+      NEXTMOVE_WEB_SESSION_KEY_FILE: /run/secrets/session_key
+    secrets: [session_key]
+    ports: ["127.0.0.1:${NEXTMOVE_WEB_PORT:-3100}:3000"]
+    read_only: true
+    tmpfs: ["/tmp", "/app/.next/cache:uid=1000,gid=1000,mode=0700"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    logging: {driver: local}
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  browser:
+    profiles: [browser]
+    image: nextmove-browser:beta
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      target: browser
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+    shm_size: 256m
+    pids_limit: 128
+    mem_limit: 1g
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+secrets:
+  postgres_admin:
+    file: ${NEXTMOVE_SECRETS_DIR:?Set NEXTMOVE_SECRETS_DIR}/postgres_admin
+  app_db_password:
+    file: ${NEXTMOVE_SECRETS_DIR}/app_db_password
+  session_key:
+    file: ${NEXTMOVE_SECRETS_DIR}/session_key
+  redis_config:
+    file: ${NEXTMOVE_SECRETS_DIR}/redis.conf
+  redis_url:
+    file: ${NEXTMOVE_SECRETS_DIR}/redis_url
+
+volumes:
+  postgres:
+  redis:
