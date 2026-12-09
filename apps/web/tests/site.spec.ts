@@ -12,11 +12,13 @@ test("homepage, accessible public preview, accordion, and theme",async({page})=>
   await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(hero.getByText("Illustrative example")).toHaveCount(0);
   await expect(hero.getByRole("button",{name:/Play animation|Pause animation/})).toHaveCount(0);
-  await expect(messages.first()).toHaveCSS("animation-duration","0.48s");
+  const firstBubble = messages.first().locator(":scope > div");
+  await expect(firstBubble).toHaveCSS("animation-iteration-count","infinite");
+  await expect(firstBubble).toHaveCSS("backdrop-filter","blur(9px)");
   await expect.poll(async () => new Set(await messages.allTextContents()).size).toBe(3);
   await page.emulateMedia({ reducedMotion:"reduce" });
   await expect(messages.first()).toHaveCSS("animation-name","none");
-  await expect(messages.first()).toHaveCSS("opacity","1");
+  await expect(messages.first().locator(":scope > div")).toHaveCSS("opacity","1");
   await page.getByRole("link",{name:"Explore the product"}).click();
   await page.getByRole("tab",{name:"Find skill gaps"}).click();
   await expect(page.getByRole("heading",{name:"Build a project with a purpose."})).toBeVisible();
@@ -32,6 +34,25 @@ test("homepage, accessible public preview, accordion, and theme",async({page})=>
   await expect(page.getByRole("banner")).toHaveCSS("border-bottom-color","rgba(0, 0, 0, 0)");
   const report=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
   expect(report.violations).toEqual([]);
+});
+test("crowd keeps moving and student messages refresh",async({page})=>{
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.goto("/");
+  const messages = page.getByRole("list",{name:"Fictional student conversations"}).getByRole("listitem");
+  await expect(messages.first().locator(":scope > div")).toHaveCSS("opacity","1");
+  const initialPosition = await messages.first().evaluate(element => getComputedStyle(element).translate);
+  expect(initialPosition).not.toBe("none");
+  await expect.poll(() => messages.first().evaluate(element => getComputedStyle(element).translate)).not.toBe(initialPosition);
+  const original = await messages.first().textContent();
+  await expect(messages.first()).not.toHaveText(original!,{timeout:10000});
+  const crowdAnimation = await page.evaluate(() => document.getAnimations().find(animation =>
+    animation instanceof CSSAnimation && animation.animationName.endsWith("drift")
+  )?.playState);
+  expect(crowdAnimation).toBe("running");
+  const walkingElements = await page.evaluate(() => document.getAnimations().filter(animation =>
+    animation instanceof CSSAnimation && animation.animationName.endsWith("student-walk")
+  ).length);
+  expect(walkingElements).toBe(6);
 });
 test("mobile navigation and 320px reflow",async({page})=>{
   await page.setViewportSize({width:320,height:800});

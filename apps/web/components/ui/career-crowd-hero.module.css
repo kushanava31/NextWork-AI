@@ -5,6 +5,7 @@
   --hero-route: color-mix(in srgb, var(--foreground) 72%, var(--background));
   --hero-card: var(--background);
   --hero-line: var(--border);
+  --walk-distance: clamp(16px, 2.9vw, 44px);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -101,7 +102,7 @@
   inset: 0 -15%;
   background: radial-gradient(ellipse at 50% 60%, var(--background), transparent 58%);
   opacity: .62;
-  animation: ambient-light 4s ease-out both;
+  animation: ambient-light 14s ease-in-out infinite alternate;
   pointer-events: none;
   content: "";
 }
@@ -138,7 +139,7 @@
 }
 
 .track {
-  animation: drift 4.6s ease-out both;
+  animation: drift var(--pace) linear var(--offset) infinite;
 }
 
 .group {
@@ -170,7 +171,8 @@
 }
 
 .rear {
-  --offset: -12%;
+  --offset: -12s;
+  --pace: 65s;
   --settled-offset: -13%;
   --portrait-width: max(117px, 8.7cqw);
   bottom: 20%;
@@ -179,7 +181,8 @@
 }
 
 .middle {
-  --offset: -25%;
+  --offset: -30s;
+  --pace: 57s;
   --settled-offset: -24%;
   bottom: 7%;
   opacity: .59;
@@ -187,7 +190,8 @@
 }
 
 .front {
-  --offset: -22%;
+  --offset: -20s;
+  --pace: 45s;
   --settled-offset: -23%;
   --portrait-width: max(149px, 11.8cqw);
   bottom: -11%;
@@ -196,8 +200,8 @@
 }
 
 @keyframes drift {
-  from { transform: translateX(var(--offset)); }
-  to { transform: translateX(var(--settled-offset)); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .subject {
@@ -210,7 +214,24 @@
   filter: grayscale(1) drop-shadow(0 0 12px var(--background));
 }
 
+.subject, .signal {
+  animation: student-walk var(--walk-pace) ease-in-out var(--walk-phase) infinite;
+}
+
+@keyframes student-walk {
+  0%, 100% { translate: calc(var(--walk-distance) * -.5) 0; }
+  12.5% { translate: calc(var(--walk-distance) * -.38) -5px; }
+  25% { translate: 0 0; }
+  37.5% { translate: calc(var(--walk-distance) * .38) -5px; }
+  50% { translate: calc(var(--walk-distance) * .5) 0; }
+  62.5% { translate: calc(var(--walk-distance) * .38) -5px; }
+  75% { translate: 0 0; }
+  87.5% { translate: calc(var(--walk-distance) * -.38) -5px; }
+}
+
 .left {
+  --walk-pace: 4.8s;
+  --walk-phase: -.4s;
   --position: 24.66%;
   --portrait-bottom: -10%;
   --bubble-top: 59%;
@@ -218,6 +239,8 @@
 }
 
 .center {
+  --walk-pace: 4.1s;
+  --walk-phase: -1.8s;
   --position: 50%;
   --portrait-bottom: -12%;
   --bubble-top: 55%;
@@ -225,6 +248,8 @@
 }
 
 .right {
+  --walk-pace: 5.4s;
+  --walk-phase: -2.4s;
   --position: 75%;
   --portrait-bottom: -14%;
   --bubble-top: 64%;
@@ -247,10 +272,11 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 8 92;
-  animation: signal-flow 3.4s linear both;
+  animation: signal-flow 4s linear infinite;
 }
 
 .replyPulse {
+  animation-duration: 5s;
   animation-direction: reverse;
 }
 
@@ -258,6 +284,14 @@
   from { stroke-dashoffset: 100; stroke-opacity: 0; }
   18%, 78% { stroke-opacity: 1; }
   to { stroke-dashoffset: 0; stroke-opacity: 0; }
+}
+
+.travellers > g, .travellers > circle { animation: traveller-glow 4s ease-in-out infinite; }
+.travellers > circle { animation-duration: 5s; }
+
+@keyframes traveller-glow {
+  0%, 100% { opacity: 0; }
+  18%, 82% { opacity: 1; }
 }
 
 .travellers rect, .travellers circle {
@@ -297,25 +331,31 @@
   z-index: 3;
   top: var(--bubble-top);
   left: var(--position);
-  display: flex;
   width: max-content;
   max-width: min(28%, 240px);
+  transform: translate(-50%, -50%);
+}
+
+.bubble {
+  --bubble-glass: color-mix(in srgb, var(--hero-card) 82%, transparent);
+  position: relative;
+  display: flex;
   align-items: center;
   gap: 7px;
   padding: 8px 11px;
   border: 1px solid var(--hero-line);
   border-radius: 12px;
-  background: var(--hero-card);
+  background: var(--bubble-glass);
+  backdrop-filter: blur(9px);
   box-shadow: 0 7px 20px #0002;
-  transform: translate(-50%, -50%);
   color: var(--hero-ink);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
-  animation: bubble-in .48s cubic-bezier(.18,1,.38,1) var(--bubble-delay) both;
+  animation: bubble-cycle 7s ease-in-out var(--bubble-delay) infinite both;
 }
 
-.signal::after {
+.bubble::after {
   position: absolute;
   top: 100%;
   left: 50%;
@@ -323,16 +363,17 @@
   height: 8px;
   border: solid var(--hero-line);
   border-width: 0 1px 1px 0;
-  background: var(--hero-card);
+  background: var(--bubble-glass);
+  backdrop-filter: blur(9px);
   transform: translate(-50%, -50%) rotate(45deg);
   content: "";
 }
 
-.signal svg { flex: none; }
+.bubble svg { flex: none; }
 
-@keyframes bubble-in {
-  from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(.92); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@keyframes bubble-cycle {
+  0%, 100% { opacity: 0; transform: translateY(8px) scale(.96); }
+  8%, 84% { opacity: 1; transform: none; }
 }
 
 @media (min-width: 1160px) {
@@ -347,15 +388,17 @@
   .actions { margin-top: 21px; gap: 8px; }
   .actions a { padding-inline: 12px; font-size: 13px; }
   .stage { height: 314px; margin-top: 24px; }
-  .signal { max-width: 44%; gap: 5px; padding: 6px; font-size: 11px; }
-  .signal svg { width: 12px; }
+  .hero { --walk-distance: 10px; }
+  .signal { max-width: 44%; }
+  .bubble { gap: 5px; padding: 6px; font-size: 11px; }
+  .bubble svg { width: 12px; }
   .front { bottom: -19%; }
   .center { --bubble-top: 40%; --portrait-bottom: 8%; }
   .right { --bubble-top: 67%; --portrait-bottom: -19%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage::before, .track, .signal { animation: none; }
+  .stage::before, .track, .subject, .signal, .bubble { animation: none; }
   .track { transform: translateX(var(--settled-offset)); }
   .routePulse, .travellers { display: none; }
 }

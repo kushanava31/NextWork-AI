@@ -16,11 +16,11 @@ const routeToListing = "M600 43 C494 43 402 119 296 236";
 const routeToMatch = "M600 43 C735 37 814 134 900 274";
 
 const conversations = [
-  { text: "Looking for a summer internship", icon: Search },
-  { text: "Time to polish my portfolio", icon: CodeXml },
+  { text: "Bhai, internship dhund raha hoon", icon: Search },
+  { text: "Aaj portfolio update karna hai", icon: CodeXml },
   { text: "Can NextWork AI help me find my first job?", icon: Sparkles },
   { text: "Shortlisting roles that match my projects", icon: CodeXml },
-  { text: "Practising for my first interview", icon: GraduationCap },
+  { text: "Kal interview hai, prep shuru!", icon: GraduationCap },
   { text: "Imagine landing my first job!", icon: Sparkles },
 ];
 
@@ -82,6 +82,15 @@ export function CareerCrowdHero() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  function refreshMessage(index: number) {
+    const sample = Math.random();
+    setCast(current => {
+      const available = conversations.filter(message => current.every(student => student.message !== message));
+      const message = available[Math.floor(sample * available.length)];
+      return current.map((student, slot) => slot === index ? { ...student, message } : student);
+    });
+  }
+
   return (
     <section className={styles.hero} aria-labelledby="career-hero-title">
       <div className={styles.copy}>
@@ -129,15 +138,14 @@ export function CareerCrowdHero() {
           <path className={styles.routeBase} d={routeToMatch} />
           <path className={styles.routePulse} d={routeToListing} pathLength={100} />
           <path className={`${styles.routePulse} ${styles.replyPulse}`} d={routeToMatch} pathLength={100} />
-          <g className={styles.travellers} visibility="hidden">
-            <set attributeName="visibility" to="visible" begin="0.15s" dur="2.9s" />
+          <g className={styles.travellers}>
             <g>
               <rect x="-10" y="-7" width="20" height="14" rx="3" />
               <path d="m-9-4 9 6 9-6" />
-              <animateMotion path={routeToListing} begin="0.15s" dur="2.9s" />
+              <animateMotion path={routeToListing} dur="4s" repeatCount="indefinite" />
             </g>
             <circle r="5">
-              <animateMotion path={routeToMatch} begin="0.15s" dur="2.9s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" />
+              <animateMotion path={routeToMatch} dur="5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" />
             </circle>
           </g>
         </svg>
@@ -149,8 +157,10 @@ export function CareerCrowdHero() {
             const { icon: Icon, text } = cast[index].message;
             return (
               <li key={position} className={`${styles.signal} ${styles[position]}`}>
-                <Icon size={15} aria-hidden="true" />
-                <span>{text}</span>
+                <div className={styles.bubble} onAnimationIteration={() => refreshMessage(index)}>
+                  <Icon size={15} aria-hidden="true" />
+                  <span>{text}</span>
+                </div>
               </li>
             );
           })}
