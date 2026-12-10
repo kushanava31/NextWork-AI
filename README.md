@@ -232,7 +232,7 @@ The server offers read-only access to the selected profile and stored catalogue.
 
 ## Run the career agent from Terminal
 
-Start PostgreSQL and apply migration `0005`. Use the ignored `.env` to configure `NEXTMOVE_MCP_USER_ID` with your saved profile UUID, `NEXTMOVE_LLM_API_KEY` with the hosted provider credential, and `NEXTMOVE_LLM_MODEL` with a model that supports strict Structured Outputs. The agent uses the existing MCP extra and HTTPX. [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+Start PostgreSQL, apply the latest migrations and set `NEXTMOVE_MCP_USER_ID` in the ignored `.env` to your saved profile UUID. The default mode uses your PostgreSQL catalogue and profile through local MCP. It runs without an API key. [Phase 16 validation](docs/phase16-agent-validation.md)
 
 ```sh
 uv run --locked --extra mcp --env-file .env nextmove db migrate
@@ -244,7 +244,7 @@ uv run --locked --extra mcp --env-file .env nextmove agent ask \
   "Analyze my profile and suggest the most valuable project I should build next."
 ```
 
-The terminal asks for approval before sending the goal and bounded context to the hosted model. Use `--approve-provider` to authorize a specific noninteractive turn. Tool attempts stream as JSON lines on stderr. The final JSON on stdout includes the run ID, status, evidence, and token usage. Current stored trust findings require independent judgment about legitimacy and availability.
+For an approved synthetic development experiment, add `--hosted` to opt into a configured model. The terminal asks before sending the goal and bounded context. Use `--approve-provider` to consent to a specific noninteractive turn. The server also requires explicit operator approval, current model pricing and a per-turn spend cap. [Model configuration](docs/model-provider-architecture.md) Tool attempts stream as JSON lines on stderr. The final JSON on stdout includes the run ID, status, evidence, and token usage. Current stored trust findings require independent judgment about legitimacy and availability.
 
 Copy the printed run ID to continue the conversation or inspect the saved trace.
 
@@ -255,7 +255,7 @@ uv run --locked --extra mcp --env-file .env nextmove agent ask \
 uv run --locked --extra mcp --env-file .env nextmove agent show "$RUN_ID"
 ```
 
-The defaults are eight tool attempts, 12 model requests, 60 seconds for reasoning and tool execution, and 48,000 tokens. Use `--max-tools`, `--max-seconds`, and `--max-tokens` to change the corresponding bounds. Configure both `NEXTMOVE_AGENT_INPUT_USD_PER_MILLION` and `NEXTMOVE_AGENT_OUTPUT_USD_PER_MILLION` to include a cost estimate using your configured USD rates. Without rates the cost field is null. The [execution walkthrough](docs/learning.md#phase-8-agent-execution-loop) maps each step to the code.
+The defaults are eight tool attempts, 12 model requests, 60 seconds for reasoning and tool execution, and 48,000 tokens. Use `--max-tools`, `--max-seconds`, and `--max-tokens` to change the corresponding bounds. Hosted mode uses the configured input and output prices to estimate cost and disallows further requests when the next request would exceed its budget. Local workflow turns make zero provider requests. The [execution walkthrough](docs/learning.md#phase-8-agent-execution-loop) maps each step to the code.
 
 ## Prepare an assisted application
 

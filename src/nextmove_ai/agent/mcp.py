@@ -10,6 +10,8 @@ from uuid import UUID
 from mcp import ClientSession, McpError, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from nextmove_ai.source_intelligence.access import policy_required
+
 from .models import Error
 from .provider import AgentError
 from .tools import TOOLS
@@ -59,6 +61,7 @@ async def connect_tools(
         env={
             "NEXTMOVE_MCP_USER_ID": str(user_id),
             "NEXTMOVE_DATABASE_URL": database_url,
+            "NEXTMOVE_SOURCE_POLICY_REQUIRED": "true" if policy_required() else "false",
         },
     )
     async with (

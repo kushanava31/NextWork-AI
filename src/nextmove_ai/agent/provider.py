@@ -20,6 +20,25 @@ class AgentError(Exception):
         self.usage = usage or Usage()
 
 
+def structured_schema(output: type[BaseModel]) -> dict:
+    schema = output.model_json_schema()
+
+    def tighten(value):
+        if isinstance(value, dict):
+            value.pop("default", None)
+            if value.get("type") == "object" and "properties" in value:
+                value["additionalProperties"] = False
+                value["required"] = list(value["properties"])
+            for item in value.values():
+                tighten(item)
+        elif isinstance(value, list):
+            for item in value:
+                tighten(item)
+
+    tighten(schema)
+    return schema
+
+
 @dataclass(frozen=True)
 class ModelRequest[T: BaseModel]:
     instructions: str
@@ -31,7 +50,7 @@ class ModelRequest[T: BaseModel]:
 
     def reservation(self) -> int:
         """Reserve UTF-8 bytes as a conservative token proxy plus framing and output."""
-        schema = json.dumps(self.output_type.model_json_schema(), ensure_ascii=False)
+        schema = json.dumps(structured_schema(self.output_type), ensure_ascii=False)
         return (
             len((self.instructions + self.input_text() + schema).encode())
             + 768
@@ -56,6 +75,7 @@ class OpenAIReasoner:
     client: httpx.AsyncClient
     api_key: str = field(repr=False)
     name: str
+    provider = "openai"
 
     async def decide[T: BaseModel](self, request: ModelRequest[T]) -> tuple[T, Usage]:
         try:
@@ -73,7 +93,7 @@ class OpenAIReasoner:
                             "type": "json_schema",
                             "strict": True,
                             "name": request.output_type.__name__,
-                            "schema": request.output_type.model_json_schema(),
+                            "schema": structured_schema(request.output_type),
                         }
                     },
                 },
@@ -136,3 +156,25 @@ class OpenAIReasoner:
             raise _invalid(
                 "The reasoning provider returned an invalid structured decision.", usage
             ) from None
+
+
+def hosted_configuration() -> tuple[str, str]:
+    """An explicit operator approval and finite run budget are required before I/O."""
+    from os import getenv
+
+    provider = getenv("NEXTMOVE_LLM_PROVIDER", "openai").strip().lower()
+    if provider != "openai":
+        raise ValueError(
+            f"The configured provider '{provider}' is unsupported by this build."
+        )
+    model = getenv("NEXTMOVE_LLM_MODEL", "").strip()
+    key = getenv("NEXTMOVE_LLM_API_KEY", "").strip()
+    if (
+        not model
+        or not key
+        or getenv("NEXTMOVE_AGENT_HOSTED_APPROVED", "").strip().lower() != "true"
+    ):
+        raise ValueError(
+            "Hosted model, server key and explicit operator approval are required."
+        )
+    return model, key

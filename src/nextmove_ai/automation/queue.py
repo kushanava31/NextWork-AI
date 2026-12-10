@@ -14,10 +14,11 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from nextmove_ai.profile.schema import UserRow
+from nextmove_ai.source_intelligence.access import policy_required
 
 from .calendar import ZONE
 from .google import ProviderError
-from .schedule import GLOBAL, PERSONAL
+from .schedule import GLOBAL, PERSONAL, SOURCE_MAINTENANCE
 from .schema import Connection, Preferences, WorkflowRun
 from .workflows import execute
 
@@ -49,6 +50,10 @@ def set_enabled(engine: Engine, user_id: UUID, workflow: str, enabled: bool) -> 
 
 
 def _enabled(session: Session, workflow: str, scope: str) -> bool:
+    if workflow in SOURCE_MAINTENANCE:
+        return scope == "catalogue" and (
+            catalogue_enabled() or workflow == "source_retention" and policy_required()
+        )
     if workflow in GLOBAL:
         return scope == "catalogue" and catalogue_enabled()
     user_id = UUID(scope)
@@ -69,7 +74,7 @@ def _slot(workflow: str, now: datetime) -> str | None:
     if workflow == "briefing":
         local = now.astimezone(ZONE)
         return local.date().isoformat() if local.hour >= 8 else None
-    interval = (GLOBAL | PERSONAL)[workflow]
+    interval = (GLOBAL | PERSONAL | SOURCE_MAINTENANCE)[workflow]
     return str(int(now.timestamp()) // interval)
 
 
@@ -78,7 +83,7 @@ def due(engine: Engine, now: datetime) -> tuple[tuple[str, str, str], ...]:
     with Session(engine) as session:
         jobs = {
             (kind, "catalogue", _slot(kind, now))
-            for kind in GLOBAL
+            for kind in (GLOBAL | SOURCE_MAINTENANCE)
             if _enabled(session, kind, "catalogue")
         }
         for preference in session.scalars(select(Preferences)):
@@ -177,7 +182,7 @@ def run_job(
     engine: Engine, workflow: str, scope: str, slot: str, *, handler: Callable = execute
 ) -> int | None:
     """Run one slot. Return the retry delay for a classified transient failure."""
-    if workflow not in GLOBAL | PERSONAL:
+    if workflow not in GLOBAL | PERSONAL | SOURCE_MAINTENANCE:
         return None
     try:
         if workflow in PERSONAL and str(UUID(scope)) != scope:
@@ -190,7 +195,11 @@ def run_job(
     except ValueError:
         return None
     key = (workflow, scope, slot)
-    lock_text = "catalogue" if workflow in GLOBAL else f"{workflow}:{scope}"
+    lock_text = (
+        "catalogue"
+        if workflow in GLOBAL | SOURCE_MAINTENANCE
+        else f"{workflow}:{scope}"
+    )
     lock = int.from_bytes(
         sha256(lock_text.encode()).digest()[:8], byteorder="big", signed=True
     )

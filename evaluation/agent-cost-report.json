@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-10T10:29:34.078987+00:00",
+  "status": "hosted_validation_blocked",
+  "reason": "No hosted credential or explicit spending approval for this run.",
+  "tasks_per_variant": 110,
+  "hosted_provider_requests": 0,
+  "local_outbound_model_spend_usd": "0",
+  "local_model_input_tokens": 0,
+  "local_model_output_tokens": 0,
+  "hosted_provider": null,
+  "hosted_model": null,
+  "hosted_pricing_usd_per_million": null,
+  "hosted_input_tokens": null,
+  "hosted_output_tokens": null,
+  "hosted_billed_usd": null,
+  "hosted_cost_per_completed_task_usd": null,
+  "scripted_fixture_requests": {
+    "scripted_single_step": 205,
+    "scripted_multi_step": 350
+  },
+  "notes": [
+    "Scripted planner decisions are local Python fixture values. They do not produce provider accounting.",
+    "PostgreSQL, MCP and local machine operating costs are outside this model-usage report.",
+    "A future allowed synthetic hosted run stores measured provider-reported usage and estimates separately."
+  ]
+}

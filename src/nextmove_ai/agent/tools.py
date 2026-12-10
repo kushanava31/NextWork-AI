@@ -10,6 +10,7 @@ from pydantic import Field, ValidationError
 from nextmove_ai.discovery.models import IndiaLocation
 from nextmove_ai.mcp_server.models import Stage
 from nextmove_ai.profile.vocabulary import VOCABULARY
+from nextmove_ai.source_intelligence.access import policy_required
 from nextmove_ai.trust.engine import has_risk_warning
 from nextmove_ai.trust.models import Assessment
 
@@ -23,6 +24,7 @@ class Search(StrictModel):
     stage: Stage | None = None
     india_only: Literal[True] = True
     limit: int = Field(default=10, ge=1, le=15)
+    min_monthly_stipend_inr: int | None = Field(default=None, ge=1, le=1_000_000)
 
 
 class Listing(StrictModel):
@@ -76,6 +78,12 @@ TOOLS = {
     "get_project_evidence": Tool(
         StrictModel, "Read project and skill evidence references for the bound profile."
     ),
+    "prepare_application_draft": Tool(
+        Listing, "Preview an unsaved application draft for a reviewed listing."
+    ),
+    "prepare_interview": Tool(
+        Listing, "Read listing-grounded practice prompts for a reviewed listing."
+    ),
     "get_career_profile": Tool(StrictModel, "Read the bound professional profile."),
 }
 
@@ -120,6 +128,10 @@ def prepare(
             updates["locations"] = (intent.location,)
         if intent.stage:
             updates["stage"] = intent.stage
+        if intent.min_monthly_stipend_inr:
+            updates["min_monthly_stipend_inr"] = max(
+                intent.min_monthly_stipend_inr, arguments.min_monthly_stipend_inr or 0
+            )
         arguments = arguments.model_copy(update=updates)
     if isinstance(arguments, Rank) and any(
         str(value) not in seen for value in arguments.opportunity_ids
@@ -166,8 +178,22 @@ def observe(step: int, name: str, value: dict) -> Observation:
                 "stale": value["stale"],
             }
         ]
+        data["opportunity_id"] = str(UUID(value["id"]))
         insight["status"] = value["status"]
-        insight["description_excerpt"] = (value["description"] or "")[:420]
+        if not policy_required():
+            insight["description_excerpt"] = (value["description"] or "")[:420]
+    elif name in {"prepare_application_draft", "prepare_interview"}:
+        identifier = str(UUID(value["opportunity_id"]))
+        facts = [_listing(value, "opportunity_id")]
+        if name == "prepare_application_draft":
+            insight = {"review_required": True, "draft": value.get("draft")}
+        else:
+            insight = {
+                "practice_only": True,
+                "questions": value.get("practice_questions", [])[:5],
+            }
+        insight["projects"] = value.get("projects", [])[:3]
+        data = {"opportunity_id": identifier, "evidence_count": len(facts)}
     elif name == "rank_opportunities":
         rows = value["results"]
         facts = [

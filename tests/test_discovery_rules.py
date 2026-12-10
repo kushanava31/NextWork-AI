@@ -22,7 +22,7 @@ from nextmove_ai.discovery.models import (
         ("Navi Mumbai", IndiaLocation.MUMBAI),
         ("Gurugram, Haryana", IndiaLocation.DELHI_NCR),
         ("Chennai", IndiaLocation.CHENNAI),
-        ("Kolkata", IndiaLocation.OTHER_INDIA),
+        ("Kolkata", IndiaLocation.KOLKATA),
         ("India", IndiaLocation.OTHER_INDIA),
         ("Hyderabad, Sindh, Pakistan", None),
         ("Indianapolis, IN", None),

@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, HttpUrl
 
 from nextmove_ai.applications.models import HistoryEntry
+from nextmove_ai.discovery.categories import Category, ListingRequirements
 from nextmove_ai.discovery.models import (
     CareerStage,
     Compensation,
@@ -111,6 +112,8 @@ class OpportunitySummary(BaseModel):
     india_locations: tuple[IndiaLocation, ...]
     employment_type: EmploymentType
     career_stage: CareerStage
+    category: Category | None = None
+    structured_requirements: ListingRequirements | None = None
     fresher_eligible: bool | None
     work_mode: WorkMode
     application_url: HttpUrl | None

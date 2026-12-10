@@ -27,6 +27,7 @@ class AgentRun(Base):
     intent: Mapped[dict | None] = mapped_column(JSONB)
     usage: Mapped[dict] = mapped_column(JSONB)
     model_calls: Mapped[int]
+    model_events: Mapped[list] = mapped_column(JSONB, default=list)
     result: Mapped[dict | None] = mapped_column(JSONB)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

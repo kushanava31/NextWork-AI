@@ -26,6 +26,7 @@ export function WorkspaceShell({children}:{children:ReactNode}){
   const [palette,setPalette]=useState(false);
   const [search,setSearch]=useState("");
   const [debounced,setDebounced]=useState("");
+  const identity=useAPI<Schema<"Identity">>("auth/me");
   const profile=useAPI<Schema<"ProfileView">>("profile");
   const results=useAPI<Page<Schema<"OpportunitySummary">>>(`opportunities?limit=5&q=${encodeURIComponent(debounced)}`,palette&&debounced.trim().length>=2);
   useEffect(()=>{const timer=setTimeout(()=>setDebounced(search.trim()),250);return()=>clearTimeout(timer);},[search]);
@@ -36,12 +37,14 @@ export function WorkspaceShell({children}:{children:ReactNode}){
     };
     window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);
   },[]);
-  const active=items.flatMap(([,group])=>[...group]).find(([,href])=>pathname===`/app/${href}`||pathname.startsWith(`/app/${href}/`));
+  const navigation=identity.data?.source_operator
+    ? [...items,["Operations",[["Source administration","source-admin",Settings]]] as const] : items;
+  const active=navigation.flatMap(([,group])=>[...group]).find(([,href])=>pathname===`/app/${href}`||pathname.startsWith(`/app/${href}/`));
   function go(href:string){setPalette(false);setSearch("");router.push(href);}
   return <div className={`workspace-shell ${collapsed?"is-collapsed":""}`}>
     <aside className={`workspace-rail ${drawer?"is-open":""}`}>
       <div className="rail-brand"><Brand/><button className="icon-button desktop-collapse" onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?"Expand sidebar":"Collapse sidebar"}>{collapsed?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}</button><button className="icon-button mobile-close" onClick={()=>setDrawer(false)} aria-label="Close workspace navigation"><X size={19}/></button></div>
-      <nav aria-label="Workspace navigation">{items.map(([title,group])=><div className="rail-group" key={title}><h2>{title}</h2>{group.map(([label,href,Icon])=><Link aria-current={active?.[1]===href?"page":undefined} href={`/app/${href}`} key={href} title={label} onClick={()=>setDrawer(false)}><Icon size={16}/><span>{label}</span></Link>)}</div>)}</nav>
+      <nav aria-label="Workspace navigation">{navigation.map(([title,group])=><div className="rail-group" key={title}><h2>{title}</h2>{group.map(([label,href,Icon])=><Link aria-current={active?.[1]===href?"page":undefined} href={`/app/${href}`} key={href} title={label} onClick={()=>setDrawer(false)}><Icon size={16}/><span>{label}</span></Link>)}</div>)}</nav>
       <Link className="workspace-user" href="/app/settings/account" onClick={()=>setDrawer(false)}><span className="avatar"><UserRound size={15}/></span><span>{profile.data?.information.name||"My workspace"}</span></Link>
     </aside>
     {drawer&&<button className="drawer-veil" aria-label="Close workspace navigation" onClick={()=>setDrawer(false)}/>}
@@ -51,7 +54,7 @@ export function WorkspaceShell({children}:{children:ReactNode}){
       <Dialog.Portal><Dialog.Overlay className="dialog-overlay"/><Dialog.Content className="command-dialog"><Dialog.Title className="sr-only">Search workspace</Dialog.Title><Dialog.Description className="sr-only">Find opportunities or jump to a workspace page.</Dialog.Description>
         <Command label="Workspace commands" shouldFilter={false}><div className="command-input"><Search size={17}/><Command.Input value={search} onValueChange={setSearch} placeholder="Search opportunities or pages…"/><Dialog.Close className="icon-button" aria-label="Close search"><X size={16}/></Dialog.Close></div><Command.List className="command-list">
           {palette&&debounced.length>=2&&<Command.Group heading="Opportunities">{results.isFetching&&<p className="command-hint" role="status">Searching…</p>}{results.error&&<p className="command-hint" role="alert">Search is temporarily unavailable.</p>}{results.data?.items.map(row=><Command.Item key={row.id} onSelect={()=>go(`/app/discover/${row.id}`)}><Compass size={15}/>{row.title}<small>{row.company}</small></Command.Item>)}<Command.Item onSelect={()=>go(`/app/discover?q=${encodeURIComponent(search)}`)}><Search size={15}/> Open full search</Command.Item></Command.Group>}
-          <Command.Group heading="Go to">{items.flatMap(([,group])=>[...group]).filter(([label])=>label.toLowerCase().includes(search.toLowerCase())).map(([label,href,Icon])=><Command.Item key={href} onSelect={()=>go(`/app/${href}`)}><Icon size={15}/>{label}</Command.Item>)}</Command.Group>
+          <Command.Group heading="Go to">{navigation.flatMap(([,group])=>[...group]).filter(([label])=>label.toLowerCase().includes(search.toLowerCase())).map(([label,href,Icon])=><Command.Item key={href} onSelect={()=>go(`/app/${href}`)}><Icon size={15}/>{label}</Command.Item>)}</Command.Group>
         </Command.List></Command>
       </Dialog.Content></Dialog.Portal></Dialog.Root>
       <Link href="/app/notifications" aria-label="Notifications" className="icon-button"><Bell size={18}/></Link><ThemeButton/></div></header>

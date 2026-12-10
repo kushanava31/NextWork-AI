@@ -6,16 +6,17 @@ from hashlib import sha256
 from uuid import UUID
 
 import numpy as np
-from sqlalchemy import Engine, case, delete, func, literal_column, select
+from sqlalchemy import Engine, case, delete, exists, func, literal_column, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from nextmove_ai.discovery.service import DiscoveryQuery
 from nextmove_ai.profile.vocabulary import find_skills
 from nextmove_ai.recommendations.embeddings import DIMENSIONS, Embedder
+from nextmove_ai.source_intelligence.access import visible_source
 from nextmove_ai.storage.database import lock_writes
 from nextmove_ai.storage.queries import search
-from nextmove_ai.storage.schema import OpportunityRow
+from nextmove_ai.storage.schema import OpportunityRow, OpportunitySourceRow
 
 from .chunking import chunk_document
 from .models import Filters, IndexResult, Passage, Retrieval, RetrievalMethod
@@ -141,7 +142,19 @@ def refresh_index(engine: Engine, *, embedder: Embedder | None = None) -> IndexR
         current = {
             row.id: (row.last_seen_at, row.canonical_source_url)
             for row in session.scalars(
-                select(OpportunityRow).where(OpportunityRow.status == "active")
+                select(OpportunityRow).where(
+                    OpportunityRow.status == "active",
+                    exists(
+                        select(1)
+                        .select_from(OpportunitySourceRow)
+                        .where(
+                            OpportunitySourceRow.opportunity_id == OpportunityRow.id,
+                            OpportunitySourceRow.source_url
+                            == OpportunityRow.canonical_source_url,
+                            visible_source(indexing=True),
+                        )
+                    ),
+                )
             )
         }
         valid_ids = {
@@ -284,6 +297,16 @@ def retrieve(
                 OpportunityRow.status == "active",
                 OpportunityRow.last_seen_at == GrowthChunk.observed_at,
                 OpportunityRow.canonical_source_url == GrowthChunk.source_url,
+                exists(
+                    select(1)
+                    .select_from(OpportunitySourceRow)
+                    .where(
+                        OpportunitySourceRow.opportunity_id
+                        == GrowthChunk.opportunity_id,
+                        OpportunitySourceRow.source_url == GrowthChunk.source_url,
+                        visible_source(indexing=True),
+                    )
+                ),
             )
         )
         scoped = scope.with_only_columns(

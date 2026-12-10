@@ -1,0 +1,15 @@
+{
+  "seed": {
+    "key": "razorpay",
+    "employer": "Razorpay",
+    "official_url": "https://razorpay.com/",
+    "identity_reference": "Official Razorpay careers page reviewed 2026-12-10 IST.",
+    "inspection_reference": "Manual observation of the employer's SEE ALL JOBS link. No automated inspection permission recorded.",
+    "board_validation_permitted": false,
+    "locations": ["India"],
+    "disciplines": ["software engineering", "financial technology"],
+    "categories": ["job", "internship"]
+  },
+  "page": "https://razorpay.com/careers/",
+  "ats_link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
+}

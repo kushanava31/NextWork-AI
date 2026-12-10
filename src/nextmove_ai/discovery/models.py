@@ -14,6 +14,8 @@ from pydantic import (
     StringConstraints,
 )
 
+from .categories import Category, ListingRequirements
+
 NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Slug = Annotated[str, StringConstraints(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]*$")]
 
@@ -55,6 +57,8 @@ class IndiaLocation(StrEnum):
     MUMBAI = "mumbai"
     DELHI_NCR = "delhi-ncr"
     CHENNAI = "chennai"
+    KOLKATA = "kolkata"
+    AHMEDABAD = "ahmedabad"
     OTHER_INDIA = "other-india"
     REMOTE_INDIA = "remote-india"
 
@@ -131,6 +135,10 @@ class Opportunity(BaseModel):
     career_stage: CareerStage
     fresher_eligible: bool | None = None
     classification_evidence: tuple[str, ...] = ()
+    category: Category | None = None
+    structured_requirements: ListingRequirements = Field(
+        default_factory=ListingRequirements
+    )
 
 
 class Counts(BaseModel):

@@ -17,6 +17,7 @@ from nextmove_ai.discovery.directory import load_directory, select_boards
 from nextmove_ai.discovery.models import Board, CareerStage, IndiaLocation, Provider
 from nextmove_ai.discovery.service import DiscoveryQuery
 from nextmove_ai.discovery.sources.base import JsonHttpClient
+from nextmove_ai.source_intelligence.access import policy_required
 
 from .database import migrate_database, open_database
 from .ingestion import Mode, ingest
@@ -125,7 +126,17 @@ def run_database_command(args: Namespace) -> int:
         else:
             mode = args.db_command
             if mode == "import":
-                directory = load_directory(args.directory).boards
+                if policy_required() and args.directory is None:
+                    from nextmove_ai.source_intelligence.registry import (
+                        registered_boards,
+                    )
+
+                    directory = registered_boards(engine)
+                    if not directory:
+                        print("No authorized boards are active.")
+                        return 0
+                else:
+                    directory = load_directory(args.directory).boards
             else:
                 directory = revalidation_boards(engine)
                 if not directory:

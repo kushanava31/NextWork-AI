@@ -386,3 +386,33 @@ def test_project_suggestions_use_saved_role_without_sending_it_to_the_model(data
     assert all(
         tools.default_role not in request.input_text() for request in planner.requests
     )
+
+
+def test_hosted_cost_ceiling_prevents_requests(database):
+    reasoner = _Reasoner()
+    tools = _Tools()
+    runtime, store = _runtime(
+        database,
+        reasoner,
+        tools,
+        pricing=Pricing(Decimal("2"), Decimal("8")),
+        budget_usd=Decimal("0.0001"),
+    )
+    result = asyncio.run(runtime.run("Find internships"))
+    assert result.error.code == "cost_limit"
+    assert reasoner.requests == tools.calls == []
+    assert store.result(result.run_id)[0]["model_events"] == []
+
+
+def test_model_trace_records_metadata_without_response(database):
+    runtime, store = _runtime(
+        database,
+        _Reasoner(_intent(), _call("search_opportunities"), _finish(1)),
+        _Tools({"opportunities": []}),
+    )
+    result = asyncio.run(runtime.run("Find internships"))
+    events = store.result(result.run_id)[0]["model_events"]
+    assert [event["kind"] for event in events] == ["intent", "plan", "plan"]
+    assert all(event["status"] == "ok" and event["finished_at"] for event in events)
+    assert all(event["usage"]["input_tokens"] == 100 for event in events)
+    assert all("arguments_json" not in event for event in events)

@@ -68,9 +68,27 @@ test("configured test reasoner streams through actual API and MCP",async({page})
   await signIn(page);
   await page.goto("/app/agent");
   await page.getByLabel("What would you like to investigate?").fill("Find early career roles");
+  await page.getByLabel("Research mode").selectOption("model");
   await page.getByRole("checkbox",{name:"I approve sending",exact:false}).check();
   await page.getByRole("button",{name:"Start research",exact:false}).click();
   await expect(page).toHaveURL(/\/app\/agent\/[\da-f-]+$/);
   await expect(page.getByText("search opportunities",{exact:true}).first()).toBeVisible({timeout:20000});
   await expect(page.getByText("completed",{exact:true}).first()).toBeVisible({timeout:20000});
+});
+
+test("local career workflow streams real activity and can remove its history",async({page})=>{
+  test.skip(!token||process.env.NEXTMOVE_TEST_LOCAL_AGENT!=="1","Requires a disposable account on the local NextWork stack.");
+  await signIn(page);
+  await page.goto("/app/agent");
+  await expect(page.getByLabel("Research mode")).toHaveValue("local");
+  await expect(page.getByRole("checkbox",{name:/I approve sending/})).toHaveCount(0);
+  await page.getByLabel("What would you like to investigate?").fill("Review my career profile");
+  await page.getByRole("button",{name:"Start research",exact:false}).click();
+  await expect(page).toHaveURL(/\/app\/agent\/[\da-f-]+$/);
+  await expect(page.getByText("get career profile",{exact:true}).first()).toBeVisible({timeout:20000});
+  await expect(page.getByText("completed",{exact:true}).first()).toBeVisible({timeout:20000});
+  await expect(page.getByText(/0 model requests/)).toBeVisible();
+  page.once("dialog",dialog=>dialog.accept());
+  await page.getByRole("button",{name:/remove (turn|history)/i}).click();
+  await expect(page).toHaveURL(/\/app\/agent$/);
 });

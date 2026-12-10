@@ -6,6 +6,8 @@ from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from nextmove_ai.source_intelligence.access import policy_required
+
 from .models import Passage
 from .text import topical_terms
 
@@ -204,6 +206,14 @@ def validate_plan(
 def answer(
     question: str, passages: tuple[Passage, ...], composer: Composer | None = None
 ) -> GroundedAnswer:
+    if (
+        policy_required()
+        and composer is not None
+        and type(composer) is not ExtractiveComposer
+    ):
+        raise ValueError(
+            "Source-controlled passages can only be used by the local extractive composer."
+        )
     context = assemble_context(passages)
     if not context:
         return GroundedAnswer(

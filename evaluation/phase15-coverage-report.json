@@ -1,0 +1,271 @@
+{
+  "phase": 15,
+  "date_ist": "2026-12-10",
+  "method": "Official documentation and employer-page review, offline recording of one published employer-to-ATS link, and strict PostgreSQL catalogue evaluation. No live provider listing API calls were made.",
+  "research": {
+    "employer_identity_leads": 12,
+    "ats_board_leads": 4,
+    "legacy_bundled_board_leads": 3,
+    "new_ats_board_leads": 1,
+    "employer_origin_links_recorded": 1,
+    "boards_requiring_written_permissions": 4,
+    "boards_rejected_during_live_validation": 0,
+    "independently_confirmed_new_provider_integrations": 0,
+    "board_leads": [
+      {
+        "employer": "Razorpay",
+        "provider": "greenhouse",
+        "link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited",
+        "evidence": "Linked from https://razorpay.com/careers/; offline registry candidate, technical validation pending."
+      },
+      {
+        "employer": "Dun & Bradstreet",
+        "provider": "lever",
+        "link": "https://jobs.lever.co/dnb?location=Mumbai+-+India",
+        "evidence": "Published hosted board; employer-origin link pending."
+      },
+      {
+        "employer": "Sarvam",
+        "provider": "ashby",
+        "link": "https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2",
+        "evidence": "Published ATS posting with company branding; employer-origin link pending."
+      },
+      {
+        "employer": "Zeta",
+        "provider": "lever",
+        "link": "https://jobs.lever.co/zeta?location=Hyderabad",
+        "evidence": "New public ATS lead; employer-origin link pending."
+      }
+    ]
+  },
+  "observed_strict_catalogue": {
+    "observed_at": "2026-12-10T05:03:43.952480+00:00",
+    "scope": "Collected, eligible source coverage only. This sample does not represent the Indian job market.",
+    "candidate_employers": 1,
+    "candidate_boards": 1,
+    "verified_boards": 0,
+    "authorized_boards": 0,
+    "tested_boards": 0,
+    "rejected_boards": 0,
+    "boards_awaiting_authorization": 0,
+    "active_ingestion_boards": 0,
+    "retrieved_records_7d": 0,
+    "unique_listings": 0,
+    "active_listings": 0,
+    "india_based": 0,
+    "india_internships": 0,
+    "india_freshers": 0,
+    "remote_india": 0,
+    "by_city": {},
+    "by_category": {},
+    "by_source": {},
+    "duplicate_rate": null,
+    "unavailable_rate": null,
+    "listings_with_explicit_deadline": 0,
+    "expired_deadline_rate": null,
+    "source_failure_rate_7d": null,
+    "ingestion_outcomes_7d": {},
+    "recent_source_errors": [],
+    "freshness_days": {}
+  },
+  "validation": {
+    "python": {
+      "passed": 223,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 45.18,
+      "postgresql": 16,
+      "redis": "7.4",
+      "ats_inputs": "Synthetic fixtures for Greenhouse, Lever, and Ashby"
+    },
+    "frontend_unit": {
+      "passed": 4,
+      "failed": 0
+    },
+    "public_browser": {
+      "passed": 4,
+      "failed": 0
+    },
+    "operator_browser_smoke": {
+      "operator_read": 200,
+      "operator_decision": 200,
+      "participant_read": 403,
+      "participant_decision": 403,
+      "note": "Operator decision was a synthetic restricted decision in an isolated stack and was removed after verification."
+    },
+    "compose": {
+      "migration": "0010",
+      "homepage_http": 200,
+      "wait_succeeded": true
+    },
+    "lint_and_types": "Ruff, ESLint and TypeScript passed.",
+    "live_source_api_smoke": "Skipped deliberately. The registry did not contain a source with recorded scope for ATS API validation.",
+    "setup_failures_resolved": [
+      "The first test attempt used an inactive PostgreSQL port and was rerun against an isolated PostgreSQL container.",
+      "The first Redis-enabled run omitted the worker database URL and was rerun with both database URLs set to the disposable test database."
+    ]
+  },
+  "targets": {
+    "candidate_employer_boards": {
+      "target": 100,
+      "recorded": 1,
+      "met": false
+    },
+    "unique_active_india_opportunities": {
+      "target": 1000,
+      "observed": 0,
+      "met": false
+    }
+  },
+  "limitations": [
+    "No written source authorization was received and no new provider adapter or standalone programme feed was activated.",
+    "Indian coverage cannot be inferred from an empty authorized sample. Undefined ratios are null.",
+    "Separate programme intake has a distinct schema but no approved ingestion endpoint or catalogue feed.",
+    "Historical owner-scoped application records, prior exports and backups require their own lifecycle and deletion procedures."
+  ],
+  "completion_follow_up": {
+    "migration": "0011",
+    "programme_intake_and_mobile_browser": "Passed with a labelled synthetic organizer. The test grant and programme were revoked after verification.",
+    "tests": {
+      "python_passed": 230,
+      "frontend_unit_passed": 4,
+      "public_browser_passed": 4,
+      "programme_authenticated_browser_smoke": "passed",
+      "isolated_chromium_smoke": "passed"
+    },
+    "synthetic_capacity": {
+      "source": "synthetic fixtures only; no external requests or real source grants",
+      "boards": 100,
+      "records_per_board": 10,
+      "unique_india_listings": 1000,
+      "collection_and_storage_seconds": 28.386,
+      "coverage_seconds": 0.159
+    },
+    "strict_release_check_catalogue": {
+      "observed_at": "2026-12-10T06:52:48.951710+00:00",
+      "scope": "Collected, eligible source coverage only. This sample does not represent the Indian job market.",
+      "candidate_employers": 0,
+      "candidate_boards": 0,
+      "programme_sources": 1,
+      "authorized_programme_sources": 0,
+      "active_programmes": 0,
+      "india_programmes": 0,
+      "programmes_by_category": {},
+      "verified_boards": 0,
+      "authorized_boards": 0,
+      "tested_boards": 0,
+      "rejected_boards": 0,
+      "boards_awaiting_authorization": 0,
+      "active_ingestion_boards": 0,
+      "retrieved_records_7d": 0,
+      "unique_listings": 0,
+      "active_listings": 0,
+      "india_based": 0,
+      "india_internships": 0,
+      "india_freshers": 0,
+      "remote_india": 0,
+      "by_city": {},
+      "by_category": {},
+      "by_source": {},
+      "duplicate_rate": null,
+      "unavailable_rate": null,
+      "listings_with_explicit_deadline": 0,
+      "expired_deadline_rate": null,
+      "source_failure_rate_7d": null,
+      "ingestion_outcomes_7d": {},
+      "recent_source_errors": [],
+      "freshness_days": {}
+    },
+    "restore_drill": {
+      "method": "local streaming pg_dump and pg_restore into a dedicated offline database",
+      "schema": "0011",
+      "programme_rows_copied": 1,
+      "grants_quarantined": 1,
+      "tokens_revoked_in_restored_copy": 1,
+      "authorized_grants_remaining": 0,
+      "tokens_remaining": 0
+    },
+    "container_scans": {
+      "scanner": "Trivy 0.69.3",
+      "scope": "Local Linux ARM64 candidates only",
+      "images": [
+        {
+          "image": "nextmove-backend:beta",
+          "image_id": "sha256:4d5acc5e61622aaf17bfc20487856efe8721b54dc144d9dbf1c9e27a36a15f48",
+          "architecture": "arm64",
+          "high": 47,
+          "critical": 0,
+          "scanner_listed_fixes": 0,
+          "advisory_ids": [
+            "CVE-2025-69720",
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-16742",
+            "CVE-2026-54369",
+            "CVE-2026-76642",
+            "CVE-2026-78408",
+            "CVE-2026-78409",
+            "CVE-2026-78410",
+            "CVE-2026-9538"
+          ]
+        },
+        {
+          "image": "nextmove-browser:clearance",
+          "image_id": "sha256:9c2d37c12d9525d62f7cf63936675f0369fa9aad4482ff214df914f2d21f34cb",
+          "architecture": "arm64",
+          "high": 0,
+          "critical": 0,
+          "scanner_listed_fixes": 0,
+          "advisory_ids": []
+        },
+        {
+          "image": "nextmove-postgres:clearance",
+          "image_id": "sha256:fb70ae5ee489b7731109e7a5d8ff61d4ddb70ccb373f518fe1673a9d531f0b2d",
+          "architecture": "arm64",
+          "high": 0,
+          "critical": 0,
+          "scanner_listed_fixes": 0,
+          "advisory_ids": []
+        },
+        {
+          "image": "nextmove-redis:beta",
+          "image_id": "sha256:17feca1b0b67ca43c7c24048a3bdb35a58713270293b0465a60a06e251532b3b",
+          "architecture": "arm64",
+          "high": 0,
+          "critical": 0,
+          "scanner_listed_fixes": 0,
+          "advisory_ids": []
+        },
+        {
+          "image": "nextmove-web:clearance",
+          "image_id": "sha256:972eb92ded59e4c3955abd3898d736a4cce75e391f5d24f8bf3de5948a7ecf1e",
+          "architecture": "arm64",
+          "high": 46,
+          "critical": 0,
+          "scanner_listed_fixes": 0,
+          "advisory_ids": [
+            "CVE-2025-69720",
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-16742",
+            "CVE-2026-54369",
+            "CVE-2026-76642",
+            "CVE-2026-78408",
+            "CVE-2026-78409",
+            "CVE-2026-78410",
+            "CVE-2026-9538"
+          ]
+        }
+      ]
+    },
+    "release_ready": false,
+    "remaining_external_gates": [
+      "Written employer and applicable ATS reuse permissions",
+      "Organizer grant if programmes are enabled",
+      "Privacy, security and off-host recovery sign-offs",
+      "Patch or documented disposition of unresolved API/web image advisories and native target verification"
+    ]
+  }
+}

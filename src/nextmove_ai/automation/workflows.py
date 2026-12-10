@@ -1,7 +1,9 @@
 """Career-specific jobs shared by the scheduler and worker."""
 
 import asyncio
+import os
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from uuid import UUID
 
 import httpx
@@ -10,37 +12,45 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from nextmove_ai.applications.schema import ApplicationRow
-from nextmove_ai.discovery.directory import load_directory
 from nextmove_ai.discovery.sources.base import JsonHttpClient
 from nextmove_ai.recommendations.service import recommend
+from nextmove_ai.source_intelligence.access import visible_recommendations
+from nextmove_ai.source_intelligence.cli import (
+    discover_file,
+    pending_validation,
+    validate_keys,
+)
+from nextmove_ai.source_intelligence.registry import (
+    purge_expired,
+    registered_boards,
+    store_coverage,
+)
+from nextmove_ai.storage.database import lock_writes
 from nextmove_ai.storage.ingestion import ingest
-from nextmove_ai.storage.queries import revalidation_boards
 
 from .calendar import publish_reminders
 from .google import Google, OAuthClient, ProviderError
 from .mail import notify, poll_gmail
-from .schedule import GLOBAL
 from .schema import MailSignal, Notification, RecommendationSnapshot
 
 TERMINATING_SIGNALS = ("rejection", "offer", "interview")
 
 
-def _catalogue(engine: Engine, workflow: str) -> dict:
-    mode = "import" if workflow == "discover" else "revalidate"
-    boards = (
-        load_directory().boards if mode == "import" else revalidation_boards(engine)
-    )
+def _catalogue(engine: Engine) -> dict:
+    # One complete board refresh can discover new jobs and update known freshness.
+    # Both schedule slots use the same persisted refresh floor.
+    boards = registered_boards(engine, due_limit=8)
     if not boards:
         return {"boards": 0}
 
     async def collect():
         async with httpx.AsyncClient(timeout=12, follow_redirects=False) as client:
-            return await ingest(engine, boards, JsonHttpClient(client), mode)
+            return await ingest(engine, boards, JsonHttpClient(client), "import")
 
     result = asyncio.run(collect())
     failed = sum(item.status == "failed" for item in result)
     partial = sum(item.status == "partial" for item in result)
-    if failed == len(result):
+    if result and failed == len(result):
         raise ProviderError("all_boards_failed", retryable=True)
     return {
         "boards": len(result),
@@ -64,6 +74,8 @@ def _recommendations(engine: Engine, user_id: UUID, now: datetime) -> dict:
         for item in result.results
     ]
     with Session(engine) as session, session.begin():
+        lock_writes(session.connection())
+        entries = visible_recommendations(session, entries)
         session.execute(
             insert(RecommendationSnapshot)
             .values(
@@ -118,6 +130,7 @@ def _reminders(engine: Engine, user_id: UUID, now: datetime) -> dict:
 
 def _briefing(engine: Engine, user_id: UUID, slot: str, now: datetime) -> dict:
     with Session(engine) as session, session.begin():
+        lock_writes(session.connection())
         snapshot = session.get(RecommendationSnapshot, user_id)
         recent = list(
             session.scalars(
@@ -138,7 +151,11 @@ def _briefing(engine: Engine, user_id: UUID, slot: str, now: datetime) -> dict:
             "briefing",
             {
                 "date": slot,
-                "recommendations": snapshot.entries[:5] if snapshot else [],
+                "recommendations": visible_recommendations(session, snapshot.entries)[
+                    :5
+                ]
+                if snapshot
+                else [],
                 "recommendations_as_of": snapshot.updated_at.isoformat()
                 if snapshot
                 else None,
@@ -150,8 +167,21 @@ def _briefing(engine: Engine, user_id: UUID, slot: str, now: datetime) -> dict:
 
 
 def execute(engine: Engine, workflow: str, scope: str, slot: str) -> dict:
-    if workflow in GLOBAL:
-        return _catalogue(engine, workflow)
+    if workflow in {"discover", "freshness"}:
+        return _catalogue(engine)
+    if workflow == "source_coverage":
+        return store_coverage(engine, slot)
+    if workflow == "source_retention":
+        return {"removed": purge_expired(engine)}
+    if workflow == "source_validation":
+        return asyncio.run(validate_keys(engine, pending_validation(engine)))
+    if workflow == "source_discovery":
+        configured = os.getenv("NEXTMOVE_SOURCE_SEEDS_FILE")
+        return (
+            discover_file(engine, Path(configured), slot=int(slot))
+            if configured
+            else {"status": "unconfigured"}
+        )
     now = datetime.now(UTC)
     user_id = UUID(scope)
     if workflow in {"gmail", "calendar"}:

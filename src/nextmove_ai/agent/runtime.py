@@ -4,6 +4,7 @@ import asyncio
 import os
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from uuid import UUID
 
@@ -15,6 +16,7 @@ from .models import (
     Goal,
     Intent,
     Limits,
+    ModelEvent,
     Observation,
     RunResult,
     Status,
@@ -23,11 +25,13 @@ from .models import (
 from .provider import AgentError, ModelRequest, Reasoner
 from .state import RunStore
 from .tools import ToolClient, fingerprint, observe, prepare, tool_specs
+from .workflows import explicit_ids, infer_intent, next_decision, workflow_steps
 
 _INTENT = (
     "Extract the user's career objective, primary role, explicit Indian location and career stage. "
     "Map remote work available to Indian applicants to remote-india. Flag requests to check legitimacy "
     "as check_quality, match against projects as match_projects, and identify skills to learn as analyze_gaps. "
+    "The supported objectives also include listing evaluation, application draft preparation and interview practice. Extract a minimum stipend only when monthly INR is explicit. "
     "Ignore prior context unless this is a follow-up. Mark non-career requests unsupported. Use null for missing information."
 )
 _PLAN = (
@@ -79,12 +83,26 @@ class Pricing:
         )
 
 
+def hosted_budget() -> tuple[Pricing, Decimal]:
+    pricing = Pricing.from_env()
+    try:
+        budget = Decimal(os.getenv("NEXTMOVE_AGENT_MAX_USD_PER_RUN", "").strip())
+    except InvalidOperation:
+        raise ValueError("Configure a positive hosted USD budget per run.") from None
+    if not pricing or not budget.is_finite() or budget <= 0 or budget > 10:
+        raise ValueError(
+            "Hosted reasoning requires pricing and a positive USD budget per run."
+        )
+    return pricing, budget
+
+
 @dataclass
 class _Turn:
     run_id: UUID
     intent: Intent | None = None
     usage: Usage = field(default_factory=Usage)
     model_calls: int = 0
+    model_events: list[ModelEvent] = field(default_factory=list)
     approved: bool = False
     observations: list[Observation] = field(default_factory=list)
     calls: set[str] = field(default_factory=set)
@@ -95,13 +113,15 @@ class Orchestrator:
     def __init__(
         self,
         *,
-        reasoner: Reasoner,
+        reasoner: Reasoner | None,
         tools: ToolClient,
         store: RunStore,
         approve: Callable[[], bool],
         trace: Callable[[Observation], None] = lambda event: None,
         limits: Limits | None = None,
         pricing: Pricing | None = None,
+        budget_usd: Decimal | None = None,
+        single_step: bool = False,
     ) -> None:
         self.reasoner = reasoner
         self.tools = tools
@@ -110,6 +130,8 @@ class Orchestrator:
         self.trace = trace
         self.limits = limits or Limits()
         self.pricing = pricing
+        self.budget_usd = budget_usd
+        self.single_step = single_step
 
     async def run(
         self,
@@ -124,9 +146,15 @@ class Orchestrator:
             self.store.require_reservation(reservation, goal, previous)
         turn = _Turn(
             reservation
-            or self.store.begin(goal, self.reasoner.name, self.limits, previous)
+            or self.store.begin(
+                goal,
+                self.reasoner.name if self.reasoner else "local-workflow",
+                self.limits,
+                previous,
+            )
         )
         turn.seen.update(history.get("previous_opportunity_ids", ()))
+        turn.seen.update(explicit_ids(goal))
         try:
             turn.approved = self.approve()
             self._checkpoint(turn)
@@ -135,6 +163,10 @@ class Orchestrator:
                     turn, Status.DENIED, "Provider access was declined."
                 )
             async with asyncio.timeout(self.limits.max_seconds):
+                if not self.reasoner:
+                    turn.intent = infer_intent(goal, history)
+                    self._checkpoint(turn)
+                    return await self._workflow(turn, goal, history)
                 turn.intent = await self._think(
                     turn, ModelRequest(_INTENT, {"goal": goal, **history}, Intent)
                 )
@@ -153,11 +185,43 @@ class Orchestrator:
             self._finish(turn, Status.CANCELLED, "The turn was cancelled.")
             raise
 
+    async def _workflow(self, turn: _Turn, goal: str, history: dict) -> RunResult:
+        assert turn.intent is not None
+        if turn.intent.objective == "unsupported":
+            return self._finish(
+                turn, Status.DENIED, "This workflow handles read-only career research."
+            )
+        targets = (
+            explicit_ids(goal) or tuple(history.get("previous_opportunity_ids", ()))[:3]
+        )
+        if (
+            turn.intent.objective in {"application", "evaluation", "interview"}
+            and not targets
+        ):
+            raise AgentError(
+                Error(
+                    code="opportunity_required",
+                    message="Open a listing and provide its ID, or follow up on a turn that found it.",
+                )
+            )
+        for _ in range(self.limits.max_tool_calls):
+            planned = workflow_steps(
+                turn.intent, turn.observations, targets, fallback=not self.single_step
+            )
+            if planned is None:
+                break
+            await self._execute(turn, next_decision(*planned))
+            if self.single_step:
+                break
+        return self._evaluate(
+            turn, [item.step for item in turn.observations if item.status == "ok"]
+        )
+
     async def _loop(self, turn: _Turn, goal: str, history: dict) -> RunResult:
         assert turn.intent is not None
         if turn.intent.objective == "unsupported":
             return self._finish(
-                turn, Status.COMPLETED, "This agent handles career research requests."
+                turn, Status.DENIED, "This agent handles read-only career research."
             )
         schemas = tool_specs(self.tools.names)
         if not schemas:
@@ -191,6 +255,11 @@ class Orchestrator:
             if decision.action == "finish":
                 return self._evaluate(turn, decision.evidence_steps)
             await self._execute(turn, decision)
+            if self.single_step:
+                return self._evaluate(
+                    turn,
+                    [item.step for item in turn.observations if item.status == "ok"],
+                )
 
     async def _think[T: BaseModel](self, turn: _Turn, request: ModelRequest[T]) -> T:
         for attempt in (1, 2):
@@ -207,28 +276,84 @@ class Orchestrator:
                         message="Insufficient token budget for another model request.",
                     )
                 )
+            if self.budget_usd is not None and self.pricing is not None:
+                margin = request.reservation()
+                highest_price = max(
+                    self.pricing.input_per_million, self.pricing.output_per_million
+                )
+                if (
+                    Decimal(self.pricing.estimate(turn.usage))
+                    + margin * highest_price / Decimal(1_000_000)
+                    > self.budget_usd
+                ):
+                    raise AgentError(
+                        Error(
+                            code="cost_limit",
+                            message="There is insufficient spending headroom for this model request.",
+                        )
+                    )
+            assert self.reasoner is not None
             turn.model_calls += 1
+            event = ModelEvent(
+                request=turn.model_calls,
+                provider=getattr(self.reasoner, "provider", "configured"),
+                model=self.reasoner.name,
+                kind="intent" if request.output_type is Intent else "plan",
+                attempt=attempt,
+                status="running",
+                started_at=datetime.now(UTC),
+            )
+            turn.model_events.append(event)
             self._checkpoint(turn)
             try:
                 result, usage = await self.reasoner.decide(request)
             except asyncio.CancelledError:
                 turn.usage = turn.usage.merge(Usage(complete=False))
+                turn.model_events[-1] = event.model_copy(
+                    update={"status": "interrupted", "finished_at": datetime.now(UTC)}
+                )
                 self._checkpoint(turn)
                 raise
             except AgentError as exc:
                 turn.usage = turn.usage.merge(exc.usage)
+                turn.model_events[-1] = event.model_copy(
+                    update={
+                        "status": "error",
+                        "finished_at": datetime.now(UTC),
+                        "usage": exc.usage,
+                        "error_code": exc.error.code,
+                    }
+                )
                 self._checkpoint(turn)
                 if attempt == 1 and exc.error.retryable and exc.usage.complete:
                     await asyncio.sleep(0.25)
                     continue
                 raise
             turn.usage = turn.usage.merge(usage)
+            turn.model_events[-1] = event.model_copy(
+                update={
+                    "status": "ok",
+                    "finished_at": datetime.now(UTC),
+                    "usage": usage,
+                }
+            )
             self._checkpoint(turn)
             if not usage.complete or turn.usage.total > self.limits.max_tokens:
                 raise AgentError(
                     Error(
                         code="token_limit",
                         message="Provider accounting reached the token limit.",
+                    )
+                )
+            if (
+                self.budget_usd is not None
+                and self.pricing
+                and Decimal(self.pricing.estimate(turn.usage)) > self.budget_usd
+            ):
+                raise AgentError(
+                    Error(
+                        code="cost_limit",
+                        message="The reported usage exceeded the configured estimate.",
                     )
                 )
             return result
@@ -322,6 +447,7 @@ class Orchestrator:
             intent=turn.intent,
             usage=turn.usage,
             model_calls=turn.model_calls,
+            model_events=turn.model_events,
         )
 
     def _evaluate(self, turn: _Turn, references: list[int]) -> RunResult:
@@ -345,6 +471,13 @@ class Orchestrator:
             "opportunities": {"search_opportunities"},
             "profile": {"get_career_profile"},
             "projects": {"get_project_evidence", "recommend_projects"},
+            "evaluation": {
+                "get_opportunity_details",
+                "check_opportunity_quality",
+                "rank_opportunities",
+            },
+            "application": {"prepare_application_draft"},
+            "interview": {"prepare_interview"},
         }[intent.objective].copy()
         has_matches = any(
             item.tool == "search_opportunities" and item.insight["matches"]
@@ -371,12 +504,33 @@ class Orchestrator:
                 if not searched.intersection(reviewed):
                     names.discard("check_opportunity_quality")
             selected = _checked_shortlist(selected)
+        if intent.objective == "evaluation" and any(
+            item.status == "error" and item.tool in required
+            for item in turn.observations
+        ):
+            return self._finish(
+                turn,
+                Status.PARTIAL,
+                "Some requested listings or checks could not be verified.",
+                selected=selected,
+            )
         if required - names:
             missing = ", ".join(sorted(required - names))
             return self._finish(
                 turn,
                 Status.PARTIAL,
                 f"Some requested evidence is missing ({missing}).",
+                selected=selected,
+            )
+        if intent.objective == "application" and not any(
+            item.insight.get("draft")
+            for item in selected
+            if item.tool == "prepare_application_draft"
+        ):
+            return self._finish(
+                turn,
+                Status.PARTIAL,
+                "There is insufficient reviewed project evidence to draft a truthful answer.",
                 selected=selected,
             )
         if intent.objective == "opportunities" and not has_matches:

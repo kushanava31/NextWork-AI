@@ -13,6 +13,8 @@ x-application: &application
     driver: local
 
 x-runtime-env: &runtime-env
+  NEXTMOVE_SOURCE_POLICY_REQUIRED: "true"
+  NEXTMOVE_SOURCE_OPERATOR_IDS: ${NEXTMOVE_SOURCE_OPERATOR_IDS:-}
   NEXTMOVE_DATABASE_HOST: postgres
   NEXTMOVE_DATABASE_NAME: nextmove
   NEXTMOVE_DATABASE_USER: nextmove
@@ -88,7 +90,8 @@ services:
     environment:
       <<: *runtime-env
       NEXTMOVE_REDIS_URL_FILE: /run/secrets/redis_url
-      NEXTMOVE_AUTOMATION_CATALOG_ENABLED: "false"
+      NEXTMOVE_SOURCE_SEEDS_FILE: ${NEXTMOVE_SOURCE_SEEDS_FILE:-}
+      NEXTMOVE_AUTOMATION_CATALOG_ENABLED: ${NEXTMOVE_AUTOMATION_CATALOG_ENABLED:-false}
     secrets: [app_db_password, redis_url]
     command: [celery, -A, nextmove_ai.automation.celery_app, worker, --concurrency=1, --loglevel=INFO]
     depends_on:
@@ -104,7 +107,7 @@ services:
     environment:
       <<: *runtime-env
       NEXTMOVE_REDIS_URL_FILE: /run/secrets/redis_url
-      NEXTMOVE_AUTOMATION_CATALOG_ENABLED: "false"
+      NEXTMOVE_AUTOMATION_CATALOG_ENABLED: ${NEXTMOVE_AUTOMATION_CATALOG_ENABLED:-false}
     secrets: [app_db_password, redis_url]
     command: [celery, -A, nextmove_ai.automation.celery_app, beat, --schedule=/tmp/celerybeat-schedule, --loglevel=INFO]
     depends_on:

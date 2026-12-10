@@ -6,6 +6,8 @@ import { CareerProfile,Gaps,Learning,Market,Projects,Skills } from "@/components
 import { ApplicationDetail,Applications } from "@/components/workspace/applications";
 import { AgentConversation,AgentHome } from "@/components/workspace/agent";
 import { Integrations,Notifications,Settings } from "@/components/workspace/settings";
+import { SourceAdmin } from "@/components/workspace/sources";
+import { Programmes } from "@/components/workspace/programmes";
 import { words } from "@/lib/api";
 
 const categories=["internships","jobs","hackathons","research"];
@@ -24,9 +26,11 @@ export default async function Workspace({params}:Params){
   if(!group)redirect("/app/dashboard");
   if(group==="dashboard"&&!sub)return <Dashboard/>;
   if(group==="discover"){
+    if(sub==="programmes")return <Programmes/>;
     if(!sub||categories.includes(sub))return <Discovery category={sub??"all"}/>;
     if(uuid.test(sub))return <OpportunityDetail id={sub}/>;
   }
+  if(group==="source-admin"&&!sub)return <SourceAdmin/>;
   if(group==="saved"&&!sub)return <Saved/>;
   if(group==="applications"){
     if(!sub)return <Applications/>;

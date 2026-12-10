@@ -317,3 +317,29 @@ def test_search_binds_quoted_text_as_data(clients, posting):  # noqa: F811
         client.get(f"/v1/opportunities/{posting['id']}", headers=owner).status_code
         == 200
     )
+
+
+def test_agent_run_cancel_and_delete_are_owner_scoped(clients, monkeypatch):
+    import asyncio
+
+    @asynccontextmanager
+    async def blocked_backend(*_):
+        await asyncio.sleep(30)
+        yield None, None
+
+    monkeypatch.setattr("nextmove_ai.api.agent.local_backend", blocked_backend)
+    client, _, (owner, foreign) = clients
+    response = client.post(
+        "/v1/agent/runs",
+        json={"goal": "Show my career profile", "mode": "local"},
+        headers=owner,
+    )
+    assert response.status_code == 202
+    run = f"/v1/agent/runs/{response.json()['run_id']}"
+    assert client.post(f"{run}/cancel", headers=foreign).status_code == 404
+    assert client.delete(run, headers=foreign).status_code == 404
+    assert client.delete(run, headers=owner).status_code == 409
+    assert client.post(f"{run}/cancel", headers=owner).status_code == 204
+    assert client.get(run, headers=owner).json()["status"] == "cancelled"
+    assert client.delete(run, headers=owner).status_code == 204
+    assert client.get(run, headers=owner).status_code == 404

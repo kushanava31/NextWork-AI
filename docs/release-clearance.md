@@ -102,3 +102,7 @@ The Indian commencement notification phases in the Digital Personal Data Protect
 - Delete a test account after backup. Restore the older copy offline, replay deletion before the restored copy can serve traffic, and verify the account, export and old token cannot be recovered from the live service. Record timing and operator sign-off.
 
 Closure record: owner [pending], reviewer [pending], exact deployment and commit [pending], evidence links [pending], decision and date [pending].
+
+### Phase 15 implementation update
+
+The strict Compose catalogue now excludes legacy unmanaged boards and accepts only explicit, current source approvals. The source registry supports a metadata-only path and records the decision reference, attribution, refresh, and retention. These controls enforce an operator's recorded decision. They do not grant new employer or provider rights. [Source permission policy](source-permission-policy.md)

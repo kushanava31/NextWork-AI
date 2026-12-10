@@ -45,9 +45,11 @@ A resource owned by another account returns 404. Missing, expired and revoked to
 | `POST /v1/applications/{application_id}/manual-submission` | JSON `reviewed_digest`. Records applicant-reported submission. |
 | `GET /v1/approval-requests/{application_id}` | Review payload, digest and state for the owned application. |
 | `POST /v1/approval-requests/{application_id}/approve` | JSON `reviewed_digest`. Calls the shared approval service. Current real-portal manual previews return 409 since they are ineligible for automated approval. |
-| `POST /v1/agent/runs` | JSON `goal`, `approve_provider: true`, optional owned `previous_run_id`. Returns the run UUID and stream URL. 202. |
+| `POST /v1/agent/runs` | JSON `goal`, optional owned `previous_run_id`, and `mode` as `local` or `model`. Local turns use MCP without provider consent. The legacy default `model` requires `approve_provider: true` and approved hosted configuration. Returns the run UUID and stream URL. 202. |
 | `GET /v1/agent/runs` | Paginated owned turns with parent IDs linking a conversation. |
 | `GET /v1/agent/runs/{run_id}` | Owned run status and available result. |
+| `POST /v1/agent/runs/{run_id}/cancel` | Cancels an owned turn on the executing API process. Returns 204 or 409 if another process owns its execution. |
+| `DELETE /v1/agent/runs/{run_id}` | Removes an owned terminal turn and its trace. Returns 204 or 409 for a current running turn. |
 | `GET /v1/agent/runs/{run_id}/events` | Authenticated SSE. See the contract below. |
 | `GET /v1/integrations` | Account workflow settings, integration status and recent runs. |
 | `DELETE /v1/integrations/{provider}` | Gmail or Calendar. Clears the local grant and reports whether provider revocation was confirmed. |
@@ -82,7 +84,7 @@ Configure `NEXTMOVE_LLM_API_KEY` and `NEXTMOVE_LLM_MODEL` on the server for agen
 
 ```sh
 curl -fsS -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"goal":"Find internships in Bengaluru","approve_provider":true}' "$BASE/v1/agent/runs"
+  -d '{"goal":"Find internships in Bengaluru","mode":"local"}' "$BASE/v1/agent/runs"
 
 RUN_ID='PASTE_THE_RETURNED_RUN_UUID'
 curl -N -fsS -H "Authorization: Bearer $TOKEN" "$BASE/v1/agent/runs/$RUN_ID/events"

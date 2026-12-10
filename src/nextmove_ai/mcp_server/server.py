@@ -13,6 +13,8 @@ from mcp.types import ToolAnnotations
 from pydantic import Field, StringConstraints, TypeAdapter
 from sqlalchemy import Engine, make_url
 
+from nextmove_ai.agent.previews import Preparation, prepare_read_only
+from nextmove_ai.applications.models import ApplicationError
 from nextmove_ai.applications.service import (
     get_application_history as application_history,
 )
@@ -161,6 +163,9 @@ def build_server(
         stage: Stage | None = None,
         india_only: bool = True,
         limit: SearchLimit = 10,
+        min_monthly_stipend_inr: Annotated[
+            int | None, Field(ge=1, le=1_000_000)
+        ] = None,
     ) -> OpportunitySearch:
         """Search active stored listings by title or company, Indian location, and career stage."""
         rows = search(
@@ -171,6 +176,7 @@ def build_server(
                 stage=stage,
                 india_only=india_only,
                 limit=limit,
+                min_monthly_stipend_inr=min_monthly_stipend_inr,
             ),
             status="active",
         )
@@ -281,6 +287,24 @@ def build_server(
     def get_application_history() -> ApplicationHistory:
         """Read the bound profile's application history, with fixture runs excluded."""
         return ApplicationHistory(entries=application_history(engine, user_id))
+
+    @tool
+    @_protected
+    def prepare_application_draft(opportunity_id: UUID) -> Preparation:
+        """Preview a truthful, unsaved draft for human review. Never submits an application."""
+        try:
+            return prepare_read_only(engine, user_id, opportunity_id, interview=False)
+        except ApplicationError:
+            raise _RequestError("An active, supported listing is required.") from None
+
+    @tool
+    @_protected
+    def prepare_interview(opportunity_id: UUID) -> Preparation:
+        """Prepare practice questions from available listing evidence. These are not employer questions."""
+        try:
+            return prepare_read_only(engine, user_id, opportunity_id, interview=True)
+        except ApplicationError:
+            raise _RequestError("An active listing is required.") from None
 
     @server.resource("career://profile", mime_type="application/json")
     @_protected

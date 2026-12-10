@@ -7,6 +7,9 @@ from pydantic import BaseModel
 from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
+from nextmove_ai.automation.schedule import SOURCE_MAINTENANCE
+from nextmove_ai.source_intelligence.access import visible_briefing
+
 from .schema import Notification
 
 
@@ -33,7 +36,9 @@ def notifications(
                 kind=row.kind,
                 created_at=row.created_at,
                 calendar_ref=row.calendar_ref,
-                data=row.payload,
+                data=visible_briefing(session, row.payload)
+                if row.kind == "briefing"
+                else row.payload,
             )
             for row in rows
         ]
@@ -50,7 +55,10 @@ def status(engine, user_id: UUID) -> dict:
         )
         runs = session.scalars(
             select(WorkflowRun)
-            .where(WorkflowRun.scope.in_((str(user_id), "catalogue")))
+            .where(
+                WorkflowRun.scope.in_((str(user_id), "catalogue")),
+                WorkflowRun.workflow.not_in(SOURCE_MAINTENANCE),
+            )
             .order_by(WorkflowRun.updated_at.desc())
             .limit(40)
         )

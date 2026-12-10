@@ -83,3 +83,7 @@ uv run --locked --extra semantic --env-file .env python -m nextmove_ai.growth.ev
 ```
 
 The evaluation reports when a target is absent in a refreshed catalogue. [Per-query results](phase6_results.json)
+
+## Phase 16 career agent
+
+Compare four bounded local or scripted approaches on 110 labelled synthetic tasks, using real PostgreSQL and MCP service calls. The files cover expected intent, tool sets, safe failure and selected search arguments. Hosted evaluation requires a separate opt-in, an approved server credential and explicit caps. [Validation and reproduction](../docs/phase16-agent-validation.md) · [Tasks](phase16-tasks.json) · [Measured benchmark](agent-benchmark.json) · [Model usage report](agent-cost-report.json)

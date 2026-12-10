@@ -12,8 +12,13 @@ from sqlalchemy.exc import DBAPIError
 
 from nextmove_ai.discovery.models import Board
 from nextmove_ai.discovery.sources.base import JsonHttpClient
-from nextmove_ai.profile.models import ProfileInfo, ProjectInput
-from nextmove_ai.profile.service import create_user, ingest_project
+from nextmove_ai.profile.models import (
+    EvidenceReview,
+    ProfileInfo,
+    ProjectInput,
+    ReviewDecision,
+)
+from nextmove_ai.profile.service import create_user, ingest_project, review_evidence
 from nextmove_ai.storage.ingestion import ingest
 
 pytest.importorskip("mcp")
@@ -105,6 +110,8 @@ def test_stdio_discovery_calls_and_profile_isolation(database):
                 "recommend_projects",
                 "get_project_evidence",
                 "get_application_history",
+                "prepare_application_draft",
+                "prepare_interview",
             }
             for item in tools.values():
                 assert item.outputSchema
@@ -175,6 +182,26 @@ def test_stdio_discovery_calls_and_profile_isolation(database):
             assert details["sources"][0]["external_id"] == "42"
             assert "raw_record" not in details["sources"][0]
             await call("check_opportunity_quality", {"opportunity_id": listing})
+            draft = await call("prepare_application_draft", {"opportunity_id": listing})
+            assert draft["review_required"] and draft["draft"] is None
+            for evidence in own.evidence:
+                review_evidence(
+                    database,
+                    user_id,
+                    EvidenceReview(
+                        evidence_id=evidence.id, decision=ReviewDecision.ACCEPTED
+                    ),
+                )
+            approved_draft = await call(
+                "prepare_application_draft", {"opportunity_id": listing}
+            )
+            assert "Python" in approved_draft["draft"]
+            assert approved_draft["projects"][0]["title"] == "Inventory service"
+            assert "private@example.com" not in json.dumps(draft)
+            practice = await call("prepare_interview", {"opportunity_id": listing})
+            assert set(practice["topics"]) >= {"Python", "PostgreSQL"}
+            assert practice["practice_questions"]
+
             assert (await call("rank_opportunities"))["results"][0][
                 "opportunity_id"
             ] == listing
@@ -226,3 +253,46 @@ def test_startup_rejects_untrusted_or_missing_identity(monkeypatch, value):
         SystemExit, match="Set NEXTMOVE_MCP_USER_ID to a saved profile UUID"
     ):
         main()
+
+
+def test_agent_stdio_inherits_source_policy(database, monkeypatch):
+    from nextmove_ai.agent.mcp import connect_tools
+
+    owner = create_user(database)
+
+    async def verify():
+        monkeypatch.setenv("NEXTMOVE_SOURCE_POLICY_REQUIRED", "false")
+        await _seed_listing(database)
+        monkeypatch.setenv("NEXTMOVE_SOURCE_POLICY_REQUIRED", "true")
+        async with connect_tools(owner, _database_url(database)) as client:
+            result = await client.call("search_opportunities", {"locations": ["pune"]})
+            assert result["opportunities"] == []
+
+    asyncio.run(verify())
+
+
+def test_saved_listing_cannot_replay_when_original_source_is_hidden(
+    database, monkeypatch
+):
+    from nextmove_ai.agent.mcp import connect_tools
+    from nextmove_ai.agent.runtime import Orchestrator
+    from nextmove_ai.agent.state import RunStore
+
+    owner = create_user(database)
+    store = RunStore(database, owner)
+
+    async def verify():
+        monkeypatch.setenv("NEXTMOVE_SOURCE_POLICY_REQUIRED", "false")
+        await _seed_listing(database)
+        async with connect_tools(owner, _database_url(database)) as tools:
+            result = await Orchestrator(
+                reasoner=None, tools=tools, store=store, approve=lambda: True
+            ).run("Find software internships in Pune")
+        assert result.observations[0].evidence
+        monkeypatch.setenv("NEXTMOVE_SOURCE_POLICY_REQUIRED", "true")
+        view, trace = store.result(result.run_id)
+        assert not view["observations"][0]["evidence"]
+        assert not trace[0].evidence
+        assert not store.context(result.run_id)["previous_opportunity_ids"]
+
+    asyncio.run(verify())

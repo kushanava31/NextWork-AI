@@ -158,6 +158,11 @@ def test_migration_is_repeatable_and_creates_all_tables(database):
         "api_access_tokens",
         "api_rate_counters",
         "beta_feedback",
+        "source_candidates",
+        "programme_opportunities",
+        "source_permissions",
+        "source_validation_events",
+        "source_coverage_metrics",
     }
     assert statistics(database)["active"] == 0
 
@@ -396,3 +401,35 @@ def test_board_write_failure_rolls_back_and_logs_error(database, boards):
     totals = statistics(database)["totals"]
     assert totals["opportunity_checks"] == 1
     assert totals["ingestion_errors"] == 1
+
+
+def test_monthly_stipend_filter_runs_before_limit(database, boards):
+    _ingest(
+        database,
+        boards[0],
+        [
+            greenhouse(
+                1,
+                "https://example.com/jobs/1",
+                title="Test Intern A",
+                content="<p>Stipend: INR 9000 per month</p>",
+            ),
+            greenhouse(
+                2,
+                "https://example.com/jobs/2",
+                title="Test Intern B",
+                content="<p>Stipend: INR 20000 per month</p>",
+            ),
+            greenhouse(3, "https://example.com/jobs/3", title="Test Intern C"),
+            greenhouse(
+                4,
+                "https://example.com/jobs/4",
+                title="Test Intern D",
+                content="<p>Salary: USD 30000 annually</p>",
+            ),
+        ],
+    )
+    results = _search(
+        database, query=DiscoveryQuery(limit=1, min_monthly_stipend_inr=15000)
+    )
+    assert [row["title"] for row in results] == ["Test Intern B"]

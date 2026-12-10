@@ -8,6 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Query
 from pydantic import Field
 
+from nextmove_ai.discovery.categories import Category
 from nextmove_ai.discovery.models import IndiaLocation
 from nextmove_ai.discovery.service import DiscoveryQuery
 from nextmove_ai.growth.market import market_report
@@ -31,6 +32,11 @@ from nextmove_ai.profile.service import get_profile
 from nextmove_ai.recommendations.embeddings import MiniLM
 from nextmove_ai.recommendations.models import Method
 from nextmove_ai.recommendations.service import recommend
+from nextmove_ai.source_intelligence.programmes import (
+    ProgrammeCategory,
+    ProgrammeView,
+    search_programmes,
+)
 from nextmove_ai.storage.queries import search
 from nextmove_ai.trust.models import Assessment
 from nextmove_ai.trust.service import assess_stored
@@ -68,7 +74,29 @@ class SearchFilters(Paging):
     stage: Stage | None = None
     location: list[IndiaLocation] = Field(default_factory=list, max_length=8)
     india_only: bool = True
+    category: list[Category] = Field(default_factory=list, max_length=13)
     status: Literal["active", "unavailable", "all"] = "active"
+
+
+class ProgrammeFilters(Paging):
+    category: ProgrammeCategory | None = None
+    location: IndiaLocation | None = None
+    india_only: bool = True
+
+
+@router.get("/programmes", tags=["Opportunities"])
+def programmes(
+    engine: Database, _account: Principal, filters: Annotated[ProgrammeFilters, Query()]
+) -> Page[ProgrammeView]:
+    rows = search_programmes(
+        engine,
+        category=filters.category,
+        location=filters.location,
+        india_only=filters.india_only,
+        limit=filters.limit + 1,
+        offset=filters.offset,
+    )
+    return page(rows, filters)
 
 
 @router.get("/opportunities", tags=["Opportunities"])
@@ -78,6 +106,7 @@ def opportunities(
     query = DiscoveryQuery(
         text=filters.q,
         stage=filters.stage,
+        categories=tuple(filters.category),
         locations=tuple(filters.location),
         india_only=filters.india_only,
         limit=filters.limit + 1,
@@ -95,6 +124,7 @@ def opportunity(
         engine,
         DiscoveryQuery(india_only=False, opportunity_id=opportunity_id, limit=1),
         status="all",
+        display=True,
     )
     if not rows:
         raise APIError(404, "not_found", "The requested resource is unavailable.")

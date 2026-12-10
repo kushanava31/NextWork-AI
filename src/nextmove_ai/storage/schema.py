@@ -106,6 +106,9 @@ class OpportunitySourceRow(Base):
     match_key: Mapped[str | None] = mapped_column(Text, index=True)
     normalized: Mapped[dict] = mapped_column(JSONB)
     raw_record: Mapped[str] = mapped_column(Text)
+    retain_until: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), index=True
+    )
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

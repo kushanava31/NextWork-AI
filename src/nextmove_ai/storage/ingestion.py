@@ -1,8 +1,9 @@
 """Collect complete board snapshots and write transactional, auditable database updates."""
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from typing import Literal
 from uuid import UUID
 
@@ -18,6 +19,14 @@ from nextmove_ai.discovery.service import (
     collect_boards,
 )
 from nextmove_ai.discovery.sources.base import JsonHttpClient
+from nextmove_ai.source_intelligence.access import (
+    expiry,
+    grant_for,
+    project_posting,
+    redact,
+    visible_source,
+)
+from nextmove_ai.source_intelligence.schema import SourceCandidate, SourcePermission
 
 from .database import lock_writes
 from .identity import (
@@ -88,7 +97,10 @@ def _register_board(session: Session, board: Board) -> SourceBoard:
             raise ValueError(
                 f"Board '{board.key}' conflicts with its stored key or company identity."
             )
-        stored.configuration = configuration
+        if not session.scalar(
+            select(exists().where(SourceCandidate.board_id == stored.id))
+        ):
+            stored.configuration = configuration
         return stored
     if session.scalar(select(SourceBoard.id).where(SourceBoard.key == key)) is not None:
         raise ValueError(
@@ -115,6 +127,20 @@ def begin_runs(engine: Engine, boards: tuple[Board, ...], mode: Mode) -> list[in
         runs = []
         for board in boards:
             stored = _register_board(session, board)
+            now = datetime.now(UTC)
+            allowed, policy = grant_for(session, stored.id, now)
+            if not allowed:
+                continue
+            if policy and session.scalar(
+                select(
+                    exists().where(
+                        IngestionRun.board_id == stored.id,
+                        IngestionRun.started_at
+                        > now - timedelta(minutes=policy.refresh_minutes),
+                    )
+                )
+            ):
+                continue
             run = IngestionRun(
                 board_id=stored.id,
                 mode=mode,
@@ -143,6 +169,7 @@ def _candidate_ids(
         .where(
             OpportunityRow.company_id == board.company_id,
             OpportunitySourceRow.board_id != board.id,
+            visible_source(),
         )
     )
     if url_key:
@@ -204,6 +231,9 @@ def _assign_opportunity(
         if not in_board:
             return candidate
 
+    # A retained application can keep an empty identity row after a source purge.
+    if session.get(OpportunityRow, posting.id) is not None:
+        return posting.id
     session.add(
         OpportunityRow(
             id=posting.id,
@@ -238,6 +268,7 @@ def _save_seen(
     match_key: str | None,
     shared_url: bool,
     shared_match: bool,
+    retain_until: datetime | None,
 ) -> UUID:
     posting = item.opportunity
     payload = raw_json(item.raw_record)
@@ -259,6 +290,7 @@ def _save_seen(
         "url_key": url_key,
         "match_key": match_key,
         "normalized": posting.model_dump(mode="json"),
+        "retain_until": retain_until,
         "raw_record": payload,
         "last_seen_at": posting.retrieved_at,
         "last_checked_at": posting.retrieved_at,
@@ -345,6 +377,8 @@ def _apply_snapshot(
     board: SourceBoard,
     run: IngestionRun,
     snapshot: BoardSnapshot,
+    retain_until: datetime | None = None,
+    local_index: bool = True,
 ) -> None:
     tracked = {
         row.external_id: row
@@ -358,7 +392,10 @@ def _apply_snapshot(
         application_url_key(str(item.opportunity.application_url))
         for item in snapshot.postings
     ]
-    match_keys = [cross_source_key(item.opportunity) for item in snapshot.postings]
+    match_keys = [
+        cross_source_key(item.opportunity) if local_index else None
+        for item in snapshot.postings
+    ]
     url_counts = Counter(url_keys)
     match_counts = Counter(match_keys)
     affected: set[UUID] = set()
@@ -382,6 +419,7 @@ def _apply_snapshot(
                 match_key,
                 url_counts[url_key] > 1,
                 match_counts[match_key] > 1,
+                retain_until,
             )
         )
         seen.add(external_id)
@@ -455,6 +493,22 @@ def finish_run(engine: Engine, run_id: int, snapshot: BoardSnapshot) -> RunResul
             run.status = "superseded"
             return _run_result(session, run, board)
 
+        allowed, policy = grant_for(session, board.id, run.finished_at)
+        if not allowed:
+            run.status = "superseded"
+            return _run_result(session, run, board)
+        if policy:
+            permission_updated = session.scalar(
+                select(SourcePermission.updated_at)
+                .join(
+                    SourceCandidate,
+                    SourceCandidate.key == SourcePermission.candidate_key,
+                )
+                .where(SourceCandidate.board_id == board.id)
+            )
+            if permission_updated and permission_updated > run.started_at:
+                run.status = "superseded"
+                return _run_result(session, run, board)
         run.status = report.status
         for issue in snapshot.issues:
             session.add(
@@ -464,7 +518,7 @@ def finish_run(engine: Engine, run_id: int, snapshot: BoardSnapshot) -> RunResul
                     kind=issue.kind,
                     message=issue.message,
                     raw_record=raw_json(issue.raw_record)
-                    if issue.kind == "record"
+                    if issue.kind == "record" and not policy
                     else None,
                 )
             )
@@ -478,7 +532,22 @@ def finish_run(engine: Engine, run_id: int, snapshot: BoardSnapshot) -> RunResul
                 )
             )
         if report.status != "failed":
-            _apply_snapshot(session, board, run, snapshot)
+            if policy:
+                snapshot = replace(
+                    snapshot,
+                    postings=tuple(
+                        CollectedPosting(redact(item.opportunity, policy), None)
+                        for item in snapshot.postings
+                    ),
+                )
+            _apply_snapshot(
+                session,
+                board,
+                run,
+                snapshot,
+                expiry(policy, report.retrieved_at) if policy else None,
+                not policy or policy.local_index,
+            )
         return _run_result(session, run, board)
 
 
@@ -508,8 +577,41 @@ async def ingest(
     mode: Mode,
 ) -> list[RunResult]:
     runs = begin_runs(engine, boards, mode)
+    if not runs:
+        return []
+    with Session(engine) as session:
+        configured = {
+            run_id: (board_id, Board.model_validate(configuration))
+            for run_id, board_id, configuration in session.execute(
+                select(IngestionRun.id, SourceBoard.id, SourceBoard.configuration)
+                .join(SourceBoard, SourceBoard.id == IngestionRun.board_id)
+                .where(IngestionRun.id.in_(runs))
+            )
+        }
+        approved = []
+        projections = {}
+        requested_runs = []
+        for run_id in runs:
+            board_id, board = configured[run_id]
+            allowed, policy = grant_for(session, board_id, datetime.now(UTC))
+            if allowed:
+                requested_runs.append(run_id)
+                approved.append(board)
+                if policy:
+                    projections[board.key] = partial(project_posting, permission=policy)
+    blocked = [
+        _fail_run(
+            engine,
+            run_id,
+            "Source authorization changed before collection.",
+            "permission",
+        )
+        for run_id in runs
+        if run_id not in requested_runs
+    ]
+    runs = requested_runs
     try:
-        snapshots = await collect_boards(boards, http)
+        snapshots = await collect_boards(tuple(approved), http, projections=projections)
     except Exception as exc:
         for run_id in runs:
             _fail_run(
@@ -520,7 +622,7 @@ async def ingest(
             )
         raise
 
-    results = []
+    results = blocked
     for run_id, snapshot in zip(runs, snapshots, strict=True):
         try:
             result = finish_run(engine, run_id, snapshot)

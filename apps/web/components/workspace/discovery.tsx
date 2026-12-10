@@ -10,9 +10,9 @@ import { PageHeading } from "./shell";
 import { Empty,Failure,State,useAPI,useDevice } from "./state";
 
 type Listing=Schema<"OpportunitySummary">;
-const cities=["bengaluru","hyderabad","pune","mumbai","delhi-ncr","chennai","other-india","remote-india"];
+const cities=["bengaluru","hyderabad","pune","mumbai","delhi-ncr","chennai","kolkata","ahmedabad","other-india","remote-india"];
 const stages=[["internship","Internships"],["fresher","Fresher"],["entry-level","Entry level"],["experienced","Experienced"]] as const;
-const subRoutes=[["All","/app/discover"],["Internships","/app/discover/internships"],["Jobs","/app/discover/jobs"],["Hackathons","/app/discover/hackathons"],["Research","/app/discover/research"]];
+const subRoutes=[["All","/app/discover"],["Internships","/app/discover/internships"],["Jobs","/app/discover/jobs"],["Hackathons","/app/discover/hackathons"],["Research","/app/discover/research"],["Organiser programmes","/app/discover/programmes"]];
 function Subnav({active}:{active:string}){return <nav aria-label="Opportunity categories" className="subnav">{subRoutes.map(([label,to])=><Link key={to} href={to} aria-current={active===label?"page":undefined}>{label}</Link>)}</nav>;}
 function Save({id}:{id:string}){
   const [items,setItems]=useDevice<string[]>("saved",[]);
@@ -49,8 +49,9 @@ export function Discovery({category}:{category:string}){
   if(q)query.set("q",q);
   if(city)query.set("location",city);
   if(stage)query.set("stage",stage);
-  const unavailable=["hackathons","research"].includes(category);
-  const listing=useAPI<Page<Listing>>(`opportunities?${query}`,!unavailable);
+  if(category==="hackathons")query.append("category","hackathon");
+  if(category==="research")query.append("category","research-internship");
+  const listing=useAPI<Page<Listing>>(`opportunities?${query}`);
   const page=listing.data?.items??[];
   const hosts=Array.from(new Set([host,...page.map(row=>postingHost(row.source_url))])).filter(Boolean).sort();
   const types=Array.from(new Set([employment,...page.map(row=>row.employment_type)])).filter(Boolean).sort();
@@ -61,8 +62,7 @@ export function Discovery({category}:{category:string}){
   if(sort==="title")visible.sort((a,b)=>a.title.localeCompare(b.title));
   function navigate(values:Record<string,string>){const next=new URLSearchParams(params.toString());for(const [k,v] of Object.entries(values)){if(v)next.set(k,v);else next.delete(k);}router.push(`${base}${next.size?`?${next}`:""}`);}
   const currentSearch=`${base}${params.size?`?${params}`:""}`;
-  return <><PageHeading title={title} description="Search the catalogue, review the source and check whether each role fits."/><Subnav active={active}/>
-    {unavailable?<Empty title={category==="research"?"Research opportunity feeds are unavailable":"Hackathon feeds are unavailable"} body={category==="research"?"Add research documents as evidence in your career workspace, or return to the live job catalogue.":"The current catalogue supports stored recruitment postings from Greenhouse, Lever and Ashby."} href={category==="research"?"/app/career/profile":"/app/discover"} label={category==="research"?"Open career profile":"Browse opportunities"}/>:<>
+  return <><PageHeading title={title} description="Search the authorized catalogue and check the original source. Coverage varies by employer and region."/><Subnav active={active}/>
     <form className="filter-bar" key={currentSearch} onSubmit={event=>{event.preventDefault();const form=new FormData(event.currentTarget);navigate({q:String(form.get("q")??"").trim(),location:String(form.get("location")??""),stage:String(form.get("stage")??""),status:String(form.get("status")??"active"),offset:""});}}>
       <label className="field grow">Search roles<input name="q" maxLength={120} defaultValue={q} placeholder="Role or keyword"/></label>
       <label className="field">Location<select name="location" defaultValue={city}><option value="">All India</option>{cities.map(item=><option key={item} value={item}>{words(item)}</option>)}</select></label>
@@ -82,7 +82,7 @@ export function Discovery({category}:{category:string}){
     <State query={listing}>
       {visible.length?<div className="listing-results" role="region" aria-label="Opportunity results">{visible.map(row=><ListingRow row={row} key={row.id}/>)}</div>:<Empty title="No matching opportunities" body="Try another keyword, location or stage, or clear the filters for this page."/>}
       <div className="pagination"><span>{visible.length} shown on this page</span><div className="button-row"><button className="button secondary" disabled={!offset} onClick={()=>navigate({offset:String(Math.max(0,offset-12))})}><ArrowLeft size={15}/> Previous</button><button className="button secondary" disabled={listing.data?.next_offset==null} onClick={()=>navigate({offset:String(listing.data?.next_offset??0)})}>Next <ArrowRight size={15}/></button></div></div>
-    </State></>}
+    </State>
   </>;
 }
 function SavedRow({id}:{id:string}){

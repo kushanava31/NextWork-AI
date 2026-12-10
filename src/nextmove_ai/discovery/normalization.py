@@ -6,6 +6,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import HttpUrl
 
+from .categories import additional_requirements, category, inr_pay
 from .classification import classify, employment_type, work_mode
 from .geography import india_scope, normalize_country, primary_country
 from .models import Board, Compensation, Location, Opportunity, Provider, SourcePosting
@@ -33,9 +34,16 @@ def normalize(
     pay = posting.compensation
     if not pay:
         pay = tuple(
-            Compensation(description=line.strip())
+            Compensation(
+                description=line.strip(),
+                minimum=low,
+                maximum=high,
+                currency="INR" if low is not None else None,
+                interval=interval,
+            )
             for line in (description or "").splitlines()
             if _PAY_LINE.search(line)
+            for low, high, interval in (inr_pay(line),)
         )
 
     scope = "eu/" if board.provider == Provider.LEVER and board.lever_eu else ""
@@ -67,4 +75,14 @@ def normalize(
         career_stage=stage.stage,
         fresher_eligible=stage.fresher_eligible,
         classification_evidence=stage.evidence,
+        category=category(
+            posting.title,
+            stage.stage,
+            stage.fresher_eligible,
+            description,
+            positive_pay=any(
+                item.minimum is not None and item.minimum > 0 for item in pay
+            ),
+        ),
+        structured_requirements=additional_requirements(description),
     )

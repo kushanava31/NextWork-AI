@@ -24,7 +24,7 @@ from nextmove_ai.profile.extraction import MAX_PDF_BYTES, DocumentError
 from nextmove_ai.profile.service import ProfileNotFound
 from nextmove_ai.storage.database import database_url, open_database
 
-from . import agent, applications, beta, career, integrations, profile
+from . import agent, applications, beta, career, integrations, profile, source_admin
 from .common import (
     APIError,
     Database,
@@ -47,6 +47,7 @@ class Health(BaseModel):
 class Identity(BaseModel):
     user_id: UUID
     expires_at: datetime
+    source_operator: bool = False
 
 
 class RequestBoundary:
@@ -206,11 +207,11 @@ def create_app(
             )
         else:
             application.state.engine = engine
-        application.state.agent_tasks = set()
+        application.state.agent_tasks = {}
         try:
             yield
         finally:
-            tasks = tuple(application.state.agent_tasks)
+            tasks = tuple(application.state.agent_tasks.values())
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
@@ -324,7 +325,7 @@ def create_app(
             revisions = set(
                 connection.scalars(text("SELECT version_num FROM alembic_version"))
             )
-        if revisions != {"0009"}:
+        if revisions != {"0012"}:
             raise APIError(503, "migration_required", "Apply the database migrations.")
         return Health(status="ready")
 
@@ -338,7 +339,11 @@ def create_app(
 
     @api.get("/auth/me", tags=["Authentication"])
     def me(account: Principal) -> Identity:
-        return Identity(user_id=account.user_id, expires_at=account.expires_at)
+        return Identity(
+            user_id=account.user_id,
+            expires_at=account.expires_at,
+            source_operator=source_admin.is_operator(account.user_id),
+        )
 
     @api.delete("/auth/session", status_code=204, tags=["Authentication"])
     def logout(database: Database, account: Principal) -> Response:
@@ -352,6 +357,7 @@ def create_app(
         agent.router,
         integrations.router,
         beta.router,
+        source_admin.router,
     ):
         api.include_router(router)
     application.include_router(api)

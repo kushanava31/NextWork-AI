@@ -1,5 +1,6 @@
 """Model contracts and operator-visible state."""
 
+from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
@@ -22,13 +23,22 @@ class StrictModel(BaseModel):
 
 
 class Intent(StrictModel):
-    objective: Literal["opportunities", "projects", "profile", "unsupported"]
+    objective: Literal[
+        "opportunities",
+        "projects",
+        "profile",
+        "evaluation",
+        "application",
+        "interview",
+        "unsupported",
+    ]
     role: ShortText | None
     location: IndiaLocation | None
     stage: Stage | None
     check_quality: bool
     match_projects: bool
     analyze_gaps: bool
+    min_monthly_stipend_inr: int | None = Field(default=None, ge=1, le=1_000_000)
 
 
 class Decision(StrictModel):
@@ -77,6 +87,19 @@ class Usage(StrictModel):
             output_tokens=self.output_tokens + other.output_tokens,
             complete=self.complete and other.complete,
         )
+
+
+class ModelEvent(StrictModel):
+    request: int
+    provider: str
+    model: str
+    kind: Literal["intent", "plan"]
+    attempt: int
+    status: Literal["running", "ok", "error", "interrupted"]
+    started_at: datetime
+    finished_at: datetime | None = None
+    usage: Usage | None = None
+    error_code: str | None = None
 
 
 class Observation(StrictModel):

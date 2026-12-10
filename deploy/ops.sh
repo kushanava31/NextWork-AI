@@ -24,6 +24,27 @@ case "${1:-}" in
       -c 'SELECT version_num FROM alembic_version;' \
       -c 'SELECT count(*) AS profiles FROM profiles;' </dev/null
     ;;
+  restore-quarantine)
+    target="${2:-}"
+    if [[ ! "$target" =~ ^nextmove_restore_[a-z0-9_]{1,35}$ ]]; then
+      echo "Supply a disposable restored nextmove_restore_* database." >&2
+      exit 2
+    fi
+    # Never execute this against the serving database. A restored snapshot
+    # predates withdrawals and token revocations and must remain offline.
+    "${compose[@]}" exec -T postgres psql -U nextmove_admin -d "$target" -v ON_ERROR_STOP=1 <<'SQL'
+BEGIN;
+UPDATE source_permissions
+SET status = 'permission_pending',
+    policy = jsonb_set(policy, '{status}', '"permission_pending"'::jsonb),
+    updated_at = now()
+WHERE status = 'authorized';
+DELETE FROM api_access_tokens;
+SELECT count(*) AS effective_grants FROM source_permissions WHERE status = 'authorized';
+SELECT count(*) AS reusable_bearer_tokens FROM api_access_tokens;
+COMMIT;
+SQL
+    ;;
   status)
     "${compose[@]}" ps --all
     for service in postgres redis api web worker; do
@@ -48,7 +69,7 @@ case "${1:-}" in
       awk '/"event":"(request_failed|dependency_unavailable|agent_interrupted)"/ || /workflow=.*(status=failed|error=)/ || /"status":5[0-9][0-9],/'
     ;;
   *)
-    echo "Usage: deploy/ops.sh {backup|restore-drill NEW_DB|status|errors [LOOKBACK]}" >&2
+    echo "Usage: deploy/ops.sh {backup|restore-drill NEW_DB|restore-quarantine RESTORED_DB|status|errors [LOOKBACK]}" >&2
     exit 2
     ;;
 esac

@@ -1,12 +1,14 @@
 """Collect independent public boards and report verified results and failures."""
 
 import asyncio
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from uuid import UUID
 
 from pydantic import HttpUrl, ValidationError
 
+from .categories import Category
 from .models import (
     Board,
     CareerStage,
@@ -15,6 +17,7 @@ from .models import (
     IndiaLocation,
     Opportunity,
     Provider,
+    SourcePosting,
     SourceReport,
 )
 from .normalization import normalize
@@ -34,8 +37,20 @@ class DiscoveryQuery:
     limit: int = 20
     opportunity_ids: tuple[UUID, ...] | None = None
     offset: int = 0
+    min_monthly_stipend_inr: int | None = None
+    categories: tuple[Category, ...] = ()
 
     def matches(self, opportunity: Opportunity) -> bool:
+        if self.min_monthly_stipend_inr and not any(
+            item.currency == "INR"
+            and item.interval in {"month", "monthly"}
+            and item.minimum is not None
+            and item.minimum >= self.min_monthly_stipend_inr
+            for item in opportunity.compensation
+        ):
+            return False
+        if self.categories and opportunity.category not in self.categories:
+            return False
         if self.india_only and not opportunity.india_locations:
             return False
         if self.locations and not set(self.locations).intersection(
@@ -117,6 +132,7 @@ async def _collect_board(
     board: Board,
     source: OpportunitySource,
     throttle: asyncio.Semaphore,
+    projection: Callable[[SourcePosting], SourcePosting] | None,
 ) -> BoardSnapshot:
     api_url = HttpUrl(str(source.endpoint(board)))
     postings: list[CollectedPosting] = []
@@ -165,7 +181,11 @@ async def _collect_board(
 
                     seen_ids.add(posting.external_id)
                     try:
-                        posting = await source.enrich(posting, board)
+                        posting = (
+                            projection(posting)
+                            if projection
+                            else await source.enrich(posting, board)
+                        )
                     except ValidationError as exc:
                         issues.append(
                             CollectionIssue(
@@ -216,17 +236,32 @@ async def _collect_board(
     return BoardSnapshot(tuple(postings), report, tuple(issues))
 
 
-async def collect_boards(
-    boards: tuple[Board, ...], http: JsonHttpClient
-) -> list[BoardSnapshot]:
-    sources = {
+def make_sources(http: JsonHttpClient) -> dict[Provider, OpportunitySource]:
+    return {
         Provider.GREENHOUSE: GreenhouseSource(http),
         Provider.LEVER: LeverSource(http),
         Provider.ASHBY: AshbySource(http),
     }
+
+
+async def collect_boards(
+    boards: tuple[Board, ...],
+    http: JsonHttpClient,
+    *,
+    projections: dict[str, Callable[[SourcePosting], SourcePosting]] | None = None,
+) -> list[BoardSnapshot]:
+    sources = make_sources(http)
     throttle = asyncio.Semaphore(4)
     return await asyncio.gather(
-        *(_collect_board(board, sources[board.provider], throttle) for board in boards)
+        *(
+            _collect_board(
+                board,
+                sources[board.provider],
+                throttle,
+                (projections or {}).get(board.key),
+            )
+            for board in boards
+        )
     )
 
 

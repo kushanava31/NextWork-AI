@@ -28,6 +28,7 @@ from .recommendations.cli import (
     configure_recommendation_parser,
     run_recommendation_command,
 )
+from .source_intelligence.cli import configure_sources, run_sources
 from .storage.cli import configure_database_parser, run_database_command
 from .trust.cli import configure_trust_parser, run_trust_command
 
@@ -78,6 +79,11 @@ def _parser() -> ArgumentParser:
         help="Maximum displayed. Use 0 for every match.",
     )
     jobs.add_argument("--format", choices=["text", "json"], default="text")
+    configure_sources(
+        commands.add_parser(
+            "sources", help="Review employer boards and source permissions."
+        )
+    )
     configure_database_parser(
         commands.add_parser("db", help="Manage the PostgreSQL catalogue.")
     )
@@ -163,6 +169,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_help()
         return 0
 
+    if args.command == "sources":
+        return run_sources(args)
     if args.command == "db":
         return run_database_command(args)
     if args.command == "recommend":

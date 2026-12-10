@@ -13,11 +13,12 @@ from sqlalchemy import make_url
 from sqlalchemy.exc import SQLAlchemyError
 
 from nextmove_ai.profile.service import ProfileNotFound, get_profile
+from nextmove_ai.source_intelligence.access import policy_required
 from nextmove_ai.storage.database import database_url, open_database
 
 from .models import Goal, Limits, Observation, Status
-from .provider import OpenAIReasoner
-from .runtime import Orchestrator, Pricing
+from .provider import OpenAIReasoner, hosted_configuration
+from .runtime import Orchestrator, hosted_budget
 from .state import HistoryUnavailable, RunStore
 
 
@@ -25,6 +26,11 @@ def configure_agent_parser(parser: ArgumentParser) -> None:
     commands = parser.add_subparsers(dest="agent_command", required=True)
     ask = commands.add_parser("ask", help="Run one bounded career research turn.")
     ask.add_argument("goal")
+    ask.add_argument(
+        "--hosted",
+        action="store_true",
+        help="Opt into the configured, budgeted hosted provider.",
+    )
     ask.add_argument(
         "--continue", dest="previous", type=UUID, help="Owner-scoped previous run UUID."
     )
@@ -120,18 +126,25 @@ def run_agent_command(args: Namespace) -> int:
             result, trace = store.result(args.run_id)
             _print(result | {"trace": [item.model_dump(mode="json") for item in trace]})
             return 0
-        key = os.getenv("NEXTMOVE_LLM_API_KEY", "").strip()
-        model = os.getenv("NEXTMOVE_LLM_MODEL", "").strip()
-        if not key or not model:
-            _print(
-                {
-                    "error": {
-                        "code": "provider_config",
-                        "message": "Configure NEXTMOVE_LLM_API_KEY and NEXTMOVE_LLM_MODEL locally.",
+        model = key = None
+        pricing = budget = None
+        if args.hosted:
+            if policy_required():
+                _print(
+                    {
+                        "error": {
+                            "code": "provider_unavailable",
+                            "message": "Hosted reasoning is unavailable for the source-controlled catalogue.",
+                        }
                     }
-                }
-            )
-            return 2
+                )
+                return 2
+            try:
+                model, key = hosted_configuration()
+                pricing, budget = hosted_budget()
+            except ValueError as exc:
+                _print({"error": {"code": "provider_config", "message": str(exc)}})
+                return 2
 
         limits = Limits(
             max_tool_calls=args.max_tools,
@@ -139,7 +152,6 @@ def run_agent_command(args: Namespace) -> int:
             max_tokens=args.max_tokens,
         )
         goal = TypeAdapter(Goal).validate_python(args.goal)
-        pricing = Pricing.from_env()
         try:
             from .mcp import connect_tools
         except ImportError:
@@ -165,13 +177,16 @@ def run_agent_command(args: Namespace) -> int:
                 ) as tools,
             ):
                 runtime = Orchestrator(
-                    reasoner=OpenAIReasoner(client, key, model),
+                    reasoner=OpenAIReasoner(client, key, model)
+                    if model and key
+                    else None,
                     tools=tools,
                     store=store,
-                    approve=lambda: _approve(args.approve_provider),
+                    approve=lambda: not args.hosted or _approve(args.approve_provider),
                     trace=_trace,
                     limits=limits,
                     pricing=pricing,
+                    budget_usd=budget,
                 )
                 return await runtime.run(goal, previous=args.previous)
 

@@ -15,6 +15,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from nextmove_ai.agent.schema import AgentRun, AgentToolExecution
+from nextmove_ai.agent.state import visible_observations
 from nextmove_ai.applications.schema import ApplicationEvent, ApplicationRow
 from nextmove_ai.automation.schema import (
     Connection,
@@ -32,6 +33,11 @@ from nextmove_ai.profile.schema import (
     ProjectRow,
     UserRow,
     UserSkillRow,
+)
+from nextmove_ai.source_intelligence.access import (
+    policy_required,
+    visible_briefing,
+    visible_recommendations,
 )
 from nextmove_ai.storage.database import open_database
 
@@ -117,9 +123,28 @@ def _export(engine, owner):
                 .execute(statement)
                 .mappings()
             ):
+                data = dict(row)
+                if name == RecommendationSnapshot.__tablename__:
+                    data["entries"] = visible_recommendations(
+                        connection, data["entries"]
+                    )
+                elif (
+                    policy_required()
+                    and name == AgentRun.__tablename__
+                    and data["result"]
+                ):
+                    data["result"]["observations"] = visible_observations(
+                        connection, data["result"].get("observations", [])
+                    )
+                elif policy_required() and name == AgentToolExecution.__tablename__:
+                    data["observation"] = visible_observations(
+                        connection, [data["observation"]]
+                    )[0]
+                elif name == Notification.__tablename__ and data["kind"] == "briefing":
+                    data["payload"] = visible_briefing(connection, data["payload"])
                 yield (
                     json.dumps(
-                        {"record": name, "data": jsonable_encoder(dict(row))},
+                        {"record": name, "data": jsonable_encoder(data)},
                         ensure_ascii=False,
                     )
                     + "\n"
