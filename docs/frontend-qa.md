@@ -1,6 +1,6 @@
 # Phase 12 frontend review
 
-Verified on 9 December 2026 IST using Chromium on Apple Silicon, Node 24.22.3, pnpm 11.25.0, the production-mode Next.js build, FastAPI and PostgreSQL. The local public site runs at `http://127.0.0.1:3000/`. [Setup](../README.md#open-the-nextmove-workspace)
+Verified on 9 December 2026 IST using Chromium on Apple Silicon, Node 24.22.3, pnpm 11.25.0, the production-mode Next.js build, FastAPI and PostgreSQL. The local public site runs at `http://127.0.0.1:3000/`. [Setup](developer-guide.md#open-the-nextwork-workspace)
 
 ## Functional verification
 

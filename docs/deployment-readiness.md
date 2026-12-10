@@ -53,4 +53,4 @@ The bundle starts against a fresh empty catalogue. Periodic source collection is
 3. Provision only the agreed infrastructure after approval and run CI on the committed revision. Exercise native AMD64 staging and verify alert delivery. Begin with a small adult cohort and operator-issued tokens.
 4. Review weekly feedback denominators and outcomes. Decide separately whether usage justifies hosted inference, broader sources or integrations.
 
-[Local run and operator guide](deployment.md) · [API and usage quotas](api.md) · [Testing](../README.md#run-checks) · [MCP configuration](../README.md#connect-a-local-ai-client-with-mcp)
+[Local run and operator guide](deployment.md) · [API and usage quotas](api.md) · [Testing](developer-guide.md#run-checks) · [MCP configuration](developer-guide.md#connect-a-local-ai-client-with-mcp)
