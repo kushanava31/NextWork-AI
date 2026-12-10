@@ -22,10 +22,10 @@
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="100%" alt="NextWork AI dashboard showing recommended roles, a daily briefing, recent applications, and assistant activity for a demo account"></a>
+  <a href="docs/screenshots/landing.png"><img src="docs/screenshots/landing.png" width="100%" alt="NextWork AI public landing page with the headline Find your next role. Know why it fits."></a>
 </p>
 
-<p align="center"><sub>Dashboard · Captured from the running app with synthetic demo data</sub></p>
+<p align="center"><sub>NextWork AI public landing page</sub></p>
 
 ## Product
 
@@ -41,30 +41,23 @@ NextWork AI brings the early-career job search into one workspace. It helps stud
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/screenshots/landing.png"><img src="docs/screenshots/landing.png" width="100%" alt="NextWork AI public homepage and product overview"></a><br>
-      <strong>Public landing page</strong>
-    </td>
-    <td width="50%" valign="top">
       <a href="docs/screenshots/opportunity-discovery.png"><img src="docs/screenshots/opportunity-discovery.png" width="100%" alt="Opportunity search with role, location, and listing filters and synthetic results"></a><br>
       <strong>Opportunity discovery</strong>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="docs/screenshots/career-intelligence.png"><img src="docs/screenshots/career-intelligence.png" width="100%" alt="Career market intelligence showing a synthetic backend engineering sample and a chart of required skills"></a><br>
       <strong>Career intelligence</strong>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="docs/screenshots/career-agent.png"><img src="docs/screenshots/career-agent.png" width="100%" alt="Completed career assistant research turn showing observed tool activity and source evidence"></a><br>
       <strong>Career agent</strong>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="docs/screenshots/application-workspace.png"><img src="docs/screenshots/application-workspace.png" width="100%" alt="Application workspace with company and state filters and a table of synthetic application drafts"></a><br>
       <strong>Application workspace</strong>
     </td>
-    <td width="50%"></td>
   </tr>
 </table>
 
