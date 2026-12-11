@@ -88,6 +88,29 @@ class Coverage(BaseModel):
     postings: int
 
 
+class DistributionBucket(BaseModel):
+    label: str
+    postings: int
+
+
+class MarketField(BaseModel):
+    field: str
+    known: int
+    missing_share: float | None
+    buckets: tuple[DistributionBucket, ...]
+
+
+class SkillShareChange(BaseModel):
+    skill: str
+    previous_month: str
+    latest_month: str
+    previous_postings: int
+    latest_postings: int
+    previous_share: float
+    latest_share: float
+    change_percentage_points: float
+
+
 class MarketReport(BaseModel):
     role: str
     cohort_rule: str
@@ -105,6 +128,8 @@ class MarketReport(BaseModel):
     experience: tuple[ExperienceBand, ...]
     experience_unknown: int
     technology_combinations: tuple[Combination, ...]
+    distributions: tuple[MarketField, ...] = ()
+    observed_skill_changes: tuple[SkillShareChange, ...] = ()
     sample: tuple[Citation, ...]
     limitations: tuple[str, ...]
 
@@ -129,6 +154,10 @@ class ProjectMilestone(BaseModel):
 
 
 class ProjectRecommendation(BaseModel):
+    project_key: UUID
+    target_role: str
+    prerequisites: tuple[str, ...] = ()
+    evaluation_criteria: tuple[str, ...] = ()
     title: str
     why: str
     develops: tuple[str, ...]

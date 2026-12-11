@@ -21,10 +21,22 @@ from nextmove_ai.agent.state import HistoryUnavailable, RunInProgress
 from nextmove_ai.applications.models import ApplicationError
 from nextmove_ai.automation.google import ProviderError
 from nextmove_ai.profile.extraction import MAX_PDF_BYTES, DocumentError
+from nextmove_ai.profile.pdf_transport import PdfWorkerUnavailable, probe_worker
 from nextmove_ai.profile.service import ProfileNotFound
 from nextmove_ai.storage.database import database_url, open_database
 
-from . import agent, applications, beta, career, integrations, profile, source_admin
+from . import (
+    agent,
+    applications,
+    beta,
+    beta_research,
+    career,
+    email_auth,
+    integrations,
+    profile,
+    source_admin,
+    workspace,
+)
 from .common import (
     APIError,
     Database,
@@ -48,6 +60,7 @@ class Identity(BaseModel):
     user_id: UUID
     expires_at: datetime
     source_operator: bool = False
+    beta_operator: bool = False
 
 
 class RequestBoundary:
@@ -204,6 +217,8 @@ def create_app(
                 url.render_as_string(hide_password=False),
                 connect_args={"connect_timeout": 5},
                 pool_timeout=5,
+                pool_size=5,
+                max_overflow=3,
             )
         else:
             application.state.engine = engine
@@ -259,6 +274,17 @@ def create_app(
         return error_response(
             request,
             APIError(422, "invalid_request", "The supplied data failed validation."),
+        )
+
+    @application.exception_handler(PdfWorkerUnavailable)
+    async def pdf_unavailable(request, _error):
+        return error_response(
+            request,
+            APIError(
+                503,
+                "pdf_unavailable",
+                "Document processing is temporarily unavailable.",
+            ),
         )
 
     @application.exception_handler(ProfileNotFound)
@@ -325,8 +351,9 @@ def create_app(
             revisions = set(
                 connection.scalars(text("SELECT version_num FROM alembic_version"))
             )
-        if revisions != {"0012"}:
+        if revisions != {"0016"}:
             raise APIError(503, "migration_required", "Apply the database migrations.")
+        probe_worker()
         return Health(status="ready")
 
     api = APIRouter(
@@ -343,6 +370,7 @@ def create_app(
             user_id=account.user_id,
             expires_at=account.expires_at,
             source_operator=source_admin.is_operator(account.user_id),
+            beta_operator=beta_research.beta_operator_id(account.user_id),
         )
 
     @api.delete("/auth/session", status_code=204, tags=["Authentication"])
@@ -353,10 +381,13 @@ def create_app(
     for router in (
         profile.router,
         career.router,
+        email_auth.router,
+        workspace.router,
         applications.router,
         agent.router,
         integrations.router,
         beta.router,
+        beta_research.router,
         source_admin.router,
     ):
         api.include_router(router)

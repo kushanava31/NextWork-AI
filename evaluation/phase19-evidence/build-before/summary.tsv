@@ -1,0 +1,3 @@
+image	image_id	platform	high	critical
+nextmove-build-python:phase19	sha256:a9e11d42fc25d5440641f65e4acad633c9950ef4600301ddda3815f2c6f995cb	linux/arm64	0	0
+nextmove-build-web:phase19	sha256:e87d6cf272579df497f05dc8d8b94a17b8e21f0e042a1cfcd621b34c3e332b06	linux/arm64	61	0

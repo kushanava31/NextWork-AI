@@ -25,7 +25,7 @@ from .models import (
 from .provenance import ATS_HOSTS, Scope, scope_for
 from .urls import Observation, UnsafeURL, host_of, parse_https
 
-RULE_VERSION = "trust-quality-v1"
+RULE_VERSION = "trust-quality-v2"
 _RISK_RULES = {
     "employer_website",
     "application_domain",

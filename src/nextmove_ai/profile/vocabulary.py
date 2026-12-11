@@ -13,7 +13,7 @@ class Skill:
     related: tuple[str, ...] = ()
 
 
-VOCABULARY_VERSION = "1"
+VOCABULARY_VERSION = "2"
 _SKILLS = (
     Skill("python", "Python", related=("pandas", "numpy")),
     Skill("pandas", "pandas", related=("python", "numpy")),
@@ -51,6 +51,40 @@ _SKILLS = (
     Skill("git", "Git"),
     Skill("aws", "AWS", ("Amazon Web Services",)),
     Skill("latex", "LaTeX"),
+    Skill("html", "HTML"),
+    Skill("css", "CSS"),
+    Skill("react-native", "React Native", related=("react",)),
+    Skill("nextjs", "Next.js", ("NextJS",), ("react", "nodejs")),
+    Skill("vue", "Vue.js", ("VueJS",)),
+    Skill("angular", "Angular"),
+    Skill("flutter", "Flutter", related=("dart",)),
+    Skill("dart", "Dart"),
+    Skill("kotlin", "Kotlin"),
+    Skill("swift", "Swift"),
+    Skill("figma", "Figma"),
+    Skill("ux-research", "UX research", ("user research",)),
+    Skill("accessibility", "Web accessibility", ("WCAG",)),
+    Skill("product-analytics", "Product analytics"),
+    Skill("ab-testing", "A/B testing", ("split testing",)),
+    Skill("statistics", "Statistics"),
+    Skill("reproducibility", "Reproducibility"),
+    Skill("airflow", "Apache Airflow", ("Airflow",), ("python",)),
+    Skill("spark", "Apache Spark", ("PySpark",)),
+    Skill("kafka", "Apache Kafka", ("Kafka",)),
+    Skill("dbt", "dbt"),
+    Skill("terraform", "Terraform"),
+    Skill("azure", "Microsoft Azure", ("Azure",)),
+    Skill("gcp", "Google Cloud Platform", ("GCP", "Google Cloud")),
+    Skill("cicd", "CI/CD", ("continuous integration and delivery",)),
+    Skill("linux", "Linux"),
+    Skill("owasp", "OWASP Top 10", ("OWASP",)),
+    Skill("threat-modeling", "Threat modeling", ("threat modelling",)),
+    Skill("networking", "Computer networking"),
+    Skill("machine-learning", "Machine learning"),
+    Skill("rag", "Retrieval-augmented generation", ("RAG",)),
+    Skill("nlp", "Natural language processing", ("NLP",)),
+    Skill("rest", "REST APIs", ("REST API", "RESTful API", "RESTful APIs")),
+    Skill("graphql", "GraphQL"),
 )
 VOCABULARY = {skill.key: skill for skill in _SKILLS}
 
@@ -83,4 +117,13 @@ def skill_key(value: str) -> str:
 def find_skills(text: str) -> tuple[str, ...]:
     return tuple(
         dict.fromkeys(_ALIASES[match[0]] for match in _TERM.finditer(_normalize(text)))
+    )
+
+
+def dictionary_skills(text: str) -> tuple[str, ...]:
+    """Single-token lookup baseline, intentionally unable to match longer aliases."""
+    return tuple(
+        dict.fromkeys(
+            _ALIASES[token] for token in _normalize(text).split() if token in _ALIASES
+        )
     )

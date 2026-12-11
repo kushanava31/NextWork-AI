@@ -12,9 +12,9 @@ from nextmove_ai.discovery.models import (
     Location,
     WorkMode,
 )
-from nextmove_ai.profile.vocabulary import find_skills
 
 from .models import Candidate, CheckState, EligibilityCheck, EligibilityState, Listing
+from .skill_signals import skill_mentions
 
 _REQUIRED = re.compile(
     r"^(?:requirements?|(?:minimum |basic |mandatory |required )?qualifications?|"
@@ -66,9 +66,6 @@ _EXEMPT = re.compile(
     r"\bno\b.{0,70}\b(?:degree|certificate|certification)\b.{0,15}\b(?:required|needed)\b"
     r"|\b(?:degree|certificate|certification)\b.{0,15}\b(?:not required|not needed|optional)\b",
     re.I,
-)
-_NEGATED_SKILL = re.compile(
-    r"\b(?:not required|not needed|not necessary|without)\b", re.I
 )
 _OTHER_QUALIFICATION = re.compile(
     r"\b(?:cgpa|gpa|citizens?|citizenship|domicile|security clearance|age limit|portfolio(?: is)? required)\b",
@@ -156,8 +153,15 @@ def _explicit_requirement_lines(listing: Listing) -> tuple[str, ...]:
         if line.strip() and not _OPTIONAL.search(line)
     ]
     required_section = False
+    experience_section = False
     for source_line in (listing.description or "").splitlines():
         line = source_line.strip(" \t#-*•")
+        if heading := re.fullmatch(r"experience(?:\s*:\s*(.*))?", line, re.I):
+            required_section = False
+            experience_section = True
+            if heading[1]:
+                lines.append(f"Experience: {heading[1]}")
+            continue
         if not line or _OPTIONAL.search(line):
             if line.rstrip(":").casefold() in {
                 "preferred",
@@ -167,14 +171,19 @@ def _explicit_requirement_lines(listing: Listing) -> tuple[str, ...]:
                 "bonus",
             }:
                 required_section = False
+                experience_section = False
             continue
         if _OTHER.match(line) or (line.endswith(":") and not _REQUIRED.fullmatch(line)):
             required_section = False
+            experience_section = False
             continue
         if heading := _REQUIRED.fullmatch(line):
             required_section = True
+            experience_section = False
             if value := (heading[1] or "").strip():
                 lines.append(value)
+        elif experience_section and _EXPERIENCE.match(line):
+            lines.append(f"Experience: {line}")
         elif required_section or _EXPLICIT.search(line):
             lines.append(line)
     return tuple(dict.fromkeys(lines))
@@ -250,10 +259,11 @@ def extract_requirements(listing: Listing) -> Requirements:
         tuple(
             sorted(
                 {
-                    skill
-                    for line in lines
-                    if not _NEGATED_SKILL.search(line)
-                    for skill in find_skills(line)
+                    mention.skill
+                    for mention in skill_mentions(
+                        listing.description or "", listing.eligibility_requirements
+                    )
+                    if mention.signal == "required"
                 }
             )
         ),

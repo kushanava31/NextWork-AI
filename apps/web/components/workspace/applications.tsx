@@ -1,11 +1,15 @@
 "use client";
 
+import { useBetaEvent } from "./beta-events";
 import { useMutation,useQueryClient } from "@tanstack/react-query";
 import { createColumnHelper,flexRender,getCoreRowModel,useReactTable } from "@tanstack/react-table";
 import { ArrowLeft,ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { api,date,externalUrl,json,postingHost,type Page,type Schema,words } from "@/lib/api";
+import { CareerFeedback } from "./career-feedback";
+import { MessageComposer } from "./product-tools";
+import { usePreference } from "./persistent";
 import { PageHeading } from "./shell";
 import { Empty,Failure,State,useAPI } from "./state";
 
@@ -24,7 +28,8 @@ function ApplicationTable({rows}:{rows:Entry[]}){
     <tbody>{table.getRowModel().rows.map(row=><tr key={row.id}>{row.getVisibleCells().map(cell=><td key={cell.id}>{flexRender(cell.column.columnDef.cell,cell.getContext())}</td>)}</tr>)}</tbody></table></div>;
 }
 export function Applications(){
-  const [view,setView]=useState("table"),[filter,setFilter]=useState(""),[status,setStatus]=useState("all"),[offset,setOffset]=useState(0);
+  const [view,setView]=useState("table"),[filter,setFilter]=useState(""),[offset,setOffset]=useState(0);
+  const [status,setStatus]=usePreference("application_status","all");
   const [host,setHost]=useState(""),[start,setStart]=useState("");
   const applications=useAPI<Page<Entry>>(`applications?limit=20&offset=${offset}`);
   const states=["manual","reported","paused","preview","approved","submitting","submitted","unknown"];
@@ -46,6 +51,7 @@ export function Applications(){
   </>;
 }
 export function ApplicationDetail({id}:{id:string}){
+  const record=useBetaEvent();
   const cache=useQueryClient();
   const [approvedDigest,setApprovedDigest]=useState<string>();
   const [reportedDigest,setReportedDigest]=useState<string>();
@@ -61,7 +67,7 @@ export function ApplicationDetail({id}:{id:string}){
   const resetReview=()=>{setApprovedDigest(undefined);setReportedDigest(undefined);cache.invalidateQueries();};
   const mutation=useMutation({mutationFn:({kind,digest}:{kind:"approval"|"manual";digest:string})=>api<Schema<"Application">>(
     kind==="approval"?`approval-requests/${id}/approve`:`applications/${id}/manual-submission`,
-    json("POST",{reviewed_digest:digest})),onSuccess:resetReview,
+    json("POST",{reviewed_digest:digest})),onSuccess:(_result, variables)=>{if(variables.kind==="manual")record("application_reported");resetReview();},
   });
   const update=useMutation({mutationFn:(data:FormData)=>api<Schema<"Application">>("applications",{method:"POST",body:data}),onSuccess:resetReview});
   const source=externalUrl(row?.preview.target.application_url);
@@ -74,9 +80,9 @@ export function ApplicationDetail({id}:{id:string}){
       <h3>Reviewed answers</h3>
       {row.preview.answers.length?row.preview.answers.map((answer,i)=><div className="evidence-finding" key={i}><strong>{answer.label}</strong><p>{answer.value}</p></div>):<p>No draft answers are saved.</p>}
       <h3>Résumé version</h3><p>{row.preview.resume?row.preview.resume.filename:"Original PDF not attached."}</p>
-      {row.state==="manual"&&!!docs.data?.items.length&&<form className="form-grid" onSubmit={event=>{event.preventDefault();const data=new FormData(event.currentTarget);data.set("opportunity_id",row.preview.target.opportunity_id);update.mutate(data);}}>
+      {row.state==="manual"&&!!docs.data?.items.length&&<form className="form-grid" onSubmit={event=>{event.preventDefault();const data=new FormData(event.currentTarget);const file=data.get("resume");if(file instanceof File&&!file.size)data.delete("resume");data.set("opportunity_id",row.preview.target.opportunity_id);update.mutate(data);}}>
         <label className="field">Résumé document<select required name="resume_id"><option value="">Choose reviewed résumé</option>{docs.data.items.filter(doc=>doc.kind==="resume").map(doc=><option key={doc.id} value={doc.id}>{doc.filename}</option>)}</select></label>
-        <label className="field">Original PDF<input type="file" name="resume" accept=".pdf,application/pdf" required/></label>
+        <label className="field">Original PDF for older uploads<input type="file" name="resume" accept=".pdf,application/pdf"/></label>
         <button className="button secondary" disabled={update.isPending}>Update draft résumé</button>{update.error&&<Failure error={update.error}/>}</form>}
       <p className="inset-note">{row.receipt?`Receipt: ${row.receipt}`:"No employer confirmation recorded."}</p>
     </section><div><section className="workspace-panel"><h2>Review and approval</h2>
@@ -86,7 +92,7 @@ export function ApplicationDetail({id}:{id:string}){
       {approval.data?.state==="preview"&&reviewOpen&&!approvalDigest&&<p role="status">The draft has changed. Reload this page and review the updated preview.</p>}
       {row.state==="manual"&&<div className="stack-section"><h3>Record an application you submitted</h3><label className="check-label"><input type="checkbox" checked={reported} onChange={event=>setReportedDigest(event.target.checked?row.digest:undefined)}/> I submitted this application on the employer site.</label><button className="button primary" disabled={!reported||mutation.isPending} onClick={()=>mutation.mutate({kind:"manual",digest:row.digest})}>{mutation.isPending?"Recording…":"Record manual submission"}</button></div>}
       {mutation.error&&<Failure error={mutation.error}/>}</section>
-      <section className="workspace-panel stack-section"><h2>Recruitment signals</h2><State query={notices}>{notices.data?.items.some(n=>n.data.application_id===id)?notices.data.items.filter(n=>n.data.application_id===id).map((n,i)=><div className="record-row" key={i}><span>{words(n.kind)}</span><small>{date(n.created_at)}</small></div>):<p>No linked signals in the recent notification window.</p>}</State></section></div>
+      <CareerFeedback kind="application" id={id}/><MessageComposer id={id}/><section className="workspace-panel stack-section"><h2>Recruitment signals</h2><State query={notices}>{notices.data?.items.some(n=>n.data.application_id===id)?notices.data.items.filter(n=>n.data.application_id===id).map((n,i)=><div className="record-row" key={i}><span>{words(n.kind)}</span><small>{date(n.created_at)}</small></div>):<p>No linked signals in the recent notification window.</p>}</State></section></div>
     </div>
   </>}</State>;
 }

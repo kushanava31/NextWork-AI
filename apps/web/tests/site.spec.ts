@@ -65,6 +65,7 @@ test("mobile navigation and 320px reflow",async({page})=>{
 test("workspace redirects unauthenticated visitors and rejects a malformed token",async({page})=>{
   await page.goto("/app/dashboard");
   await expect(page).toHaveURL(/\/login$/);
+  await page.getByText("Operator access token",{exact:true}).click();
   await page.getByLabel("Access token").fill("invalid");
   await page.getByRole("button",{name:"Sign in"}).click();
   await expect(page.getByText("Enter a valid access token issued by your operator.")).toBeVisible();

@@ -45,6 +45,8 @@ jobs:
       NEXTMOVE_DEPLOY_PROJECT: nextmove-ci
       NEXTMOVE_COMPOSE_OVERRIDE: deploy/compose.clearance.yaml
       NEXTMOVE_TEST_WEB_URL: http://127.0.0.1:3100
+      NEXTMOVE_API_USER_LIMIT: 300
+      NEXTMOVE_BETA_ENROLLMENT_OPEN: "true" # Disposable browser-test fixture only
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -55,7 +57,7 @@ jobs:
       - name: Verify JavaScript and scan dependencies
         working-directory: apps/web
         run: |
-          npm install --global pnpm@11.25.0
+          npm install --global pnpm@12.28.0
           pnpm install --frozen-lockfile
           pnpm lint
           pnpm typecheck
@@ -67,7 +69,7 @@ jobs:
           deploy/init-secrets.sh "$RUNNER_TEMP/nextmove-secrets"
           printf 'NEXTMOVE_SECRETS_DIR=%s\n' "$RUNNER_TEMP/nextmove-secrets" >> "$GITHUB_ENV"
           export NEXTMOVE_SECRETS_DIR="$RUNNER_TEMP/nextmove-secrets"
-          docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE" up --build --wait --wait-timeout 120
+          docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE" up -d --build --wait --wait-timeout 140
           deploy/ops.sh status
           deploy/ops.sh backup | deploy/ops.sh restore-drill nextmove_restore_ci
           docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE" run --build --rm browser
@@ -75,29 +77,35 @@ jobs:
         run: |
           stack=(docker compose -p "$NEXTMOVE_DEPLOY_PROJECT" -f deploy/compose.yaml -f "$NEXTMOVE_COMPOSE_OVERRIDE")
           "${stack[@]}" exec -T api python -c 'import json; from nextmove_ai.api.app import app; print(json.dumps(app.openapi()))' > "$RUNNER_TEMP/openapi.json"
-          account=$("${stack[@]}" exec -T api python /app/boot.py python -c 'from nextmove_ai.profile.service import create_user; from nextmove_ai.storage.database import open_database; print(create_user(open_database()))')
-          NEXTMOVE_TEST_BETA_TOKEN=$("${stack[@]}" exec -T api python /app/boot.py python -m nextmove_ai.api.tokens "$account" --hours 1)
-          printf '::add-mask::%s\n' "$NEXTMOVE_TEST_BETA_TOKEN"
-          export NEXTMOVE_TEST_BETA_TOKEN
           cd apps/web
           pnpm exec openapi-typescript "$RUNNER_TEMP/openapi.json" -o "$RUNNER_TEMP/api.generated.ts"
           cmp lib/api.generated.ts "$RUNNER_TEMP/api.generated.ts"
-          pnpm exec playwright test site.spec.ts beta.spec.ts
-      - name: Scan rebuilt runtime images
+          cd ../..
+          deploy/workspace-smoke.sh
+      - name: Scan versionable files for secrets
+        if: always()
+        run: deploy/secret-scan.sh
+      - name: Build the dependency and frontend build stages for scanning
+        if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/trivy-cache"
-          scan_status=0
-          for image in nextmove-backend:beta nextmove-web:clearance nextmove-browser:clearance nextmove-postgres:clearance nextmove-redis:beta; do
-            echo "Scanning $image"
-            docker save -o "$RUNNER_TEMP/nextmove-image.tar" "$image"
-            if ! docker run --rm -v "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" \
-              -v "$RUNNER_TEMP/nextmove-image.tar:/scan/image.tar:ro" \
-              aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c image \
-              --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1; then
-              scan_status=1
-            fi
-          done
-          exit "$scan_status"
+          docker build --target build -f deploy/backend.Dockerfile -t nextmove-build-python:ci .
+          docker build --target build -t nextmove-build-web:ci apps/web
+      - name: Scan runtime and build images on native AMD64
+        if: always()
+        run: |
+          deploy/security-scan.sh "$RUNNER_TEMP/nextwork-image-reports" \
+            nextmove-backend:beta nextmove-web:clearance nextmove-browser:clearance \
+            nextmove-postgres:clearance nextmove-redis:beta nextmove-pdf:beta \
+            nextmove-build-python:ci nextmove-build-web:ci
+      - name: Preserve scan evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: nextwork-image-reports-amd64
+          path: |
+            ${{ runner.temp }}/nextwork-image-reports/*.json
+            ${{ runner.temp }}/nextwork-image-reports/summary.tsv
+          if-no-files-found: error
       - name: Tear down temporary services
         if: always()
         run: |

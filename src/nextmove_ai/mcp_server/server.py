@@ -211,7 +211,9 @@ def build_server(
             method=method,
             limit=limit,
             strict=strict,
-            embedder=local_model() if method == Method.HYBRID else None,
+            embedder=local_model()
+            if method in {Method.HYBRID, Method.SEMANTIC}
+            else None,
             persist_embeddings=False,
             opportunity_ids=opportunity_ids,
         )

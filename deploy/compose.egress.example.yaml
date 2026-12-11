@@ -1,0 +1,9 @@
+# Optional operator-reviewed overlay. Scope traffic at the host firewall or proxy
+# before enabling integrations. A Docker network alone is not an egress allowlist.
+services:
+  api:
+    networks: [front, data, approved_egress]
+  worker:
+    networks: [data, approved_egress]
+networks:
+  approved_egress:

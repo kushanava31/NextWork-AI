@@ -81,6 +81,7 @@ class Notification(Base):
     kind: Mapped[str] = mapped_column(Text)
     payload: Mapped[dict] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    deliver_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     calendar_ref: Mapped[str | None] = mapped_column(Text)
 
 

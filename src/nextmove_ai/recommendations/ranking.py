@@ -25,6 +25,7 @@ from .models import (
     ScoreFactor,
     Weights,
 )
+from .skill_signals import skill_mentions
 
 LookupVectors = Callable[[Sequence[Listing], Sequence[str]], VectorMatrix]
 
@@ -35,6 +36,7 @@ class _Prepared:
     requirements: Requirements
     eligibility: EligibilityState
     checks: tuple[EligibilityCheck, ...]
+    preferred: set[str]
 
 
 def _candidate_text(candidate: Candidate) -> str:
@@ -160,15 +162,17 @@ def _score_factors(
                 explanation=f"{len(matched)} of {required_count} identifiable required skills have reviewed evidence.",
             ),
         )
-    if method == Method.TFIDF:
+    if method in {Method.TFIDF, Method.SEMANTIC}:
         similarity = min(max(similarity, 0.0), 1.0)
         return (
             ScoreFactor(
-                factor="tfidf_cosine_similarity",
+                factor=f"{method}_cosine_similarity",
                 value=similarity,
                 weight=1,
                 contribution=similarity,
-                explanation="Cosine similarity of TF-IDF term vectors.",
+                explanation="Cosine similarity of TF-IDF term vectors."
+                if method == Method.TFIDF
+                else "Cosine similarity of local sentence embeddings.",
             ),
         )
 
@@ -196,6 +200,53 @@ def _score_factors(
     alignment = (
         sum(preference_scores) / len(preference_scores) if preference_scores else 0
     )
+
+    if method == Method.EVIDENCE:
+        preferred_count = len(row.preferred)
+        evidence = [
+            (
+                "required_skill_coverage",
+                coverage,
+                0.50,
+                required_count > 0,
+                f"{len(matched)} of {required_count} required skills have reviewed evidence.",
+            ),
+            (
+                "preferred_skill_coverage",
+                len(row.preferred & candidate.verified_skills) / preferred_count
+                if preferred_count
+                else 0,
+                0.15,
+                preferred_count > 0,
+                f"{len(row.preferred & candidate.verified_skills)} of {preferred_count} preferred skills have reviewed evidence.",
+            ),
+            (
+                "project_evidence_relevance",
+                project_count / required_count if required_count else 0,
+                0.20,
+                required_count > 0,
+                f"{project_count} of {required_count} required skills have reviewed project evidence.",
+            ),
+            (
+                "role_alignment",
+                role_score,
+                0.15,
+                bool(titles),
+                "Best Jaccard overlap between a stated target role and the listing title.",
+            ),
+        ]
+        observed_weight = sum(weight for _, _, weight, known, _ in evidence if known)
+        return tuple(
+            ScoreFactor(
+                factor=name,
+                value=value,
+                weight=weight / observed_weight,
+                contribution=value * weight / observed_weight,
+                explanation=explanation,
+            )
+            for name, value, weight, known, explanation in evidence
+            if known
+        )
 
     confirmed = [
         check.check_id
@@ -252,8 +303,8 @@ def rank(
     method = Method(method)
     if limit < 0:
         raise ValueError("Recommendation limit cannot be negative.")
-    if method == Method.HYBRID and embedder is None:
-        raise ValueError("Hybrid matching requires a semantic embedder.")
+    if method in {Method.HYBRID, Method.SEMANTIC} and embedder is None:
+        raise ValueError("Semantic ranking requires an embedding model.")
     weights = weights or Weights()
     eligible = []
     excluded = []
@@ -272,10 +323,15 @@ def rank(
                 )
             )
         else:
-            eligible.append(_Prepared(listing, requirements, state, checks))
+            preferred = {
+                mention.skill
+                for mention in skill_mentions(listing.description or "")
+                if mention.signal == "preferred"
+            } - set(requirements.skills)
+            eligible.append(_Prepared(listing, requirements, state, checks, preferred))
 
     similarities = [0.0] * len(eligible)
-    if eligible and method != Method.KEYWORD:
+    if eligible and method in {Method.TFIDF, Method.SEMANTIC, Method.HYBRID}:
         texts = [_listing_text(item) for item in eligible]
         query = _candidate_text(candidate)
         if method == Method.TFIDF:
@@ -329,6 +385,10 @@ def rank(
                 unknown_requirements=unknown,
                 matching_skills=tuple(sorted(matched)),
                 missing_skills=tuple(sorted(skills - matched)),
+                preferred_skills=tuple(sorted(row.preferred)),
+                matching_preferred_skills=tuple(
+                    sorted(row.preferred & candidate.verified_skills)
+                ),
                 unverified_matching_skills=tuple(
                     sorted((skills & candidate.reported_skills) - matched)
                 ),

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { api,json,type Page,type Schema,words,date } from "@/lib/api";
 import { Empty,Failure,State,useAPI } from "./state";
 
+import { useBetaEvent } from "./beta-events";
+
 export function ProfileForm({inform}:{inform:Schema<"ProfileInfo">}){
   const cache=useQueryClient();
   const [education,setEducation]=useState<Schema<"Education">[]>(inform.education);
@@ -42,10 +44,11 @@ export function ProfileForm({inform}:{inform:Schema<"ProfileInfo">}){
 
 function csv(value:FormDataEntryValue|null){return String(value??"").split(",").map(x=>x.trim()).filter(Boolean);}
 export function PreferencesForm({preferences,goalsOnly=false}:{preferences:Schema<"CareerPreferences">;goalsOnly?:boolean}){
+  const record=useBetaEvent();
   const cache=useQueryClient();
   const mutation=useMutation({
     mutationFn:(value:Schema<"CareerPreferences">)=>api<void>("profile/preferences",json("PUT",value)),
-    onSuccess:()=>cache.invalidateQueries(),
+    onSuccess:(_result,value)=>{if(value.target_roles.length)record("profile_ready");void cache.invalidateQueries();},
   });
   return <form className="form-grid" onSubmit={event=>{event.preventDefault();const form=new FormData(event.currentTarget);
     const updated={...preferences,target_roles:csv(form.get("roles"))};
@@ -68,12 +71,14 @@ export function PreferencesForm({preferences,goalsOnly=false}:{preferences:Schem
   </form>;
 }
 function FactRow({doc,fact}:{doc:string;fact:Schema<"Fact">}){
+  const record=useBetaEvent();
   const cache=useQueryClient();
   const [corrected,setCorrected]=useState(fact.corrected_value??fact.original_value);
-  const mutation=useMutation({mutationFn:(decision:"accepted"|"rejected")=>api<Schema<"Fact">>(`documents/${doc}/facts`,json("PATCH",{fact_id:fact.id,decision,corrected_value:decision==="accepted"?corrected:null})),onSuccess:()=>cache.invalidateQueries()});
+  const mutation=useMutation({mutationFn:(decision:"accepted"|"rejected")=>api<Schema<"Fact">>(`documents/${doc}/facts`,json("PATCH",{fact_id:fact.id,decision,corrected_value:decision==="accepted"?corrected:null})),onSuccess:()=>{record("profile_reviewed");void cache.invalidateQueries();}});
   return <div className="review-row"><label className="field">{words(fact.field)}<input value={corrected} onChange={e=>setCorrected(e.target.value)}/></label><span className="tag">{words(mutation.data?.state??fact.state)}</span><div className="button-row"><button type="button" className="button secondary" disabled={!corrected.trim()||mutation.isPending} onClick={()=>mutation.mutate("accepted")}>Accept</button><button type="button" className="button secondary" disabled={mutation.isPending} onClick={()=>mutation.mutate("rejected")}>Reject</button></div>{mutation.error&&<Failure error={mutation.error}/>}</div>;
 }
 export function Documents(){
+  const record=useBetaEvent();
   const cache=useQueryClient();
   const [selected,setSelected]=useState("");
   const [offset,setOffset]=useState(0);
@@ -83,7 +88,7 @@ export function Documents(){
     const file=body.get("file");
     if(!(file instanceof File)||!file.size||!file.name.toLowerCase().endsWith(".pdf")||file.size>8*1024*1024)throw new Error("Choose a PDF up to 8 MiB.");
     return api<Schema<"DocumentView">>("documents",{method:"POST",body});
-  },onSuccess:result=>{setSelected(result.id);setOffset(0);cache.invalidateQueries();}});
+  },onSuccess:result=>{record("resume_uploaded");setSelected(result.id);setOffset(0);cache.invalidateQueries();}});
   return <><form className="form-grid" onSubmit={e=>{e.preventDefault();upload.mutate(new FormData(e.currentTarget));}}>
     <label className="field">Choose PDF<input type="file" name="file" accept=".pdf,application/pdf" required/></label>
     <label className="field">Document kind<select name="kind"><option value="resume">Résumé</option><option value="research">Research</option></select></label>

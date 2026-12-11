@@ -1,4 +1,11 @@
-nextmove.example.invalid {
-    encode zstd gzip
+# Bind NextWork's port to 127.0.0.1 and publish only 443 (and 80 for HTTPS redirects/ACME).
+# Set NEXTMOVE_SITE_URL to this HTTPS origin and NEXTMOVE_WEB_ENFORCE_SECURE=true.
+beta.example.org {
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
     reverse_proxy 127.0.0.1:3100
 }

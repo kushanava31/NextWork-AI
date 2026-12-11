@@ -1,0 +1,373 @@
+{
+  "provenance": "Hand-authored synthetic expected entity sets. No independent annotation or real resumes.",
+  "cases": 26,
+  "dataset_sha256": "2d89d0bb3c8036f433b110a69355326c1eb790c88659af346102398b7d3b19bb",
+  "methods": {
+    "dictionary_tokens": {
+      "tp": 28,
+      "fp": 4,
+      "fn": 12,
+      "precision": 0.875,
+      "recall": 0.7,
+      "by_input": {
+        "job": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        },
+        "project": {
+          "tp": 7,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.7777777777777778,
+          "recall": 0.7
+        },
+        "repository": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "research": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        },
+        "resume": {
+          "tp": 5,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556
+        },
+        "user": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        }
+      },
+      "errors": [
+        {
+          "source": "resume",
+          "missing": [
+            "javascript"
+          ],
+          "extra": []
+        },
+        {
+          "source": "resume",
+          "missing": [
+            "java",
+            "spring-boot"
+          ],
+          "extra": []
+        },
+        {
+          "source": "resume",
+          "missing": [
+            "csharp"
+          ],
+          "extra": []
+        },
+        {
+          "source": "resume",
+          "missing": [],
+          "extra": [
+            "kubernetes"
+          ]
+        },
+        {
+          "source": "resume",
+          "missing": [],
+          "extra": [
+            "graphql"
+          ]
+        },
+        {
+          "source": "project",
+          "missing": [
+            "react-native"
+          ],
+          "extra": [
+            "react"
+          ]
+        },
+        {
+          "source": "project",
+          "missing": [
+            "fastapi"
+          ],
+          "extra": []
+        },
+        {
+          "source": "project",
+          "missing": [],
+          "extra": [
+            "azure"
+          ]
+        },
+        {
+          "source": "project",
+          "missing": [
+            "ux-research"
+          ],
+          "extra": []
+        },
+        {
+          "source": "research",
+          "missing": [
+            "scikit-learn"
+          ],
+          "extra": []
+        },
+        {
+          "source": "research",
+          "missing": [
+            "ab-testing"
+          ],
+          "extra": []
+        },
+        {
+          "source": "job",
+          "missing": [
+            "rest"
+          ],
+          "extra": []
+        },
+        {
+          "source": "job",
+          "missing": [
+            "nlp"
+          ],
+          "extra": []
+        },
+        {
+          "source": "user",
+          "missing": [
+            "sql"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    "boundary_phrase_regex": {
+      "tp": 40,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.9302325581395349,
+      "recall": 1.0,
+      "by_input": {
+        "job": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "project": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9090909090909091,
+          "recall": 1.0
+        },
+        "repository": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "research": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "resume": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8181818181818182,
+          "recall": 1.0
+        },
+        "user": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "errors": [
+        {
+          "source": "resume",
+          "missing": [],
+          "extra": [
+            "kubernetes"
+          ]
+        },
+        {
+          "source": "resume",
+          "missing": [],
+          "extra": [
+            "graphql"
+          ]
+        },
+        {
+          "source": "project",
+          "missing": [],
+          "extra": [
+            "azure"
+          ]
+        }
+      ]
+    },
+    "contextual_entity_rules": {
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "by_input": {
+        "job": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "project": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "repository": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "research": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "resume": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "user": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "errors": []
+    }
+  },
+  "semantic_normalization": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:224x4-v1",
+    "minimum_cosine": 0.55,
+    "minimum_margin": 0.06,
+    "correct": 8,
+    "cases": [
+      {
+        "input": "an Amazon cloud service account",
+        "expected": "aws",
+        "predicted": "aws",
+        "similarity": 0.697555422782898
+      },
+      {
+        "input": "the Python library for tabular dataframe processing",
+        "expected": "pandas",
+        "predicted": null,
+        "similarity": 0.46912866830825806
+      },
+      {
+        "input": "a container orchestration platform called k8s",
+        "expected": "kubernetes",
+        "predicted": "kubernetes",
+        "similarity": 0.6256762742996216
+      },
+      {
+        "input": "SpringBoot",
+        "expected": "spring-boot",
+        "predicted": "spring-boot",
+        "similarity": 0.9257516860961914
+      },
+      {
+        "input": "pg database engine",
+        "expected": "postgresql",
+        "predicted": "postgresql",
+        "similarity": 0.6288806200027466
+      },
+      {
+        "input": "design and testing screen readers",
+        "expected": "accessibility",
+        "predicted": null,
+        "similarity": 0.27161237597465515
+      },
+      {
+        "input": "MATLAB",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.46227091550827026
+      },
+      {
+        "input": "financial accounting",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.26967158913612366
+      },
+      {
+        "input": "cat videos",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.32783591747283936
+      },
+      {
+        "input": "C programming",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.5179129242897034
+      }
+    ],
+    "production_enabled": false
+  },
+  "job_signal_examples": [
+    {
+      "skill": "python",
+      "excerpt": "Python.",
+      "signal": "required"
+    },
+    {
+      "skill": "docker",
+      "excerpt": "Docker.",
+      "signal": "preferred"
+    },
+    {
+      "skill": "git",
+      "excerpt": "About us: We use Git.",
+      "signal": "incidental"
+    }
+  ]
+}

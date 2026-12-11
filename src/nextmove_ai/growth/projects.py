@@ -1,6 +1,9 @@
 """Select original portfolio projects that cover multiple observed gaps."""
 
 from dataclasses import dataclass
+from uuid import NAMESPACE_URL, UUID, uuid5
+
+from nextmove_ai.profile.taxonomy import PREREQUISITES
 
 from .models import (
     GapState,
@@ -134,7 +137,57 @@ _PROJECTS = (
         ),
         "Provide a reproducible demo and tests showing duplicate or concurrent requests handled consistently.",
     ),
+    _Project(
+        "Reproducible event data pipeline",
+        ("sql", "airflow", "spark", "dbt", "pytest"),
+        (
+            (
+                "Define an event schema and ingest a public dataset.",
+                "Versioned schema and fixture.",
+            ),
+            (
+                "Build a repeatable staged pipeline.",
+                "Run log, validation failures and idempotent rerun.",
+            ),
+        ),
+        "Publish sample input, lineage diagram and a reproducible test run.",
+    ),
+    _Project(
+        "Accessible mobile task tracker",
+        ("flutter", "dart", "accessibility", "figma", "ux-research"),
+        (
+            ("Design an accessible end-to-end flow.", "Prototype and test plan."),
+            (
+                "Implement the flow and document usability findings.",
+                "Screen reader checks and test cases.",
+            ),
+        ),
+        "Publish the source, an accessible demo and a concise account of revisions.",
+    ),
+    _Project(
+        "Threat model a local demo service",
+        ("threat-modeling", "owasp", "linux", "networking"),
+        (
+            (
+                "Map trust boundaries for a local demo service.",
+                "Documented data flows and assumptions.",
+            ),
+            (
+                "Check authentication and logging requirements.",
+                "Defensive test checklist and remediation evidence.",
+            ),
+        ),
+        "Document defensive controls and evidence with a reproducible service setup.",
+    ),
 )
+
+
+def project_key(title: str) -> UUID:
+    return uuid5(NAMESPACE_URL, f"nextwork.ai/project-template/{title}")
+
+
+def has_project(key: UUID) -> bool:
+    return any(project_key(project.title) == key for project in _PROJECTS)
 
 
 def recommend_projects(
@@ -179,6 +232,19 @@ def recommend_projects(
                 )
         selected.append(
             ProjectRecommendation(
+                project_key=project_key(project.title),
+                target_role=market.role,
+                prerequisites=tuple(
+                    sorted(
+                        {
+                            prereq
+                            for skill in project.skills
+                            for prereq in PREREQUISITES.get(skill, ())
+                        }
+                        - set(project.skills)
+                    )
+                ),
+                evaluation_criteria=tuple(proof for _, proof in project.steps),
                 title=project.title,
                 develops=project.skills,
                 addresses=tuple(ordered),

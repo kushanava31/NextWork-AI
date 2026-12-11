@@ -6,6 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, File, Form, UploadFile
 
 from nextmove_ai.applications import service
+from nextmove_ai.applications.capabilities import Capability, capabilities
 from nextmove_ai.applications.models import (
     Application,
     Digest,
@@ -13,6 +14,7 @@ from nextmove_ai.applications.models import (
     Record,
     ResumeUpload,
 )
+from nextmove_ai.profile.service import original_resume
 
 from .common import APIError, Database, Page, Pagination, Principal, page
 from .profile import pdf_bytes
@@ -44,15 +46,18 @@ def prepare(
     resume_id: Annotated[UUID | None, Form()] = None,
     resume: Annotated[UploadFile | None, File()] = None,
 ) -> Application:
-    if (resume_id is None) != (resume is None):
+    if resume is not None and resume_id is None:
         raise APIError(
-            422, "resume_pair_required", "Supply both the resume UUID and original PDF."
+            422, "resume_pair_required", "Choose the résumé version for this PDF."
         )
-    upload = (
-        ResumeUpload(document_id=resume_id, content=pdf_bytes(resume))
-        if resume
-        else None
-    )
+    upload = None
+    if resume_id is not None:
+        content = (
+            pdf_bytes(resume)
+            if resume is not None
+            else original_resume(engine, account.user_id, resume_id)
+        )
+        upload = ResumeUpload(document_id=resume_id, content=content)
     return service.prepare_application(
         engine, account.user_id, opportunity_id, resume=upload
     )
@@ -96,3 +101,8 @@ def approve(
     return service.approve_application(
         engine, account.user_id, application_id, reviewed_digest=body.reviewed_digest
     )
+
+
+@router.get("/application-capabilities", tags=["Applications"])
+def available_capabilities(_account: Principal) -> tuple[Capability, ...]:
+    return capabilities()

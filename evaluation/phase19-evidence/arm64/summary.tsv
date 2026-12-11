@@ -1,0 +1,7 @@
+image	image_id	platform	high	critical
+nextmove-backend:beta	sha256:44238a545d1068b615d990f35f1ca323023715aba948c3294272b3c274e8d1e2	linux/arm64	0	0
+nextmove-web:clearance	sha256:a6b9a52badab2ccbfc723676101e2f997bfab885afaa75a4ee6f59b802b97162	linux/arm64	0	0
+nextmove-browser:clearance	sha256:7c6a45cb852db47e2e60451f47ee36b04d06c1e1f5c64050b9784985457d7792	linux/arm64	0	0
+nextmove-postgres:clearance	sha256:67d27792b386f49da54aeb9ae26ef0aacd99d538f1b8aa7f4337f7a59da6e3fa	linux/arm64	0	0
+nextmove-redis:beta	sha256:7a9d2461a61cf37f45d72c5aef7954dec3bf4b7e2d48417d732b3ea57dfbcb63	linux/arm64	0	0
+nextmove-pdf:beta	sha256:b5e91029e97afa361ef5be345b8bfbf750ca4a9cb1f3205b8e610a4bafc3913e	linux/arm64	0	0

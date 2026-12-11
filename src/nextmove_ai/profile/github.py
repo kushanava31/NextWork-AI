@@ -4,6 +4,7 @@ import ast
 import base64
 import binascii
 import json
+import re
 from pathlib import PurePosixPath
 from urllib.parse import quote
 
@@ -231,6 +232,29 @@ def _source_uses(text: str) -> list[tuple[str, ast.Call]]:
     return uses
 
 
+def _attributable_uses(path: str, content: str) -> list[tuple[str, int, int]]:
+    """Find high-specificity framework usage; GitHub blame still determines attribution."""
+    suffix = PurePosixPath(path).suffix.casefold()
+    patterns = {}
+    if suffix in {".js", ".jsx", ".ts", ".tsx"} and re.search(
+        r"""from\s+['"]react['"]""", content
+    ):
+        patterns["react"] = (
+            r"(?:React\.)?(?:useEffect|useState|useReducer|createContext)\s*(?:<[^>]+>)?\("
+        )
+    if suffix == ".java" and "import org.springframework." in content:
+        patterns["spring-boot"] = (
+            r"^\s*(?:@RestController|@SpringBootApplication|SpringApplication\.run\()"
+        )
+    return [
+        (skill, number, number)
+        for number, line in enumerate(content.splitlines(), 1)
+        if not line.lstrip().startswith(("//", "*", "/*"))
+        for skill, pattern in patterns.items()
+        if re.search(pattern, line)
+    ]
+
+
 def _file_url(url: str, commit: str, path: str, line: int, end: int) -> str:
     fragment = f"L{line}-L{end}" if end != line else f"L{line}"
     return f"{url}/blob/{commit}/{quote(path)}#{fragment}"
@@ -358,7 +382,13 @@ class GitHubClient:
                 or any(ord(character) < 32 for character in entry.path)
             ):
                 continue
-            if path.name.casefold() in _MANIFESTS or path.stem.casefold() == "readme":
+            if (
+                path.name.casefold() in _MANIFESTS
+                or path.stem.casefold()
+                in {"readme", "architecture", "design", "contributing"}
+                or path.suffix.casefold() in {".md", ".rst"}
+                and "docs" in path.parts[:-1]
+            ):
                 context_files.append(entry.path)
             elif path.suffix == ".py":
                 python_files.append(entry.path)
@@ -403,10 +433,18 @@ class GitHubClient:
                                 ),
                             ),
                         )
+            if path in context_sample:
                 continue
-
+            is_python = path in python_sample
             try:
-                uses = _source_uses(text)
+                uses = (
+                    [
+                        (skill, node.lineno, node.end_lineno or node.lineno)
+                        for skill, node in _source_uses(text)
+                    ]
+                    if is_python
+                    else _attributable_uses(path, text)
+                )
             except (SyntaxError, ValueError, RecursionError):
                 warnings.append(f"{path}: Python source could not be parsed.")
                 continue
@@ -426,9 +464,7 @@ class GitHubClient:
                 == account.login.casefold()
             ]
 
-            for skill, call in uses:
-                line = call.lineno
-                end = call.end_lineno or line
+            for skill, line, end in uses:
                 excerpt = "\n".join(lines[line - 1 : end]).strip()[:1000]
                 if not excerpt:
                     continue
@@ -443,7 +479,9 @@ class GitHubClient:
                 kind = EvidenceKind.PROJECT if match else EvidenceKind.UNAVAILABLE
                 evidence = Provenance(
                     origin="github_source",
-                    method="github-python-ast-blame-v1",
+                    method="github-python-ast-blame-v1"
+                    if is_python
+                    else "github-framework-usage-blame-v1",
                     quote=excerpt,
                     line=line,
                     end_line=end,
@@ -457,7 +495,7 @@ class GitHubClient:
                     (skill, kind),
                     SkillFinding(skill=skill, kind=kind, provenance=evidence),
                 )
-                if match:
+                if match and is_python:
                     findings.setdefault(
                         ("python", kind),
                         SkillFinding(skill="python", kind=kind, provenance=evidence),

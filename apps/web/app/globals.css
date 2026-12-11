@@ -368,3 +368,11 @@ a.record-row:hover,button.record-row:hover {background:var(--hero-surface)}
 @media(max-width:540px) {
   .showcase-panel .demo-inspector{display:block;border-left:0;border-top:1px solid var(--border)}
 }
+
+@media print {
+  body:has(.resume-print) * { visibility: hidden; }
+  body:has(.resume-print) .resume-print,
+  body:has(.resume-print) .resume-print * { visibility: visible; }
+  body:has(.resume-print) .resume-print { position: absolute; inset: 0; border: 0; padding: 0.5in; color: #000; background: #fff; }
+  body:has(.resume-print) .resume-print .no-print { display: none; }
+}

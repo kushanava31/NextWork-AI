@@ -324,10 +324,10 @@ def test_redirect_limit_and_sensitive_query_redaction():
     assert all("?" not in hop for hop in result.hops)
 
 
-def test_labelled_dataset_records_false_positive_and_false_negative():
+def test_labelled_dataset_handles_quoted_warning_and_payment_in_kind():
     path = Path(__file__).parent.parent / "evaluation" / "phase5_listings.json"
     result = evaluate(Dataset.model_validate_json(path.read_bytes()))
     assert result["dataset_size"] == 26
-    assert result["suspicious_warning_detection"]["false_positives"] == 1
-    assert result["suspicious_warning_detection"]["false_negatives"] == 1
+    assert result["suspicious_warning_detection"]["false_positives"] == 0
+    assert result["suspicious_warning_detection"]["false_negatives"] == 0
     assert result["quality_gap_detection"]["true_positives"] == 6

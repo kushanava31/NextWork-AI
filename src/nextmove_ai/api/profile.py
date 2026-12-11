@@ -90,6 +90,7 @@ def upload_document(
         pdf_bytes(file),
         kind=DocumentKind(kind),
         contribution_attested=contribution_attested,
+        preserve_original=kind == "resume",
     )
 
 
@@ -103,3 +104,18 @@ def fact(
     document_id: UUID, body: FactReview, engine: Database, account: Principal
 ) -> Fact:
     return service.review_fact(engine, account.user_id, document_id, body)
+
+
+@router.get(
+    "/documents/{document_id}/original", tags=["Documents"], response_class=Response
+)
+def original(document_id: UUID, engine: Database, account: Principal) -> Response:
+    return Response(
+        service.original_resume(engine, account.user_id, document_id),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": 'attachment; filename="original-resume.pdf"',
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )

@@ -112,6 +112,24 @@ def test_filters_trust_and_private_applications(clients, posting):  # noqa: F811
         == []
     )
     assert client.get("/v1/opportunities?limit=51", headers=owner).status_code == 422
+    feedback = f"/v1/career/feedback/opportunity/{identifier}"
+    assert (
+        client.patch(
+            feedback, headers=owner, json={"saved": True, "irrelevant": True}
+        ).status_code
+        == 204
+    )
+    assert client.get("/v1/career/saved", headers=owner).json()["items"] == [
+        str(identifier)
+    ]
+    assert client.get("/v1/career/saved", headers=other).json()["items"] == []
+    assert client.get("/v1/recommendations", headers=owner).json()["results"] == []
+    explicit = client.get(
+        f"/v1/recommendations?method=evidence&opportunity_id={identifier}",
+        headers=owner,
+    )
+    assert explicit.json()["results"][0]["opportunity_id"] == str(identifier)
+
     assert (
         client.get(f"/v1/opportunities/{identifier}/trust", headers=owner).status_code
         == 200

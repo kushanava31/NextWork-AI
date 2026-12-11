@@ -4,7 +4,7 @@ from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel
-from sqlalchemy import Engine, select
+from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
 from nextmove_ai.automation.schedule import SOURCE_MAINTENANCE
@@ -26,7 +26,11 @@ def notifications(
     with Session(engine) as session:
         rows = session.scalars(
             select(Notification)
-            .where(Notification.user_id == user_id)
+            .where(
+                Notification.user_id == user_id,
+                Notification.deliver_after.is_(None)
+                | (Notification.deliver_after <= func.now()),
+            )
             .order_by(Notification.created_at.desc(), Notification.key)
             .limit(limit)
             .offset(offset)

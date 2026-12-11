@@ -91,7 +91,7 @@ def benchmark(
     labels = {row.label: row.listing.id for row in data.listings}
     load_ms = None
     model = None
-    if method == Method.HYBRID:
+    if method in {Method.HYBRID, Method.SEMANTIC}:
         started = perf_counter()
         model = MiniLM(device=device, local_files_only=local_files_only)
         load_ms = (perf_counter() - started) * 1000

@@ -7,7 +7,7 @@ from pathlib import Path
 from uuid import UUID
 
 import httpx
-from sqlalchemy import Engine, exists, select
+from sqlalchemy import Engine, exists, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -125,6 +125,28 @@ def _reminders(engine: Engine, user_id: UUID, now: datetime) -> dict:
                 },
                 now,
             )
+        events = session.execute(
+            text(
+                "SELECT key, data FROM workspace_items WHERE user_id=:owner AND kind='calendar' ORDER BY updated_at DESC LIMIT 100"
+            ),
+            {"owner": user_id},
+        )
+        for key, event in events:
+            starts = datetime.fromisoformat(event["starts_at"])
+            if event["confirmed"] and now <= starts <= now + timedelta(hours=24):
+                count += notify(
+                    session,
+                    user_id,
+                    f"private_calendar:{key}:{starts.isoformat()}",
+                    "calendar_reminder",
+                    {
+                        "summary": f"{event['title']} is scheduled within 24 hours.",
+                        "starts_at": starts.isoformat(),
+                        "category": event["category"],
+                        "source": "user-confirmed-calendar",
+                    },
+                    now,
+                )
     return {"created": count}
 
 

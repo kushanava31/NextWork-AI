@@ -88,6 +88,11 @@ def _require_user(session: Session, user_id: UUID, *, write: bool = False) -> No
 
 def create_user(engine: Engine, information: ProfileInfo | None = None) -> UUID:
     """Create a local profile owner. Authentication belongs to the calling application."""
+    with Session(engine) as session, session.begin():
+        return initialize_user(session, information)
+
+
+def initialize_user(session: Session, information: ProfileInfo | None = None) -> UUID:
     user_id = uuid4()
     now = datetime.now(UTC)
     catalogue = [
@@ -99,39 +104,38 @@ def create_user(engine: Engine, information: ProfileInfo | None = None) -> UUID:
         }
         for _, item in sorted(VOCABULARY.items())
     ]
-    with Session(engine) as session, session.begin():
-        session.add(UserRow(id=user_id, created_at=now))
-        session.flush()
-        session.add_all(
-            [
-                ProfileRow(
-                    user_id=user_id,
-                    information=(information or ProfileInfo()).model_dump(mode="json"),
-                    updated_at=now,
-                ),
-                PreferencesRow(
-                    user_id=user_id,
-                    preferences=CareerPreferences().model_dump(mode="json"),
-                    updated_at=now,
-                ),
-            ]
+    session.add(UserRow(id=user_id, created_at=now))
+    session.flush()
+    session.add_all(
+        [
+            ProfileRow(
+                user_id=user_id,
+                information=(information or ProfileInfo()).model_dump(mode="json"),
+                updated_at=now,
+            ),
+            PreferencesRow(
+                user_id=user_id,
+                preferences=CareerPreferences().model_dump(mode="json"),
+                updated_at=now,
+            ),
+        ]
+    )
+    statement = insert(SkillRow).values(catalogue)
+    session.execute(
+        statement.on_conflict_do_update(
+            index_elements=[SkillRow.key],
+            set_={
+                "name": statement.excluded.name,
+                "aliases": statement.excluded.aliases,
+                "related": statement.excluded.related,
+            },
+            where=(
+                SkillRow.name.is_distinct_from(statement.excluded.name)
+                | SkillRow.aliases.is_distinct_from(statement.excluded.aliases)
+                | SkillRow.related.is_distinct_from(statement.excluded.related)
+            ),
         )
-        statement = insert(SkillRow).values(catalogue)
-        session.execute(
-            statement.on_conflict_do_update(
-                index_elements=[SkillRow.key],
-                set_={
-                    "name": statement.excluded.name,
-                    "aliases": statement.excluded.aliases,
-                    "related": statement.excluded.related,
-                },
-                where=(
-                    SkillRow.name.is_distinct_from(statement.excluded.name)
-                    | SkillRow.aliases.is_distinct_from(statement.excluded.aliases)
-                    | SkillRow.related.is_distinct_from(statement.excluded.related)
-                ),
-            )
-        )
+    )
     return user_id
 
 
@@ -403,6 +407,7 @@ def ingest_pdf(
     *,
     kind: DocumentKind = DocumentKind.RESUME,
     contribution_attested: bool = False,
+    preserve_original: bool = False,
 ) -> DocumentView:
     """Extract a resume or research PDF into unreviewed facts and evidence."""
     if kind not in {DocumentKind.RESUME, DocumentKind.RESEARCH}:
@@ -432,7 +437,24 @@ def ingest_pdf(
     )
     with Session(engine) as session, session.begin():
         _require_user(session, user_id, write=True)
-        return _store_document(session, user_id, draft)
+        result = _store_document(session, user_id, draft)
+        if preserve_original and kind == DocumentKind.RESUME:
+            session.get_one(DocumentRow, result.id).original_pdf = data
+        return result
+
+
+def original_resume(engine: Engine, user_id: UUID, document_id: UUID) -> bytes:
+    with Session(engine) as session:
+        original = session.scalar(
+            select(DocumentRow.original_pdf).where(
+                DocumentRow.id == document_id,
+                DocumentRow.user_id == user_id,
+                DocumentRow.kind == DocumentKind.RESUME,
+            )
+        )
+        if original is None:
+            raise ProfileNotFound("An original PDF is unavailable for this résumé.")
+        return original
 
 
 def ingest_research_text(

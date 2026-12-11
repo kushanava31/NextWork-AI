@@ -59,7 +59,7 @@ def run_recommendation_command(args: Namespace) -> int:
         engine = open_database()
         model = (
             MiniLM(device=args.device, local_files_only=args.local_files_only)
-            if method == Method.HYBRID
+            if method in {Method.HYBRID, Method.SEMANTIC}
             else None
         )
         result = recommend(

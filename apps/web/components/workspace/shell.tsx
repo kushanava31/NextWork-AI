@@ -11,10 +11,12 @@ import { ThemeButton } from "@/components/theme";
 import { type Page,type Schema } from "@/lib/api";
 import { useAPI,useDevice } from "./state";
 
+import { useBetaView } from "./beta-events";
+
 const items=[
   ["Overview",[["Dashboard","dashboard",LayoutDashboard],["Assistant","agent",Terminal]]],
   ["Opportunities",[["Discover","discover",Compass],["Saved","saved",Bookmark],["Applications","applications",BriefcaseBusiness]]],
-  ["Career",[["Career profile","career/profile",UserRound],["Skills","career/skills",Target],["Projects","career/projects",FileText],["Skill gaps","career/skill-gaps",ChartNoAxesColumn],["Market intelligence","career/market-intelligence",ChartNoAxesColumn],["Learning","learning",GraduationCap],["Interviews","interviews",BriefcaseBusiness]]],
+  ["Career",[["Career profile","career/profile",UserRound],["Skills","career/skills",Target],["Projects","career/projects",FileText],["Résumés","resumes",FileText],["Calendar","calendar",BriefcaseBusiness],["Skill gaps","career/skill-gaps",ChartNoAxesColumn],["Market intelligence","career/market-intelligence",ChartNoAxesColumn],["Learning","learning",GraduationCap],["Interviews","interviews",BriefcaseBusiness]]],
   ["Workspace",[["Notifications","notifications",Bell],["Integrations","integrations",Unplug],["Settings","settings/account",Settings]]],
 ] as const;
 
@@ -37,8 +39,12 @@ export function WorkspaceShell({children}:{children:ReactNode}){
     };
     window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);
   },[]);
-  const navigation=identity.data?.source_operator
-    ? [...items,["Operations",[["Source administration","source-admin",Settings]]] as const] : items;
+  useBetaView("return_visit");
+  const operations=[
+    ...(identity.data?.source_operator?[["Source administration","source-admin",Settings] as const]:[]),
+    ...(identity.data?.beta_operator?[["Beta operations","beta-admin",Settings] as const]:[]),
+  ];
+  const navigation=operations.length?[...items,["Operations",operations] as const]:items;
   const active=navigation.flatMap(([,group])=>[...group]).find(([,href])=>pathname===`/app/${href}`||pathname.startsWith(`/app/${href}/`));
   function go(href:string){setPalette(false);setSearch("");router.push(href);}
   return <div className={`workspace-shell ${collapsed?"is-collapsed":""}`}>

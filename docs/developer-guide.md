@@ -8,7 +8,7 @@ NextWork AI is a personal career intelligence project for engineering students, 
 
 For the full containerized stack, start with the [private beta deployment guide](deployment.md). The [readiness report](deployment-readiness.md) records the local verification and release gates.
 
-Start PostgreSQL, apply the migrations and [start FastAPI](#start-the-authenticated-rest-api) on port 8000. Use a standalone Node.js 24 installation and pnpm 11.25.0 for the web application. The following commands run from the repository root in a separate terminal. Initialize `.env.local` once per checkout and keep its key private.
+Start PostgreSQL, apply the migrations and [start FastAPI](#start-the-authenticated-rest-api) on port 8000. Use a standalone Node.js 24 installation and pnpm 12.28.0 for the web application. The following commands run from the repository root in a separate terminal. Initialize `.env.local` once per checkout and keep its key private.
 
 ```sh
 cd apps/web

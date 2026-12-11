@@ -34,6 +34,7 @@ from nextmove_ai.profile.schema import (
     UserRow,
     UserSkillRow,
 )
+from nextmove_ai.recommendations.schema import CareerFeedback
 from nextmove_ai.source_intelligence.access import (
     policy_required,
     visible_briefing,
@@ -42,7 +43,17 @@ from nextmove_ai.source_intelligence.access import (
 from nextmove_ai.storage.database import open_database
 
 from .common import BETA_LIMITS, APIError, Database, Principal, counter_key, daily_quota
-from .schema import BetaFeedback, RateCounter
+from .schema import (
+    AccountDeletion,
+    BetaEvent,
+    BetaFeedback,
+    BetaResearch,
+    EmailChallenge,
+    EmailIdentity,
+    EmailInvite,
+    RateCounter,
+    WorkspaceItem,
+)
 
 router = APIRouter(tags=["Private beta"])
 Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
@@ -51,6 +62,8 @@ Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
 class Feedback(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    trust_usefulness: Rating | None = None
+    career_usefulness: Rating | None = None
     minutes_saved: Annotated[int, Field(strict=True, ge=0, le=1440)] | None = None
     relevance: Rating | None = None
     otherwise_missed: Annotated[int, Field(strict=True, ge=0, le=100)] | None = None
@@ -78,7 +91,6 @@ def _export(engine, owner):
         ProfileRow,
         PreferencesRow,
         ProjectRow,
-        DocumentRow,
         UserSkillRow,
         EvidenceRow,
         ApplicationRow,
@@ -88,6 +100,11 @@ def _export(engine, owner):
         Preferences,
         RecommendationSnapshot,
         BetaFeedback,
+        BetaEvent,
+        BetaResearch,
+        CareerFeedback,
+        EmailIdentity,
+        WorkspaceItem,
     )
     tables = {
         model.__tablename__: select(model.__table__).where(model.user_id == owner)
@@ -95,6 +112,9 @@ def _export(engine, owner):
     }
     tables.update(
         {
+            "documents": select(
+                *(col for col in DocumentRow.__table__.c if col.name != "original_pdf")
+            ).where(DocumentRow.user_id == owner),
             "users": select(UserRow.__table__).where(UserRow.id == owner),
             "integration_connections": select(
                 Connection.kind,
@@ -124,6 +144,8 @@ def _export(engine, owner):
                 .mappings()
             ):
                 data = dict(row)
+                if name == WorkspaceItem.__tablename__ and data["kind"] == "oauth":
+                    continue
                 if name == RecommendationSnapshot.__tablename__:
                     data["entries"] = visible_recommendations(
                         connection, data["entries"]
@@ -166,6 +188,33 @@ def export_account(engine: Database, account: Principal):
             "Content-Disposition": 'attachment; filename="nextmove-account.ndjson"'
         },
     )
+
+
+def erase_account(session: Session, user: UserRow) -> None:
+    owner = user.id
+    for model in (
+        EvidenceRow,
+        UserSkillRow,
+        DocumentRow,
+        ProjectRow,
+        PreferencesRow,
+        ProfileRow,
+    ):
+        session.execute(delete(model).where(model.user_id == owner))
+    session.execute(delete(WorkflowRun).where(WorkflowRun.scope == str(owner)))
+    keys = [
+        counter_key(f"user:{owner}"),
+        counter_key(f"beta-report:{owner}"),
+        *(counter_key(f"daily:{action}:{owner}") for action in BETA_LIMITS),
+    ]
+    session.execute(delete(RateCounter).where(RateCounter.key.in_(keys)))
+    email = session.scalar(
+        select(EmailIdentity.email).where(EmailIdentity.user_id == owner)
+    )
+    if email:
+        session.execute(delete(EmailChallenge).where(EmailChallenge.email == email))
+        session.execute(delete(EmailInvite).where(EmailInvite.email == email))
+    session.delete(user)
 
 
 @router.post("/account/deletion", status_code=204)
@@ -211,22 +260,8 @@ def delete_account(
                 "account_busy",
                 "Wait for active work to finish before deleting the account.",
             )
-        for model in (
-            EvidenceRow,
-            UserSkillRow,
-            DocumentRow,
-            ProjectRow,
-            PreferencesRow,
-            ProfileRow,
-        ):
-            session.execute(delete(model).where(model.user_id == owner))
-        session.execute(delete(WorkflowRun).where(WorkflowRun.scope == str(owner)))
-        keys = [
-            counter_key(f"user:{owner}"),
-            *(counter_key(f"daily:{action}:{owner}") for action in BETA_LIMITS),
-        ]
-        session.execute(delete(RateCounter).where(RateCounter.key.in_(keys)))
-        session.delete(user)
+        erase_account(session, user)
+        session.add(AccountDeletion(user_id=owner, deleted_at=datetime.now(UTC)))
     return Response(status_code=204)
 
 
@@ -256,9 +291,12 @@ def save_feedback(body: Feedback, engine: Database, account: Principal) -> Respo
     return Response(status_code=204)
 
 
-def operator_summary(engine) -> dict:
+def operator_summary(engine, *, participant_ids=None) -> dict:
     with Session(engine) as session:
-        answers = session.scalars(select(BetaFeedback.answers)).all()
+        surveys = select(BetaFeedback.answers)
+        if participant_ids is not None:
+            surveys = surveys.where(BetaFeedback.user_id.in_(participant_ids))
+        answers = session.scalars(surveys).all()
         active = session.scalar(select(func.count()).select_from(UserRow))
 
         def status_counts(model):

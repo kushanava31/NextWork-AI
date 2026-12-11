@@ -6,7 +6,14 @@ from pathlib import Path
 
 from sqlalchemy import URL
 
-for name in ("NEXTMOVE_LLM_API_KEY", "NEXTMOVE_AUTOMATION_KEY", "NEXTMOVE_REDIS_URL"):
+for name in (
+    "NEXTMOVE_LLM_API_KEY",
+    "NEXTMOVE_AUTOMATION_KEY",
+    "NEXTMOVE_REDIS_URL",
+    "NEXTMOVE_SMTP_PASSWORD",
+    "NEXTMOVE_GOOGLE_GMAIL_CLIENT_SECRET",
+    "NEXTMOVE_GOOGLE_CALENDAR_CLIENT_SECRET",
+):
     if path := os.getenv(f"{name}_FILE"):
         os.environ[name] = Path(path).read_text().strip()
 

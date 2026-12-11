@@ -70,6 +70,17 @@ class ProgramIntake(BaseModel):
     application_url: HttpUrl
     eligibility: tuple[NonEmpty, ...] = Field(default=(), max_length=20)
     deadline: date | None = None
+    starts_on: date | None = None
+    ends_on: date | None = None
+    department: str | None = Field(default=None, max_length=150)
+    venue: str | None = Field(default=None, max_length=200)
+    team_size: str | None = Field(default=None, max_length=80)
+    themes: tuple[NonEmpty, ...] = Field(default=(), max_length=15)
+    required_skills: tuple[NonEmpty, ...] = Field(default=(), max_length=30)
+    contribution_requirements: tuple[NonEmpty, ...] = Field(default=(), max_length=15)
+    required_documents: tuple[NonEmpty, ...] = Field(default=(), max_length=15)
+    stipend: str | None = Field(default=None, max_length=180)
+    prizes: str | None = Field(default=None, max_length=180)
     duration_weeks: int | None = Field(default=None, ge=1, le=260)
     stages: tuple[NonEmpty, ...] = Field(default=(), max_length=15)
     locations: tuple[Location, ...] = Field(default=(), max_length=15)
@@ -217,6 +228,22 @@ def ingest_programmes(
                 if "application_stages" in permission.fields
                 else (),
             }
+            for field in ("starts_on", "ends_on"):
+                if "programme_schedule" not in permission.fields:
+                    optional[field] = None
+            for field in (
+                "department",
+                "venue",
+                "team_size",
+                "themes",
+                "required_skills",
+                "contribution_requirements",
+                "required_documents",
+            ):
+                if "programme_details" not in permission.fields:
+                    optional[field] = ProgramIntake.model_fields[field].default
+            if "compensation" not in permission.fields:
+                optional.update(stipend=None, prizes=None)
             stored = ProgrammeView.model_validate(
                 item.model_dump() | optional | {"source_key": key}
             )

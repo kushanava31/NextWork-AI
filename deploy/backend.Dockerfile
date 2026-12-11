@@ -1,15 +1,19 @@
-FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
-FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 AS python-base
+RUN apt-get update && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends ca-certificates python3.12 \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM python-base AS build
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
-ENV UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+ENV UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PYTHON=/usr/bin/python3.12
 COPY pyproject.toml uv.lock README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --extra api --no-install-project
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --extra api --no-editable
 
-FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+FROM python-base AS runtime
 RUN groupadd -g 10001 nextmove && useradd -u 10001 -g 10001 --no-create-home nextmove
 WORKDIR /app
 COPY --from=build /app/.venv ./.venv
@@ -27,6 +31,7 @@ RUN apt-get update && apt-get upgrade -y \
     && python3 -m venv /opt/venv \
     && python -m pip install --no-cache-dir playwright==1.65.3 \
     && python -m playwright install --with-deps --only-shell chromium \
+    && python -m pip uninstall --yes pip \
     && rm -rf /var/lib/apt/lists/* \
     && chmod -R a+rX /opt/playwright \
     && useradd -u 10001 --no-create-home nextmove

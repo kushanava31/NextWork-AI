@@ -24,7 +24,20 @@ _NEGATED_FEE = re.compile(
     r"|\b(?:never|do not|don't|will not|won't)\b.{0,28}\b(?:ask|pay|charge|collect)\b.{0,26}\b(?:fees?|charges?|deposit|payment)\b"
     r"|\b(?:fee|fees|charges?|deposit)\b.{0,30}\b(?:waived|optional|not required|not charged)\b"
     r"|\b(?:do not|don't|will not|won't)\s+(?:ask|pay|transfer|charge|collect)\b"
-    r"|\b(?:employer|company|we)\s+(?:covers?|pays?)\b",
+    r"|\b(?:employer|company|we)\s+(?:covers?|pays?)\b"
+    r"|\boptional\s+(?:application|registration|training|placement|joining|onboarding)\s+(?:fee|charge)s?\b",
+    re.I,
+)
+_WARNING_EXAMPLE = re.compile(
+    r"""^(?:an? )?(?:example of (?:a )?(?:fraudulent|scam) message|scam example|fraud alert)\b[^"'“‘]{0,90}["'“‘]""",
+    re.I,
+)
+_GIFT_REQUEST = re.compile(
+    r"\b(?:send|buy|transfer|purchase)\b.{0,75}\b(?:gift (?:card|voucher)|prepaid voucher)\b",
+    re.I,
+)
+_RECRUITMENT = re.compile(
+    r"\b(?:joining letter|offer letter|application|before joining|recruiter|interview)\b",
     re.I,
 )
 _CERTIFICATE = re.compile(r"\bcertificat(?:e|es|ion)\b", re.I)
@@ -45,7 +58,7 @@ _PROMISE = re.compile(
     re.I,
 )
 _MONTHLY = re.compile(r"\b(?:per[- ]month|monthly|1 month)\b|/month\b|^month$", re.I)
-_STIPEND = re.compile(r"\b(?:stipend|unpaid|compensation|salary|earn)\b", re.I)
+_STIPEND = re.compile(r"\b(?:stipend|unpaid|compensation|salary|earn(?:ings)?)\b", re.I)
 _UNPAID = re.compile(
     r"\b(?:unpaid internship|internship is unpaid|stipend:\s*(?:unpaid|none|nil|zero)|no stipend (?:offered|provided|paid))\b",
     re.I,
@@ -105,7 +118,7 @@ def excerpts(text: str | None) -> tuple[str, ...]:
     # and abbreviations within a word stay intact.
     return tuple(
         value.strip(" \t•")[:500]
-        for value in re.split(r"[\n;]+|(?<=[.!?])\s+", text or "")
+        for value in re.split(r"[\n;]+|(?<=[.!?])\s+|,?\s+\bbut\s+", text or "")
         if value.strip(" \t•")
     )
 
@@ -122,9 +135,12 @@ def fee_signal(
 ) -> tuple[Result, tuple[str, ...], str, Severity, Strength]:
     mention = ()
     for line in lines:
-        if not _FEE.search(line) or _NEGATED_FEE.search(line):
+        if _WARNING_EXAMPLE.search(line) or _NEGATED_FEE.search(line):
             continue
-        if _FEE_ACTION.search(line) or _amounts(line):
+        gift = _GIFT_REQUEST.search(line) and _RECRUITMENT.search(line)
+        if not (_FEE.search(line) or gift):
+            continue
+        if gift or _FEE_ACTION.search(line) or _amounts(line):
             return (
                 Result.WARNING,
                 (line,),

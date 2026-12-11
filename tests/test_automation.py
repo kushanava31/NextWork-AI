@@ -5,7 +5,7 @@ import os
 from datetime import UTC, datetime, timedelta
 from threading import Event
 from urllib.parse import parse_qs, urlsplit
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import httpx
 import pytest
@@ -430,7 +430,7 @@ def test_permanent_failure_and_repeated_daily_briefing(database):
         assert session.scalar(select(func.count()).select_from(Notification)) == 1
 
 
-def test_correlated_recruitment_signal_preserves_submission_and_suppresses_follow_up(
+def test_correlated_recruitment_signal_preserves_submission_until_review(
     database,
     posting,  # noqa: F811
 ):
@@ -483,10 +483,14 @@ def test_correlated_recruitment_signal_preserves_submission_and_suppresses_follo
     with google.http:
         connect(database, user, google, _GRANT, label="NextMove")
         assert poll_gmail(database, user, google, now)["stored"] == 1
-    assert execute(database, "reminders", str(user), "125") == {"created": 0}
+    assert execute(database, "reminders", str(user), "125") == {"created": 1}
     assert execute(database, "reminders", str(other), "125") == {"created": 1}
     with Session(database) as session:
         signal = session.scalars(select(MailSignal)).one()
-        application = session.get_one(ApplicationRow, signal.application_id)
-        assert signal.kind == "interview"
-        assert application.user_id == user and application.state == "reported"
+        assert signal.application_id is None
+        alert = session.get_one(Notification, (user, f"mail:{signal.message_key}"))
+        candidate = session.get_one(
+            ApplicationRow, UUID(alert.payload["suggested_application_id"])
+        )
+        assert signal.kind == "interview" and alert.payload["review_required"]
+        assert candidate.user_id == user and candidate.state == "reported"

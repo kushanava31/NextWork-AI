@@ -300,3 +300,21 @@ The terminal and workspace default to deterministic workflows on existing servic
 A configured hosted reasoner produces validated decisions through the existing provider interface. The runtime checks per-turn consent, model requests, tool attempts, duration, tokens and the configured spend estimate. It compacts observations before they can enter a provider request. The app assembles answers from tools, with the browser streaming observable events through SSE. Read-only application drafts and interview previews reuse profile and application services.
 
 The private-beta source-controlled environment keeps hosted reasoning off. Synthetic validation, provider coverage, outstanding risks and reproduction commands are recorded separately. [Phase 16 validation](phase16-agent-validation.md) · [Provider architecture](model-provider-architecture.md)
+
+## Phase 17 — Evidence-based career intelligence
+
+A shared requirement parser distinguishes required, preferred and incidental skill mentions. The curated taxonomy and existing PostgreSQL profile rows produce a provenance-preserving evidence view. Feedback is kept in owner-scoped PostgreSQL rows and explicit irrelevance can exclude listings from the owner's recommendation stream. Market distributions and project suggestions use the permitted role sample. The existing default ranker remains available while the semantic and evidence methods have synthetic benchmarks only. [Phase 17 results and methodology](phase17-career-intelligence.md)
+
+## Phase 18 — Account-driven career workspace
+
+Email verification binds the invite to an inbox. The app stores one-use challenge digests and issues an existing database-backed session after verification. Account preferences, calendar entries and private drafts share an owner-scoped resource store with a validated schema per resource. Application previews link the selected résumé document to its source digest. Google browser connections use owner-bound state and PKCE, and participant connections remain operator-gated.
+
+The workspace displays source-controlled opportunity categories and provenance. Local scheduling covers enabled briefing and reminder tasks. App calendars and manual drafts are separate from approved external operations. [Phase 18 feature and verification matrix](phase18-product-functionality.md)
+
+## Phase 19 production boundaries
+
+The staging stack separates ingress, app traffic and data traffic. An isolated PDF worker processes bounded documents over a private Unix socket. PostgreSQL owns account erasure markers and workflow leases. Restored copies remain offline while account erasures and access revocations are replayed. Release gates bind readiness to tested images, permission decisions and verified recovery. [Security architecture](security-architecture.md) · [Phase 19 engineering report](phase19-production-engineering.md) · [Release gates](release-gates.md)
+
+## Phase 20 beta research
+
+The existing email challenge flow now supports operator-managed cohort invitations. Beta research records live alongside account data with ownership-based export and cascading deletion. Optional product activity is recorded after affirmative consent and discarded during restore to honor possible post-snapshot withdrawal. The operator dashboard exposes aggregate study and operational state and a separate limited report queue. [Research architecture and thresholds](product-metrics.md) · [Enrollment runbook](phase20-beta-validation.md)

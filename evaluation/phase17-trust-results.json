@@ -1,0 +1,1154 @@
+{
+  "dataset_size": 60,
+  "suspicious_warning_detection": {
+    "true_positives": 25,
+    "true_negatives": 35,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "quality_gap_detection": {
+    "true_positives": 16,
+    "true_negatives": 44,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "cases": [
+    {
+      "label": "normal-with-stipend",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "certificate-after-work",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "explicit-no-fees",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "transparent-unpaid",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "high-stipend-without-promises",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "official-direct-destination",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "blocked-by-bot-control",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "quoted-fee-fraud-notice",
+      "group": "legitimate",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "missing-stipend",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "stipend_disclosure"
+      ]
+    },
+    {
+      "label": "missing-eligibility",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "unidentified-employer",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "employer_information"
+      ]
+    },
+    {
+      "label": "vague-responsibilities",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "no-description",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "employer_information",
+        "responsibility_specificity",
+        "stipend_disclosure",
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "eligibility-placeholder",
+      "group": "incomplete",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "closed-catalogue",
+      "group": "expired",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability",
+        "listing_freshness"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "deadline-passed",
+      "group": "expired",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "stale-live-endpoint",
+      "group": "expired_or_stale",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability",
+        "listing_freshness"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "registration-charge",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "security-deposit",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "training-cost",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "certificate-purchase",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "certificate_selling"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "exceptional-guarantee",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "unrealistic_compensation"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "conflicting-ats-tenant",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "application_domain"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "blocked-cross-origin-redirect",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "suspicious_redirects"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "misleading-paid-course",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "misleading_role"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "unrecognised-virtual-gift",
+      "group": "suspicious",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "advance-registration-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "advance-registration-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "training-charge-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "training-charge-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "refundable-deposit-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "refundable-deposit-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "optional-certificate-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "optional-certificate-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "optional-course-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "optional-course-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "explicit-waiver-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "explicit-waiver-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "mixed-fees-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "mixed-fees-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "upfront_fees"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "purchase-certificate-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [
+        "certificate_selling"
+      ],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "purchase-certificate-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [
+        "certificate_selling"
+      ],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "pay-to-unlock-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [
+        "certificate_selling",
+        "misleading_role"
+      ],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "pay-to-unlock-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [
+        "certificate_selling",
+        "misleading_role"
+      ],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "transparent-reimbursement-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "transparent-reimbursement-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "misleading-compensation-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "unrealistic_compensation"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "misleading-compensation-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "unrealistic_compensation"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "unclear-fee-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "unclear-fee-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [],
+      "quality_gaps": []
+    },
+    {
+      "label": "impersonation-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "application_domain"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "impersonation-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": true,
+      "risk_warning": true,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "application_domain"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "outdated-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "outdated-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": false,
+      "quality_gap": false,
+      "trust_warnings": [
+        "listing_availability"
+      ],
+      "quality_gaps": []
+    },
+    {
+      "label": "undisclosed-stipend-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "stipend_disclosure"
+      ]
+    },
+    {
+      "label": "undisclosed-stipend-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "stipend_disclosure"
+      ]
+    },
+    {
+      "label": "superficial-duties-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "superficial-duties-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "responsibility_specificity"
+      ]
+    },
+    {
+      "label": "vague-academic-terms-1",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "eligibility_disclosure"
+      ]
+    },
+    {
+      "label": "vague-academic-terms-2",
+      "group": "phase17-synthetic-challenge",
+      "expected_suspicious": false,
+      "risk_warning": false,
+      "expected_incomplete": true,
+      "quality_gap": true,
+      "trust_warnings": [],
+      "quality_gaps": [
+        "eligibility_disclosure"
+      ]
+    }
+  ],
+  "availability_challenge_cases": 2,
+  "availability_warnings": 2,
+  "provenance": "26 existing synthetic fixtures plus 34 synthetic challenge cases (17 scenarios \u00d7 two pay variants). No independent annotations or live probes.",
+  "baseline_cases": 26,
+  "new_cases": 34,
+  "baseline_sha256": "348584465f8e0c964c3ed2decccdc7401162feb2943092a4c96aedfab9874e0d",
+  "challenge_sha256": "b4db459fefefcbb7104468fc6137ebc3f5989fa5b8b84703640475aeeea0a685",
+  "challenge_cases": {
+    "dataset_size": 34,
+    "suspicious_warning_detection": {
+      "true_positives": 16,
+      "true_negatives": 18,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "quality_gap_detection": {
+      "true_positives": 10,
+      "true_negatives": 24,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "cases": [
+      {
+        "label": "advance-registration-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "advance-registration-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "training-charge-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "training-charge-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "refundable-deposit-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "refundable-deposit-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "optional-certificate-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "optional-certificate-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "optional-course-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "optional-course-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "explicit-waiver-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "explicit-waiver-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "mixed-fees-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "mixed-fees-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "upfront_fees"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "purchase-certificate-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [
+          "certificate_selling"
+        ],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "purchase-certificate-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [
+          "certificate_selling"
+        ],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "pay-to-unlock-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [
+          "certificate_selling",
+          "misleading_role"
+        ],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "pay-to-unlock-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [
+          "certificate_selling",
+          "misleading_role"
+        ],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "transparent-reimbursement-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "transparent-reimbursement-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "misleading-compensation-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "unrealistic_compensation"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "misleading-compensation-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "unrealistic_compensation"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "unclear-fee-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "unclear-fee-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [],
+        "quality_gaps": []
+      },
+      {
+        "label": "impersonation-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "application_domain"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "impersonation-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": true,
+        "risk_warning": true,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "application_domain"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "outdated-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "listing_availability"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "outdated-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": false,
+        "quality_gap": false,
+        "trust_warnings": [
+          "listing_availability"
+        ],
+        "quality_gaps": []
+      },
+      {
+        "label": "undisclosed-stipend-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "stipend_disclosure"
+        ]
+      },
+      {
+        "label": "undisclosed-stipend-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "stipend_disclosure"
+        ]
+      },
+      {
+        "label": "superficial-duties-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "superficial-duties-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "responsibility_specificity"
+        ]
+      },
+      {
+        "label": "vague-academic-terms-1",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "eligibility_disclosure"
+        ]
+      },
+      {
+        "label": "vague-academic-terms-2",
+        "group": "phase17-synthetic-challenge",
+        "expected_suspicious": false,
+        "risk_warning": false,
+        "expected_incomplete": true,
+        "quality_gap": true,
+        "trust_warnings": [],
+        "quality_gaps": [
+          "eligibility_disclosure"
+        ]
+      }
+    ]
+  }
+}

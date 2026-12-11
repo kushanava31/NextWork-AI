@@ -2,9 +2,10 @@ import { expect,test,type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const token=process.env.NEXTMOVE_TEST_TOKEN;
-async function signIn(page:Page){
+async function signIn(page:Page, selected=token){
   await page.goto("/login");
-  await page.getByLabel("Access token").fill(token!);
+  await page.getByText("Operator access token",{exact:true}).click();
+  await page.getByLabel("Access token").fill(selected!);
   await page.getByRole("button",{name:"Sign in",exact:true}).click();
   await expect(page).toHaveURL(/\/app\/dashboard$/);
 }
@@ -77,8 +78,9 @@ test("configured test reasoner streams through actual API and MCP",async({page})
 });
 
 test("local career workflow streams real activity and can remove its history",async({page})=>{
-  test.skip(!token||process.env.NEXTMOVE_TEST_LOCAL_AGENT!=="1","Requires a disposable account on the local NextWork stack.");
-  await signIn(page);
+  const localToken=process.env.NEXTMOVE_TEST_LOCAL_AGENT_TOKEN??token;
+  test.skip(!localToken||process.env.NEXTMOVE_TEST_LOCAL_AGENT!=="1","Requires a disposable account on the local NextWork stack.");
+  await signIn(page,localToken);
   await page.goto("/app/agent");
   await expect(page.getByLabel("Research mode")).toHaveValue("local");
   await expect(page.getByRole("checkbox",{name:/I approve sending/})).toHaveCount(0);
@@ -91,4 +93,61 @@ test("local career workflow streams real activity and can remove its history",as
   page.once("dialog",dialog=>dialog.accept());
   await page.getByRole("button",{name:/remove (turn|history)/i}).click();
   await expect(page).toHaveURL(/\/app\/agent$/);
+});
+
+test("evidence fit and private feedback persist on the local account",async({page})=>{
+  const listing=process.env.NEXTMOVE_TEST_PHASE17_OPPORTUNITY;
+  const isolatedToken=process.env.NEXTMOVE_TEST_PHASE17_TOKEN;
+  test.skip(!isolatedToken||!listing,"Requires a disposable account and a synthetic approved source.");
+  await signIn(page,isolatedToken);
+  await page.goto(`/app/discover/${listing}`);
+  await expect(page.getByRole("heading",{name:"Evidence of fit"})).toBeVisible();
+  await expect(page.getByText(/\/ 100 relevance/)).toBeVisible();
+  await page.getByRole("checkbox",{name:"Hide from my recommendations"}).check();
+  await page.getByLabel("Missing requirement").fill("Synthetic browser feedback");
+  await page.getByRole("button",{name:"Save feedback"}).click();
+  await expect(page.getByRole("status").filter({hasText:"Feedback saved to your account."})).toBeVisible();
+  await page.getByRole("button",{name:"Save opportunity",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Remove saved opportunity",exact:true})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("checkbox",{name:"Hide from my recommendations"})).toBeChecked();
+  await expect(page.getByLabel("Missing requirement")).toHaveValue("Synthetic browser feedback");
+  await page.goto("/app/saved");
+  await expect(page.getByRole("link",{name:/Synthetic Backend Engineer Internship/})).toBeVisible();
+  await page.goto("/app/career/market-intelligence?role=Backend+Engineer");
+  await expect(page.getByRole("heading",{name:"Listing distributions"})).toBeVisible();
+  await expect(page.getByText(/geography · 1 observed/)).toBeVisible();
+});
+
+test("Phase 18 email confirmation, calendar and résumé state",async({page})=>{
+  const code=process.env.NEXTMOVE_TEST_PHASE18_CODE;
+  test.skip(!code,"Requires an isolated one-use registration fixture.");
+  await page.goto(`/login#code=${code}`);
+  await page.getByRole("button",{name:"Confirm email sign-in"}).click();
+  await expect(page).toHaveURL(/onboarding\/profile$/);
+  await page.getByRole("button",{name:"Save profile"}).waitFor();
+  await page.goto("/app/calendar");
+  await page.getByLabel("Event title").fill("Fixture assessment");
+  const nextWeek=new Date(Date.now()+7*24*60*60*1000).toISOString().slice(0,10);
+  await page.getByLabel("Date and time in India").fill(`${nextWeek}T10:30`);
+  await page.getByLabel("Event type").selectOption("assessment");
+  await page.getByLabel("I confirmed this date").check();
+  await page.getByRole("button",{name:"Add event"}).click();
+  await expect(page.getByText("Fixture assessment")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Fixture assessment")).toBeVisible();
+  await page.goto("/app/resumes");
+  await page.getByLabel("Version name").fill("Fixture resume");
+  await page.getByLabel("Résumé draft").fill("I documented a reproducible project.");
+  await page.getByRole("button",{name:"Save version"}).click();
+  await expect(page.getByRole("button",{name:"Fixture resume"})).toBeVisible();
+  await page.getByRole("link",{name:"Print or save PDF"}).click();
+  await expect(page.getByRole("heading",{name:"Fixture resume"})).toBeVisible();
+  await page.goto("/app/discover/fresher-jobs");
+  await expect(page.getByRole("heading",{name:"Fresher jobs"})).toBeVisible();
+  await page.goto("/app/discover/fellowships");
+  await expect(page.getByRole("heading",{name:"Fellowship"})).toBeVisible();
+  await page.goto("/app/settings/account");
+  await page.getByRole("button",{name:"Sign out all devices"}).click();
+  await expect(page).toHaveURL(/\/login$/);
 });

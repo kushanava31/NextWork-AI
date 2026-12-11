@@ -4,7 +4,7 @@ The server publishes the complete request and response schemas at `/openapi.json
 
 ## Authorization and conventions
 
-The operator issues a time-limited bearer token for an existing profile. The default lifetime is 24 hours. `--hours` accepts 1 through 168. Each token is printed once, and PostgreSQL stores only its digest. Clients send it in the `Authorization: Bearer ...` header. The server derives the owner from the token on every authenticated request. `DELETE /v1/auth/session` revokes the calling token. Provisioning and Google consent use the trusted operator CLI.
+Browser users authenticate with an invite-gated email flow. Operators can issue a time-limited bearer token for an existing profile. The default lifetime is 24 hours. `--hours` accepts 1 through 168. Each token is printed once, and PostgreSQL stores only its digest. Clients send it in the `Authorization: Bearer ...` header. The server derives the owner from the token on every authenticated request. `DELETE /v1/auth/session` revokes the calling token. Browser Google consent requires approved Web OAuth clients. Local CLI consent remains available where permitted.
 
 All protected routes use `/v1`. Health checks are public. The successful response is JSON unless the table specifies 204 or SSE. List routes accept `limit` (1–50, default 20) and `offset` (0–10000, default 0). Lists return `items` and `next_offset`, with null indicating the end of the available page range. Pagination reflects the current database snapshot per request. Rate limits are 180 requests per network peer and 60 per account per minute. A 429 includes `Retry-After`. Each request has an `X-Request-ID`.
 
@@ -34,7 +34,10 @@ A resource owned by another account returns 404. Missing, expired and revoked to
 | `GET /v1/opportunities` | Paginated search with `q`, repeatable `location`, optional `stage`, `india_only=true` and `status=active|unavailable|all`. |
 | `GET /v1/opportunities/{opportunity_id}` | Stored posting and source attribution. |
 | `GET /v1/opportunities/{opportunity_id}/trust` | Stored-evidence trust and completeness report. |
-| `GET /v1/recommendations` | Owned ranking with `method=keyword|tfidf|hybrid`, `limit` (1–20), `strict`, and `india_only`. Returns a capped sample of exclusions and their total count. |
+| `GET /v1/recommendations` | Owned ranking with `method=keyword|tfidf|semantic|hybrid|evidence`, `limit` (1–20), `strict`, `india_only`, optional `opportunity_id`, and `include_irrelevant`. Returns a capped sample of exclusions and their total count. |
+| `GET /v1/career/evidence` | Provenance-preserving profile relationship view. Optional `role` includes catalogue evidence. |
+| `GET /v1/career/saved` | Paginated account bookmarks for visible listings. |
+| `GET/PATCH/DELETE /v1/career/feedback/{kind}/{target}` | Read, update or clear private feedback for an opportunity, project or application. PATCH accepts the corresponding fields and does not change application state. |
 | `GET /v1/career/market` | Sample and demand for a required `role`. Optional `early_career_only`. |
 | `GET /v1/career/gaps` | Gap report against the calling profile. Required `role` and optional `early_career_only`. |
 | `GET /v1/career/search` | Public passage retrieval with `q`, optional `location`, `method=keyword|semantic|hybrid`, `limit` (1–30). Returns citations and index coverage. |
@@ -103,3 +106,44 @@ SSE uses UTF-8 `text/event-stream`. The stream has JSON payloads, event names an
 Use explicit `NEXTMOVE_API_ORIGINS` entries for browser origins and TLS on a public-facing reverse proxy. Configure the proxy's body and time limits, disable buffering on SSE routes, and trust forwarding headers only from that proxy when using a forwarded peer address. Keep database credentials and LLM keys in the server environment. Shared rate counters use PostgreSQL across HTTP processes. Expired token rows and inactive rate-counter buckets can be pruned as part of database maintenance.
 
 Agent workers are supervised tasks in the HTTP process. Graceful shutdown cancels active turns. A hard process failure can leave an unfinished checkpoint for inspection, with no automatic replay. Use a completed or partial run ID for continuation. REST exposes neither public MCP transport nor external application submission. Real application automation requires a future authorized portal integration.
+
+
+## Phase 18 workspace routes
+
+The browser uses the same authenticated owner across devices. Email request only acknowledges receipt, and verification consumes a one-use link. Participant SMTP and Google access require environment configuration.
+
+| Route | Function |
+| --- | --- |
+| `POST /v1/auth/email/request` | Request login, registration or recovery using a verified inbox. Registration requires an invite and consent. |
+| `POST /v1/auth/email/verify` | Redeem the one-use code and return an expiring server session. |
+| `GET /v1/auth/consent`, `DELETE /v1/auth/sessions` | Get consent version and timestamp, or revoke all sessions. |
+| `GET /v1/workspace/items/{kind}`, `PUT/DELETE /v1/workspace/items/{kind}/{key}` | Manage typed account preferences, calendar, résumé, interview and draft message records. |
+| `POST /v1/workspace/import` | Explicit validated import of device bookmarks and preferences. |
+| `GET /v1/workspace/deadlines` | Scope-filtered published programme deadlines. |
+| `GET /v1/workspace/interview/{id}`, `GET /v1/workspace/resume/{id}` | Listing-backed practice and résumé suggestions using the authorized profile. |
+| `GET /v1/workspace/communication/{id}?purpose=follow-up` | Prepare a message draft from an owned application. |
+| `GET /v1/documents/{id}/original` | Download an owned retained original résumé PDF. |
+| `GET /v1/application-capabilities` | Declare real manual and fixture application support. |
+| `POST /v1/integrations/google/{provider}/start`, `POST /v1/integrations/google/complete` | Controlled web OAuth initiation and callback exchange. |
+| `PUT /v1/integrations/mail/{signal_key}`, `DELETE /v1/integrations/mail/data` | Review an owned signal or remove retained mail data after disconnect. |
+| `POST /v1/workspace/github/import` | Operator-approved import from one repository with a per-request read credential. |
+
+[Phase 18 operating boundaries](phase18-product-functionality.md)
+
+### Phase 20 beta research
+
+All endpoints below require the owning account bearer through the API or same-origin web session. Administration also requires the separate `NEXTMOVE_BETA_OPERATOR_IDS` role.
+
+| Method and route | Behavior |
+| --- | --- |
+| `GET /v1/beta/analytics` | Read participant and optional analytics status. |
+| `PUT /v1/beta/analytics` | Set analytics consent. Disabling deletes prior activity events in the same transaction. |
+| `POST /v1/beta/events` | Submit one allowed action name. No additional payload fields. A non-opted-in account leaves no record. |
+| `POST /v1/beta/reports` | Submit a category, optional bounded comment, optional diagnostic UUID and satisfaction. |
+| `PUT /v1/beta/judgments/{opportunity_id}` | Record voluntary structured relevance judgment for a visible opportunity and store paired server-generated scores when available. |
+| `GET /v1/beta/admin/metrics` | Aggregate cohort status, observed participation, research, sources, reliability and study gate. |
+| `GET /v1/beta/admin/reports` | Latest private report queue with category and deterministic severity. |
+| `GET/POST /v1/beta/admin/invites` | List or create expiring adult cohort invitations. Enrollment must be open to create. No delivery is performed by this endpoint. |
+| `DELETE /v1/beta/admin/invites/{invite_id}` | Expire an unredeemed invitation immediately. |
+
+The existing beta satisfaction form also accepts `trust_usefulness` and `career_usefulness` ratings from one to five. [Study and enrollment setup](phase20-beta-validation.md)

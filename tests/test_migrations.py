@@ -26,7 +26,7 @@ def test_upgrade_preserves_profile_and_is_repeatable(database):
         with database.connect() as connection:
             assert (
                 connection.scalar(text("select version_num from alembic_version"))
-                == "0012"
+                == "0016"
             )
             assert {"api_access_tokens", "growth_chunks", "workflow_runs"} <= set(
                 inspect(connection).get_table_names()

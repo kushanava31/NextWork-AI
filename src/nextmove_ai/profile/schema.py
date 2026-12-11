@@ -9,6 +9,7 @@ from sqlalchemy import (
     ForeignKey,
     ForeignKeyConstraint,
     Index,
+    LargeBinary,
     Text,
     UniqueConstraint,
     Uuid,
@@ -79,6 +80,7 @@ class DocumentRow(Base):
     filename: Mapped[str] = mapped_column(Text)
     sha256: Mapped[str] = mapped_column(Text)
     source_key: Mapped[str] = mapped_column(Text)
+    original_pdf: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     pages: Mapped[list[str]] = mapped_column(JSONB)
     extraction: Mapped[dict] = mapped_column(JSONB)
     facts: Mapped[list[dict]] = mapped_column(JSONB)

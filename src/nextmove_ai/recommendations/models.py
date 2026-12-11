@@ -30,6 +30,8 @@ class Method(StrEnum):
     KEYWORD = "keyword"
     TFIDF = "tfidf"
     HYBRID = "hybrid"
+    SEMANTIC = "semantic"
+    EVIDENCE = "evidence"
 
 
 class CheckState(StrEnum):
@@ -143,6 +145,8 @@ class Recommendation(BaseModel):
     unknown_requirements: tuple[str, ...]
     matching_skills: tuple[str, ...]
     missing_skills: tuple[str, ...]
+    matching_preferred_skills: tuple[str, ...] = ()
+    preferred_skills: tuple[str, ...] = ()
     unverified_matching_skills: tuple[str, ...]
     project_evidence: tuple[ProjectEvidence, ...]
     factors: tuple[ScoreFactor, ...]

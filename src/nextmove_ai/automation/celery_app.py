@@ -4,6 +4,7 @@ import os
 from datetime import UTC, datetime
 
 from celery import Celery
+from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from nextmove_ai.storage.database import open_database
@@ -19,7 +20,8 @@ app.conf.update(
     task_serializer="json",
     task_ignore_result=True,
     task_acks_late=True,
-    task_reject_on_worker_lost=True,
+    # A killed job is recovered through its durable, attempt-limited lease.
+    task_reject_on_worker_lost=False,
     worker_prefetch_multiplier=1,
     broker_connection_retry_on_startup=True,
     broker_transport_options={"visibility_timeout": 3600},
@@ -34,8 +36,13 @@ app.conf.update(
 def tick():
     engine = open_database(pool_timeout=5, connect_args={"connect_timeout": 5})
     try:
-        for workflow, scope, slot in due(engine, datetime.now(UTC)):
-            perform.delay(workflow, scope, slot)
+        with engine.begin() as connection:
+            if not connection.scalar(
+                text("SELECT pg_try_advisory_xact_lock(1849550013)")
+            ):
+                return
+            for workflow, scope, slot in due(engine, datetime.now(UTC)):
+                perform.delay(workflow, scope, slot)
     finally:
         engine.dispose()
 

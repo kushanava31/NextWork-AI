@@ -93,7 +93,7 @@ flowchart LR
 
 ## Run locally
 
-Use Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/), a standalone Node.js 24 installation, pnpm 11.25.0, Docker Compose, and OpenSSL.
+Use Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/), a standalone Node.js 24 installation, pnpm 12.28.0, Docker Compose, and OpenSSL.
 
 ### 1. Start the API
 

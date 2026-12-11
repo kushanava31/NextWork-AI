@@ -1,0 +1,18 @@
+# Phase 19 release gates
+
+**Decision: hold private beta enrollment.** Current evidence supports local staging with synthetic accounts and listings.
+
+| Gate | Evidence and status | Who closes it and what they approve |
+| --- | --- | --- |
+| Opportunity data rights | Policy enforcement is tested with fixtures. Public ATS API access does not establish display or indexing rights. | Obtain written permission from each employer or board rightsholder and ATS provider where required. Specify beta audience, fields, capture rate, retention, caching/indexing/ranking, attribution and takedown. Record each live decision and expiry. |
+| Exact deployment and CI | Local ARM64 builds and scans completed. No new commit was made under the user's Git instruction. Native AMD64 CI for the final revision, digests and build provenance is pending. | Repository/release owner publishes the reviewed revision, obtains passing required checks, and approves image digests. Unfixed high or critical findings require a specific written security disposition with owner, expiry, exposure, compensating control and vendor link. |
+| Upload and ownership isolation | Networkless PDF parser and browser fixtures verified locally. Owner-scoped tests pass against disposable PostgreSQL. | Security owner accepts repeat tests on target architecture over intended ingress and validates resource limits, credential boundaries, TLS/cookies and Internet deny policies. |
+| Privacy | Data inventory and withdrawal/recovery procedure drafted. No named privacy officer or completed counsel review. | Legal operator and qualified Indian privacy reviewer approve participant agreement, adult admission, notice, retention, processors, support/grievance contact, incident duties and erasure reconciliation. |
+| Recovery and monitoring | Local encrypted backup and erasure-replay drill passed. Operational monitoring runs locally. | Service owner approves storage, recovery keys, retention, off-host export, measured full restore, alert routing and acknowledgement. |
+| Staging and cost controls | Isolated local web/API/Redis/PostgreSQL/worker tested with fixtures. Cloud HTTPS, rate-limit tuning and egress policy not yet exercised. | System owner approves provider/region, spending limit and TLS/egress deployment, then completes staging sign-off with test accounts. Keep credentials and approval records separate. |
+| Sign-in email | Passwordless token redemption is tested using synthetic challenges. | Approve SMTP provider/domain, DNS and abuse controls. Test delivery and recovery without leaking tokens. Operator-issued tokens remain suitable for local staging. |
+| Google OAuth | Disabled. Phase 18 tests provider contracts locally. | For Gmail or Calendar, Google project owner obtains applicable consent-screen, scope and restricted-scope verification and assessment, then verifies grant, revocation and data handling. |
+| GitHub and hosted LLM | Disabled by default in the Phase 19 stage. Local agent workflow exercised. | Enable per integration only after operator/provider terms, participant consent, processor and data transfer approval, non-production credential tests and spend limits. |
+| Employer automation and remote MCP | Employer submissions remain manual. MCP is local STDIO. | Separate future release decision and target-specific permission if ever enabled. Neither is necessary for this beta. |
+
+Maintain release approval evidence in an access-controlled operator record with exact scope, signer, timestamp and review date. [Phase 19 evidence](phase19-production-engineering.md) · [Source policy](source-permission-policy.md)

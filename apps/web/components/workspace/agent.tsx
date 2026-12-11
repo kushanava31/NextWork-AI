@@ -1,5 +1,6 @@
 "use client";
 
+import { useBetaView } from "./beta-events";
 import { useMutation,useQueryClient } from "@tanstack/react-query";
 import { ArrowRight,Terminal } from "lucide-react";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { useEffect,useState } from "react";
 import { APIError,api,date,externalUrl,json,type Page,type Schema,words } from "@/lib/api";
 import { makeParser } from "@/lib/sse";
 import { ToolRow } from "@/components/registry/tool-row";
+import { usePreference } from "./persistent";
 import { PageHeading } from "./shell";
 import { Empty,Failure,State,useAPI } from "./state";
 
@@ -15,7 +17,9 @@ const prompts=["Find internships in Bengaluru","Review my skill gaps for a backe
 function Composer({previous,onRun,initialGoal}:{previous?:string;onRun:(runId:string)=>void;initialGoal?:string}){
   const search=useSearchParams();
   const [goal,setGoal]=useState(initialGoal??search.get("goal")?.slice(0,1500)??"");
-  const [mode,setMode]=useState<"local"|"model">("local");
+  const [preferred]=usePreference("conversation_mode","local");
+  const [override,setMode]=useState<"local"|"model"|null>(null);
+  const mode=override??preferred;
   const [consent,setConsent]=useState(false);
   const cache=useQueryClient();
   const mutation=useMutation({
@@ -50,6 +54,7 @@ export function AgentConversation({id}:{id:string}){
   const cancel=useMutation({mutationFn:()=>api(`agent/runs/${id}/cancel`,{method:"POST"}),onSuccess:()=>{void persisted.refetch();}});
   const remove=useMutation({mutationFn:()=>api(`agent/runs/${id}`,{method:"DELETE"}),onSuccess:()=>{void cache.invalidateQueries();router.replace("/app/agent");}});
   const persisted=useAPI<Schema<"RunView">>(`agent/runs/${id}`);
+  useBetaView("agent_completed", (final??persisted.data)?.status==="completed");
   useEffect(()=>{
     const controller=new AbortController();let cursor=0;
     async function listen(){

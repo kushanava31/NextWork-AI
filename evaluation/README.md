@@ -87,3 +87,7 @@ The evaluation reports when a target is absent in a refreshed catalogue. [Per-qu
 ## Phase 16 career agent
 
 Compare four bounded local or scripted approaches on 110 labelled synthetic tasks, using real PostgreSQL and MCP service calls. The files cover expected intent, tool sets, safe failure and selected search arguments. Hosted evaluation requires a separate opt-in, an approved server credential and explicit caps. [Validation and reproduction](../docs/phase16-agent-validation.md) · [Tasks](phase16-tasks.json) · [Measured benchmark](agent-benchmark.json) · [Model usage report](agent-cost-report.json)
+
+## Phase 17 recommendation and extraction evaluation
+
+The versioned generator creates 50 synthetic profiles and 500 synthetic opportunities. Ranking, extraction and trust evaluation use no participant data. [Dataset methodology and reproduction](../docs/phase17-career-intelligence.md) · [Ranking](phase17-ranking-results.json) · [Extraction](phase17-profile-results.json) · [Trust](phase17-trust-results.json)

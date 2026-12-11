@@ -50,7 +50,7 @@ function PermissionForm({board}:{board:Board}){
   const [busy,setBusy]=useState(false);
   const [failure,setFailure]=useState<unknown>(null);
   const approval=decision==="authorized";
-  const optionalFields=board.provider==="official-programme"?["eligibility","programme_schedule","application_stages"]:["description","compensation","eligibility","published_at"];
+  const optionalFields=board.provider==="official-programme"?["eligibility","programme_schedule","programme_details","application_stages","compensation"]:["description","compensation","eligibility","published_at"];
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     const data=new FormData(event.currentTarget);

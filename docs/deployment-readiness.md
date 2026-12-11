@@ -1,5 +1,7 @@
 # Phase 14 deployment readiness
 
+[Phase 19 engineering evidence and current release decision](phase19-production-engineering.md) · [Current approval checklist](release-gates.md)
+
 The follow-up checkout includes a separate PostgreSQL clearance candidate and a patched browser image. Those candidates passed ARM64 and AMD64 high/critical scans and an encrypted local recovery drill. The table below preserves the original Phase 14 results. The current approvals, remaining image gates, and outreach drafts are in the [release clearance record](release-clearance.md).
 
 **Decision on 9 December 2026 IST:** Local staging is verified. The release remains on hold for container advisories, provider terms and integration clearances, and operational verification in the chosen environment. No public endpoint, paid VM, storage, domain, registry or hosted model service was provisioned.

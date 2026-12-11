@@ -21,6 +21,7 @@ OptionalField = Literal[
     "eligibility",
     "published_at",
     "programme_schedule",
+    "programme_details",
     "application_stages",
 ]
 

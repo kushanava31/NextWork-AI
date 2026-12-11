@@ -82,6 +82,8 @@ def test_feedback_export_deletion_and_owner_boundaries(database, monkeypatch):
         assert client.get("/v1/beta/feedback", headers=headers).json() == {
             "minutes_saved": 12,
             "relevance": 4,
+            "trust_usefulness": None,
+            "career_usefulness": None,
             "otherwise_missed": None,
             "recommendation_satisfaction": None,
             "preparation": None,

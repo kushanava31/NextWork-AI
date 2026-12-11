@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { api, json, type Schema } from "@/lib/api";
+import { useBetaEvent } from "./beta-events";
 import { Failure, State, useAccount, useAPI } from "./state";
 
 type Feedback = Schema<"Feedback">;
@@ -21,18 +22,19 @@ function Choice({ name, label, value, options }: { name: string; label: string; 
 }
 
 export function BetaFeedback() {
+  const record=useBetaEvent();
   const saved = useAPI<Feedback | null>("beta/feedback");
   const cache = useQueryClient();
   const account = useAccount();
   const [missing, setMissing] = useState(false);
   const submit = useMutation({
     mutationFn: (data: FormData) => {
-      const numeric = ["minutes_saved", "otherwise_missed", "relevance", "recommendation_satisfaction"];
+      const numeric = ["minutes_saved", "otherwise_missed", "relevance", "recommendation_satisfaction", "trust_usefulness", "career_usefulness"];
       const answers = Object.fromEntries(Array.from(data, ([key, value]) =>
         [key, value === "" ? null : numeric.includes(key) ? Number(value) : value]));
       return api<void>("beta/feedback", json("PUT", answers));
     },
-    onSuccess: () => { void cache.invalidateQueries({ queryKey: [account, "beta/feedback"] }); },
+    onSuccess: () => { record("feedback_submitted"); void cache.invalidateQueries({ queryKey: [account, "beta/feedback"] }); },
   });
 
   return <section className="workspace-panel stack-section">
@@ -52,6 +54,8 @@ export function BetaFeedback() {
       <label className="field">Opportunities you would otherwise have missed<input name="otherwise_missed" type="number" min="0" max="100" defaultValue={saved.data?.otherwise_missed ?? ""}/></label>
       <Rating name="relevance" label="Opportunity relevance" value={saved.data?.relevance}/>
       <Rating name="recommendation_satisfaction" label="Recommendation satisfaction" value={saved.data?.recommendation_satisfaction}/>
+      <Rating name="trust_usefulness" label="Trust report usefulness" value={saved.data?.trust_usefulness}/>
+      <Rating name="career_usefulness" label="Career recommendation usefulness" value={saved.data?.career_usefulness}/>
       <Choice name="preparation" label="Application preparation" value={saved.data?.preparation} options={[["completed","Prepared an application"],["blocked","Could not finish"],["not_attempted","Did not try"]]}/>
       <Choice name="interview" label="Interview outcome (voluntary)" value={saved.data?.interview} options={[["invited","Received an invitation"],["attended","Attended an interview"],["no_invitation","No invitation"]]}/>
       <Choice name="continue_using" label="Would keep using NextWork" value={saved.data?.continue_using} options={yesNo}/>

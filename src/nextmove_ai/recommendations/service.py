@@ -16,6 +16,7 @@ from nextmove_ai.profile.service import get_profile
 from nextmove_ai.storage.queries import search
 
 from .embeddings import DIMENSIONS, Embedder, MiniLM, VectorMatrix
+from .feedback import opportunity_preferences
 from .models import (
     Candidate,
     Listing,
@@ -165,10 +166,16 @@ def recommend(
     persist_embeddings: bool = True,
     opportunity_ids: tuple[UUID, ...] | None = None,
     india_only: bool = False,
+    exclude_irrelevant: bool = True,
 ) -> RecommendationBatch:
     """Read a user's reviewed profile and rank active, real catalogued opportunities."""
     profile = get_profile(engine, user_id)
     candidate = candidate_from_profile(profile)
+    dismissed = (
+        set(opportunity_preferences(engine, user_id, field="irrelevant"))
+        if exclude_irrelevant and opportunity_ids is None
+        else set()
+    )
     listings = [
         Listing.model_validate(row)
         for row in search(
@@ -178,10 +185,11 @@ def recommend(
             ),
             status="active",
         )
+        if row["id"] not in dismissed
     ]
     method = Method(method)
     lookup = None
-    if method == Method.HYBRID:
+    if method in {Method.HYBRID, Method.SEMANTIC}:
         model = embedder or MiniLM()
         embedder = model
 

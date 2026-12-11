@@ -5,6 +5,7 @@ test("beta account can save feedback, export and confirm deletion", async ({ pag
   const token = process.env.NEXTMOVE_TEST_BETA_TOKEN;
   test.skip(!token, "Supply a dedicated disposable account. This test deletes the account.");
   await page.goto("/login");
+  await page.getByText("Operator access token", { exact: true }).click();
   await page.getByLabel("Access token").fill(token!);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/app\/dashboard$/);
@@ -27,6 +28,7 @@ test("beta account can save feedback, export and confirm deletion", async ({ pag
   await page.getByLabel("Type DELETE MY ACCOUNT to confirm").fill("DELETE MY ACCOUNT");
   await deletion.click();
   await expect(page).toHaveURL(/\/login$/);
+  await page.getByText("Operator access token", { exact: true }).click();
   await page.getByLabel("Access token").fill(token!);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("alert")).toBeVisible();

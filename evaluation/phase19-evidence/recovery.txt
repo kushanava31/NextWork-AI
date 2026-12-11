@@ -1,0 +1,33 @@
+Isolated résumé uploaded and downloaded.
+Encryption seconds: 0
+Account deletion 204 and old session rejected 401.
+REVOKE
+ version_num 
+-------------
+ 0015
+(1 row)
+
+ profiles 
+----------
+        9
+(1 row)
+
+Quarantine verified. Older snapshot contains one original résumé.
+ Container nextwork-phase19-verify-migrate-run-71f53464552f Creating 
+ Container nextwork-phase19-verify-migrate-run-71f53464552f Created 
+{"accounts_erased": 1, "checkpoint": "2026-12-10T16:09:08.244186+00:00"}
+BEGIN
+UPDATE 1
+DELETE 0
+ effective_grants 
+------------------
+                0
+(1 row)
+
+ reusable_bearer_tokens 
+------------------------
+                      0
+(1 row)
+
+COMMIT
+Restoration and reconciliation seconds: 3

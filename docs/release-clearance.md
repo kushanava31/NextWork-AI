@@ -1,5 +1,7 @@
 # NextWork release clearance
 
+[Phase 19 engineering evidence and current release decision](phase19-production-engineering.md) · [Current approval checklist](release-gates.md)
+
 Prepared 9 December 2026 IST. Use this record to decide which features may be offered to the first group of consenting adult students. Written clearance applies only to the feature, board, environment and terms it names.
 
 ## Proposed first participant beta
